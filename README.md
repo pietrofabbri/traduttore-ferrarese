@@ -1,7 +1,7 @@
 ---
 titolo: Traduttore italiano-ferrarese
-versione: 0.57
-data: 2026-11-20
+versione: 0.58
+data: 2026-12-03
 autore: progetto «I cinque duchi»
 ---
 

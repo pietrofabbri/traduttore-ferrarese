@@ -24,44 +24,6 @@
           "attestato": true
         }
       ]
-    },
-    {
-      "classe": "",
-      "prefisso": "",
-      "suffisso_italiano": "are",
-      "suffisso_ferrarese": "ar",
-      "accordo": 1.0,
-      "supporto": 4,
-      "esempi": [
-        {
-          "coppia": "F0020",
-          "italiano": "andare",
-          "ferrarese": "andar",
-          "prodotto": "andar",
-          "attestato": true
-        },
-        {
-          "coppia": "F0021",
-          "italiano": "andare",
-          "ferrarese": "andar",
-          "prodotto": "andar",
-          "attestato": true
-        },
-        {
-          "coppia": "F0051",
-          "italiano": "andare",
-          "ferrarese": "andar",
-          "prodotto": "andar",
-          "attestato": true
-        },
-        {
-          "coppia": "F0025",
-          "italiano": "cantare",
-          "ferrarese": "cantar",
-          "prodotto": "cantar",
-          "attestato": true
-        }
-      ]
     }
   ]
 }

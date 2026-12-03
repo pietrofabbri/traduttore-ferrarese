@@ -1,7 +1,7 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.57
-data: 2026-11-20
+versione: 0.58
+data: 2026-12-03
 ---
 
 # Registro delle modifiche
@@ -23,6 +23,35 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.58 — 2026-12-03 · Le prime risposte di una parlante, e un file generato che non tornava
+
+**Le prime correzioni archiviate.** Vittoria Colombani (Villanova) ha risposto a sei
+domande della revisione senza account; Pietro Fabbri ha ricevuto il messaggio e lo
+ha consegnato, e le righe sono state importate con `correzioni importa`, firmate da
+chi ha risposto e con l'origine dichiarata (X0001–X0006, `da_verificare`). Quattro
+confermano la proposta del traduttore («dentro casa» → `dentar cà`, «fuori casa» →
+`fóra cà`, «davanti alla chiesa» → `davànti a la césa`, «dietro la porta» → `dré la
+pòrta`); due la correggono («dopo cena» → `dop zena`, «fino a domani» → `fin a
+dman`). Con una persona sola non entra ancora niente (soglia 2): restano **in
+attesa** `dop` per «dopo» davanti a consonante, `zena` per «cena» e `dman` per
+«domani», e una seconda risposta concorde li fa entrare.
+
+**Una domanda per chi cura il progetto.** La varietà dichiarata è `cittadino`, che
+in `dati/varieta.json` è «Ferrara, dentro le mura»; Villanova di Ferrara cade nel
+«resto del comune», cioè in `centrale`, e Villanova Marchesana (Rovigo) sarebbe
+`transpadano`. La dichiarazione resta com'è, perché è sua; va chiesto a lei quale
+ferrarese parla, e se serve si corregge con una riga nuova.
+
+**`dati/regole.json` non era quello che `impara` produce.** Dalla 0.55 (almeno) il
+file aveva una regola in più («-are → -ar», 4 esempi) che i dati non producono più.
+Il passo della CI che doveva accorgersene stampava un avviso e non falliva, quindi
+nessuno l'ha visto. Il file è rigenerato (sulle 1974 domande della revisione non
+cambia nessuna traduzione) e il passo ora confronta il contenuto e **fallisce**,
+come `AGENTS.md` §3 dichiarava già.
+
+**Verifiche.** 469 test (erano 469): nessuno nuovo, nessuno tolto. Equivalenza Python e pagina su 70 frasi, 0 divergenze.
+`verifica`: 0 errori.
 
 ## 0.57 — 2026-11-20 · «sei bravo» e' un verbo anche senza «tu»
 

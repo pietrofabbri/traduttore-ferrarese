@@ -50,7 +50,7 @@ nessuno l'ha visto. Il file è rigenerato (sulle 1974 domande della revisione no
 cambia nessuna traduzione) e il passo ora confronta il contenuto e **fallisce**,
 come `AGENTS.md` §3 dichiarava già.
 
-**Verifiche.** 469 test. Equivalenza Python e pagina su 70 frasi, 0 divergenze.
+**Verifiche.** 469 test (erano 469): nessuno nuovo, nessuno tolto. Equivalenza Python e pagina su 70 frasi, 0 divergenze.
 `verifica`: 0 errori.
 
 ## 0.57 — 2026-11-20 · «sei bravo» e' un verbo anche senza «tu»

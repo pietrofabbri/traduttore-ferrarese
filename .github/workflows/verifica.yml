@@ -101,11 +101,18 @@ jobs:
               conosciute = json.load(open("dati/regole.json", encoding="utf-8"))["regole"]
           except FileNotFoundError:
               conosciute = []
-          if len(attese) != len(conosciute):
-              print("ATTENZIONE: %d regole attese, %d nel file. Rigenera con `impara`."
+          # Dalla 0.58 si confronta il contenuto, non solo il numero, e il passo
+          # fallisce: fino alla 0.57 stampava un avviso e il file e' rimasto
+          # disallineato dai dati (una regola in piu') senza che nessuno lo
+          # vedesse.
+          attese = [r.come_dict() for r in attese]
+          if attese != conosciute:
+              print("FALLITO: dati/regole.json non e' quello che `impara` produce "
+                    "adesso (%d regole attese, %d nel file). Rigenera con "
+                    "`python3 -m traduttore.cli impara` e committa il file."
                     % (len(attese), len(conosciute)))
-          else:
-              print("regole coerenti: %d" % len(attese))
+              sys.exit(1)
+          print("regole coerenti: %d" % len(attese))
           PY
 
       - name: Il sito si genera e non contiene richieste di rete

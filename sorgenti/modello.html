@@ -1102,7 +1102,17 @@
     "ne", "ci", "vi", "si", "mi", "ti", "del", "della", "al", "alla", "nel", "nella",
     "dal", "dalla"];
   // Copia di `glossario.chiave_italiana_ammessa` (0.49).
+  // Copia di `glossario.VARIETA_DEL_TRADUTTORE` (0.59): dall'italiano
+  // rispondono solo le voci, le coppie e le regole del cittadino; le altre
+  // varieta' restano nel glossario e nelle pagine con la loro etichetta.
+  var VARIETA_DEL_TRADUTTORE = "cittadino";
+  function dellaVarieta(o) {
+    return ((o && o.varieta) || VARIETA_DEL_TRADUTTORE) === VARIETA_DEL_TRADUTTORE;
+  }
+  var COPPIE_MOTORE = (DATI.coppie || []).filter(dellaVarieta);
+  var REGOLE_FRASE = (DATI.regole_frase || []).filter(dellaVarieta);
   function chiaveItalianaAmmessa(v, k) {
+    if (!dellaVarieta(v)) return false;
     if (v.attendibilita === "D" || v.corregge) return true;
     return FUNZIONALI_IT.indexOf(k) === -1;
   }
@@ -1200,7 +1210,7 @@
   // e solo dove la chiave è libera — è la stessa regola di `setdefault` scritta
   // in un altro linguaggio, e le due copie devono dire la stessa cosa.
   IDX.coppieIt = {}; IDX.coppieFe = {};
-  (DATI.coppie || []).forEach(function (c) {
+  COPPIE_MOTORE.forEach(function (c) {
     var ki = chiave(c.it), kf = chiave(c.fe);
     if (ki) IDX.coppieIt[ki] = c;
     if (kf) IDX.coppieFe[kf] = c;
@@ -1490,7 +1500,7 @@ function tokenizza(t) {
     return VOCALI.indexOf(t.charAt(0)) !== -1 ? "vocale" : "consonante";
   }
   function regolaDiFrase(parola, seguente) {
-    var regole = DATI.regole_frase || [];
+    var regole = REGOLE_FRASE;
     var k = normale(parola || ""), c = contestoDi(seguente);
     for (var i = 0; i < regole.length; i++) {
       if (normale(regole[i].italiano) === k && regole[i].contesto === c) return regole[i];
@@ -1529,7 +1539,7 @@ function tokenizza(t) {
     return true;
   }
   function contestuale(parola, ctx, seguenteIt) {
-    var regole = DATI.regole_frase || [], k = normale(parola || "");
+    var regole = REGOLE_FRASE, k = normale(parola || "");
     for (var i = 0; i < regole.length; i++) {
       if (normale(regole[i].italiano) === k && regole[i].contesto === ctx) {
         return { testo: regole[i].ferrarese, origine: "frase", confidenza: DATI.origine.frase,
@@ -2052,7 +2062,7 @@ function tokenizza(t) {
     var latoRisposto = verso === "it-fe" ? "fe" : "it";
     var kCercato = chiave(parola);
     var migliore = null;
-    (DATI.coppie || []).forEach(function (c) {
+    COPPIE_MOTORE.forEach(function (c) {
       var punteggio = 0;
       tokenizza(c[latoCercato]).forEach(function (t) {
         var s = somiglianza(kCercato, chiave(t));

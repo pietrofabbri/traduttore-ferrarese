@@ -221,6 +221,10 @@ def impara(corpo, glossario=None, italiano=None) -> list:
     # supporto che le manca. E' un difetto che si vede solo su un caso vero.
     raccolte = {}
     for coppia in corpo.coppie_valide():
+        # Le regole si imparano dalle frasi della varieta' del traduttore
+        # (0.59): una desinenza di un paese non e' una regola della citta'.
+        if (coppia.varieta or "cittadino") != "cittadino":
+            continue
         it = normalizza.tokenizza_chiave(coppia.italiano)
         fe = normalizza.tokenizza_chiave(coppia.ferrarese)
         for parola_it, parola_fe in allinea(it, fe):

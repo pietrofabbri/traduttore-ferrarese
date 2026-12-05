@@ -73,7 +73,7 @@ un dizionario che non esiste.
 cd traduttore-ferrarese
 export PYTHONPATH=sorgenti
 python3 -m traduttore.cli verbi            # le forme verbali attestate e i buchi
-python3 prove/test_traduttore.py           # 469 test
+python3 prove/test_traduttore.py           # 473 test
 python3 -m traduttore.cli italiano         # che cos'e' una parola in
                                            # italiano, e il buco
 python3 prove/ci_locale.py                 # i passi del workflow, in locale
@@ -207,6 +207,19 @@ ricavate — `plurale` e `analogia` — non sono attestate: non si dichiarano `D
 non si scrivono nel glossario; se una e' sbagliata la si corregge con una
 correzione, che entra come voce che corregge.
 
+**Ogni correzione ha la sua varieta', e conta solo dentro di essa** (0.59). Il
+margine si conta fra correzioni della stessa varieta' (la chiave dell'elemento
+porta `@centrale`, `@occidentale`...; per il cittadino resta quella di prima), e
+quello che una correzione crea — voce, regola di frase, coppia — porta la sua
+varieta'. Il traduttore parla il **cittadino** (`glossario.VARIETA_DEL_TRADUTTORE`,
+copia in pagina): dall'italiano rispondono solo voci, coppie e regole del
+cittadino; quelle delle altre varieta' stanno nel glossario e nelle pagine con
+la loro etichetta, e si riconoscono dal ferrarese. La varieta' si ricava dal
+**luogo** secondo `dati/varieta.json`, non dall'etichetta che la persona si da':
+«Villanova» di Ferrara (Villanova di Denore) e' fuori dalle mura, quindi
+`centrale`. Una correzione con la varieta' sbagliata si respinge con il motivo e
+si reimporta con quella giusta, firmata dalla stessa persona.
+
 La grafia e' una sola, all'italiana (0.42): le voci di Bigoni si convertono
 **alla lettura** con `sorgenti/traduttore/grafia.py`, e `dati/glossario.jsonl`
 resta come la fonte lo scrive. Non si riscrivono a mano le forme di S006 nel
@@ -271,6 +284,11 @@ lavorare:
    e la fonte, e quattro varieta' su cinque sono **vuote dichiarate**. La
    domanda che resta e' chi le riempi e come: comincia dall'occidentale, dove
    la differenza dal cittadino si sente di piu'.
+   **Dal 2026-12-05 (0.59)** il centrale non e' piu' vuoto (due parole, una
+   regola di frase, sei frasi di una parlante di Villanova di Denore) e il
+   motore distingue le varieta' (§4 bis). Il traduttore pero' parla solo il
+   cittadino: una scelta della varieta' nella pagina avra' senso quando una
+   seconda varieta' avra' abbastanza voci da non essere solo buchi.
 3. **Chi approva le proposte del livello IA.** La destinazione esiste e
    funziona: `dati/proposte/proposte.jsonl`, con il modulo `proposte.py`, i
    controlli M1&ndash;M4 e il comando `proposte`. Resta aperto **chi** approva e
@@ -401,6 +419,26 @@ lavorare:
     niente di la', e aggiornare il patto e' una scelta esplicita.
     Il 2026-11-20 il patto e' stato portato dalla 0.34 alla 0.56 (glossario
     19073 righe, coppie 52): il viaggio di andata e ritorno resta al 96%.
+
+13. **Come cresce il traduttore se arrivano correzioni e non fonti.** (Aperta
+    il 2026-12-05.) Il titolare prevede poche fonti nuove e molte correzioni.
+    Il motore e' **deterministico**: dizionario, tabelle e regole dichiarate,
+    con la fonte di ogni pezzo; il livello IA e' facoltativo e scrive solo
+    proposte. Un piccolo modello di traduzione addestrato sul ferrarese non e'
+    possibile con questi dati (52 frasi parallele, voci quasi tutte non
+    verificate) e romperebbe la regola 1: scriverebbe ferrarese plausibile e
+    inventato. Il collo di bottiglia e' il **tempo dei parlanti**, e due
+    leve lo allargano senza cambiare il principio: (a) un modello linguistico
+    generale usato **fuori linea** per preparare traduzioni candidate delle
+    frasi da chiedere (con il glossario e le regole come contesto), cosi' che
+    il parlante dica «si'» o corregga invece di scrivere da zero, e i
+    candidati restino proposte (`dati/proposte/`, M1–M4) finche' un parlante
+    non li conferma; (b) scegliere le domande per **valore atteso**
+    (frequenza della parola per incertezza della risposta), come fa gia' il
+    gruppo «Le letture più dubbie». Resta da decidere anche la soglia del
+    margine (2 persone concordi): con pochi parlanti per varieta' puo'
+    fermare tutto, e la conferma del curatore (`correzioni conferma`) e' oggi
+    l'unica scorciatoia.
 
 ## 7. Il rapporto con «I cinque duchi»
 

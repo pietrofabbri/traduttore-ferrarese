@@ -536,10 +536,32 @@ FUNZIONALI_IT = {"che", "per", "di", "a", "da", "in", "con", "su", "tra", "fra",
                  "del", "della", "al", "alla", "nel", "nella", "dal", "dalla"}
 
 
+# La varieta' che il traduttore parla (0.59). Le voci delle altre quattro
+# restano nel glossario, si trovano dal ferrarese e stanno nelle pagine con la
+# loro etichetta, ma dall'italiano non rispondono: «domani» detto a Villanova
+# di Denore (`dman`, centrale) non e' «domani» detto in citta'. Fino alla 0.58
+# il motore non guardava la varieta', perche' tutte le voci erano del
+# cittadino; con le prime correzioni dal resto della provincia una sola
+# persona di un paese avrebbe cambiato il ferrarese di citta'. La copia della
+# pagina e' `VARIETA_DEL_TRADUTTORE` in `modello.html`.
+VARIETA_DEL_TRADUTTORE = "cittadino"
+
+
+def della_varieta_del_traduttore(oggetto) -> bool:
+    """Una voce, una coppia o una regola senza varieta' e' del cittadino."""
+    varieta = getattr(oggetto, "varieta", None)
+    if varieta is None and isinstance(oggetto, dict):
+        varieta = oggetto.get("varieta")
+    return (varieta or VARIETA_DEL_TRADUTTORE) == VARIETA_DEL_TRADUTTORE
+
+
 def chiave_italiana_ammessa(voce, chiave_indice: str) -> bool:
     """Una voce non verificata non risponde per una parola funzionale, ne'
     come significato principale ne' come uno dei secondari («sicura» non e'
-    «per» solo perche' la glossa del Ferri contiene «per»)."""
+    «per» solo perche' la glossa del Ferri contiene «per»). E una voce di
+    un'altra varieta' non risponde dall'italiano, nemmeno se corregge (0.59)."""
+    if not della_varieta_del_traduttore(voce):
+        return False
     if voce.attendibilita == "D" or voce.corregge:
         return True
     return chiave_indice not in FUNZIONALI_IT

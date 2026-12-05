@@ -1,7 +1,7 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.58
-data: 2026-12-03
+versione: 0.59
+data: 2026-12-05
 ---
 
 # Registro delle modifiche
@@ -23,6 +23,50 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.59 — 2026-12-05 · Ogni correzione ha la sua varieta', e il traduttore parla il cittadino
+
+**Perché.** Le prime correzioni arrivate da fuori citta' hanno mostrato che il
+sistema presupponeva una varieta' sola: il margine contava insieme persone di
+varieta' diverse (la chiave era «parola|cena») e il motore non guardava la
+varieta' delle voci. Una persona di un paese, confermata, avrebbe cambiato il
+ferrarese di citta' — contro la regola che una voce di una varieta' non si usa come
+se fosse un'altra. Il titolare prevede poche fonti nuove e molte correzioni, dal
+resto della provincia: senza questo, ogni correzione di un paese sarebbe stata un
+danno o uno scarto.
+
+- **Il margine si conta dentro una varieta'**: la chiave di un elemento porta la
+  varieta' quando non e' il cittadino (`parola@centrale|cena`); per il cittadino
+  resta quella di prima.
+- **Il traduttore parla il cittadino** (`glossario.VARIETA_DEL_TRADUTTORE`, copia
+  in pagina): dall'italiano rispondono solo voci, coppie e regole di frase del
+  cittadino. Le altre restano nel glossario e in `frasi.html` con l'etichetta, e
+  si riconoscono dal ferrarese. Anche `impara` impara solo dalle coppie del
+  cittadino.
+- **Due righe della stessa persona in due varieta' non sono un doppione**: la
+  varieta' entra nella chiave di `correzioni importa`.
+
+**Le risposte di Vittoria Colombani, al posto giusto.** «Villanova» e' Villanova
+di Denore (precisato da Pietro Fabbri): fuori dalle mura, quindi `centrale` in
+`dati/varieta.json`. X0001–X0006 (dichiarate `cittadino`) sono respinte con il
+motivo e reimportate come X0007–X0012 `centrale`, firmate da lei; poi confermate
+dal curatore su sua indicazione e promosse. Il centrale non e' piu' vuoto: `zena`
+(cena) e `dman` (domani) come voci `D`, la regola di frase «dopo» davanti a
+consonante → `dop`, e sei frasi intere (F0056–F0061). Il traduttore di citta'
+risponde come prima: «dopo cena» → `dopo zéna`, «fino a domani» → `fin a admàn`.
+Il glossario conta **2610 locuzioni** e **16465 parole singole**.
+
+**Un controllo con due nomi.** F14 segnala sia le trascrizioni che non tornano con
+le regole sia le varieta' con parole e senza suoni; con il centrale non piu' vuoto
+il secondo arrivava prima e un test leggeva quello sbagliato. Il test ora sceglie
+per oggetto; rinominare costerebbe un giro di documenti, ed e' annotato qui.
+
+**Una domanda nuova in `AGENTS.md` §6 (punto 13)**: come cresce il traduttore se
+arrivano correzioni e non fonti — candidati preparati fuori linea da un modello
+generale, domande scelte per valore atteso, e la soglia del margine.
+
+**Verifiche.** 473 test (erano 469): quattro sulla varieta'. Equivalenza Python e
+pagina su 70 frasi, 0 divergenze. `verifica`: 0 errori.
 
 ## 0.58 — 2026-12-03 · Le prime risposte di una parlante, e un file generato che non tornava
 

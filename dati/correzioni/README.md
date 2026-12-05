@@ -63,7 +63,13 @@ pagina «Invia» ──► segnalazione GitHub ──► workflow «Correzioni»
    | `grafia` | «`ŋ` → `n` dopo `a`, prima di `d`» | 3 e 0 | una voce `I` e `da_verificare` per ogni voce candidata della stessa fonte: è la regola applicata, non un ascolto |
 
    Una correzione è **contraria** a un elemento se per la stessa parola (e lo stesso
-   contesto) scrive un'altra forma, o la lascia com'era. Quando **tutti** gli elementi
+   contesto) scrive un'altra forma, o la lascia com'era. **Concordi e contrarie si
+   contano dentro la stessa varietà** (0.59): la chiave di un elemento del
+   cittadino è `parola|casa`, quella di un'altra varietà porta il suo nome
+   (`parola@centrale|casa`), e quello che si crea porta la varietà. Il traduttore
+   parla il cittadino: voci, coppie e regole delle altre varietà restano
+   pubblicate ma dall'italiano non rispondono. Due righe della stessa persona per
+   la stessa frase in due varietà non sono un doppione. Quando **tutti** gli elementi
    di una correzione sono nel traduttore, entra anche lei per intero: la frase come
    coppia `D` (la prossima volta il traduttore la trova identica) e la pronuncia come
    trascrizione `D`. La correzione passa a `stato: "applicata"` e dice che cosa ha

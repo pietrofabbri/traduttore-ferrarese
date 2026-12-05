@@ -245,9 +245,13 @@ def controlla_inferenze(inferenze: list, ids_esistenti=None) -> list:
 # --- l'importazione -------------------------------------------------------------
 
 def _chiave_correzione(riga: dict) -> tuple:
+    """Quando due righe sono la stessa correzione. La varieta' ne fa parte
+    (0.59): la stessa frase della stessa persona dichiarata in un'altra
+    varieta' e' un altro fatto, e la riga corretta deve poter entrare."""
     return (normalizza.chiave(riga.get("italiano") or ""),
             normalizza.chiave(riga.get("ferrarese") or ""),
-            normalizza.chiave(riga.get("chi") or ""))
+            normalizza.chiave(riga.get("chi") or ""),
+            riga.get("varieta") or VARIETA_PREDEFINITA)
 
 
 # Chi scrive e che varieta' parla, quando la riga non lo dice. Dal 0.40 il sito
@@ -809,6 +813,12 @@ def elementi(motore, correzione: dict) -> list:
     from . import grammatica
     coppie = allinea(motore, correzione)
     risultato = []
+    # Il margine si conta dentro una varieta' (0.59): una forma di Villanova di
+    # Denore non conferma ne' smentisce una forma della citta'. Per il
+    # cittadino la chiave resta quella di prima («parola|casa»); per le altre
+    # porta la varieta' («parola@centrale|casa»).
+    varieta = correzione.get("varieta") or "cittadino"
+    segno = "" if varieta == "cittadino" else "@" + varieta
     for i, c in enumerate(coppie):
         italiano = (c["italiano"] or "").strip()
         if not italiano or " " in italiano:
@@ -819,21 +829,23 @@ def elementi(motore, correzione: dict) -> list:
             seguente = next((d["corretto"] for d in coppie[i + 1:]
                              if d["corretto"]), "")
             ctx = grammatica.contesto(seguente.split(" ")[0])
-            gruppo = "funzionale|%s|%s" % (chiave_italiano(italiano), ctx)
+            gruppo = "funzionale%s|%s|%s" % (segno, chiave_italiano(italiano),
+                                             ctx)
             risultato.append({
                 "tipo": "conferma" if c["tipo"] == "confermata"
                 else "funzionale", "gruppo": gruppo,
                 "italiano": _minuscola(italiano), "contesto": ctx,
                 "ferrarese": c["corretto"]})
         elif c["tipo"] in ("forma", "sostituzione"):
-            gruppo = "parola|" + chiave_italiano(italiano)
+            gruppo = "parola%s|%s" % (segno, chiave_italiano(italiano))
             risultato.append({"tipo": "parola", "gruppo": gruppo,
                               "italiano": italiano,
                               "ferrarese": c["corretto"],
                               "proposto": c["proposto"], "voce": c["voce"]})
         elif c["tipo"] == "confermata":
             risultato.append({"tipo": "conferma",
-                              "gruppo": "parola|" + chiave_italiano(italiano),
+                              "gruppo": "parola%s|%s" % (
+                                  segno, chiave_italiano(italiano)),
                               "italiano": italiano,
                               "ferrarese": c["corretto"]})
     for e in risultato:

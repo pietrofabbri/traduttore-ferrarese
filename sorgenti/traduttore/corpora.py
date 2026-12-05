@@ -184,6 +184,15 @@ class Corpus:
     def __len__(self) -> int:
         return len(self.coppie)
 
+    def della_varieta(self, varieta: str) -> "Corpus":
+        """Le coppie di una varieta' (senza varieta' = cittadino) e i proverbi.
+
+        Il motore cerca le frasi intere solo in questa vista (0.59): una frase
+        corretta da una persona di un paese non e' la frase della citta'."""
+        return Corpus([c for c in self.coppie
+                       if (c.varieta or "cittadino") == varieta],
+                      list(self.proverbi))
+
     def coppie_valide(self) -> list:
         return [c for c in self.coppie if c.valida()]
 

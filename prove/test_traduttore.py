@@ -2563,8 +2563,13 @@ class TestVarieta(unittest.TestCase):
         # Chiamata senza dati la funzione direbbe che tutte e cinque sono
         # vuote: il test passa i dati perche' e' cosi' che si usa nel pannello.
         vuote = varieta.vuote(conteggi)
-        self.assertEqual(vuote, ["centrale", "occidentale", "orientale", "transpadano"])
-        self.assertEqual(conteggi["cittadino"]["glossario"], len(glossario))
+        # Dalla 0.59 il centrale non e' piu' vuoto: due parole, una regola di
+        # frase e sei frasi di Vittoria Colombani (Villanova di Denore).
+        self.assertEqual(vuote, ["occidentale", "orientale", "transpadano"])
+        # Le voci si dividono fra le varieta' e non se ne perde nessuna.
+        self.assertEqual(sum(c["glossario"] for c in conteggi.values()),
+                         len(glossario))
+        self.assertEqual(conteggi["centrale"]["glossario"], 2)
         self.assertNotIn("cittadino", vuote)
 
     def test_i_codici_sono_cinque_e_non_di_piu(self):
@@ -3279,7 +3284,11 @@ class TestConfrontoConLaFonte(unittest.TestCase):
         glossario, corpus, varieta, fonetica, _ = _dati_del_repository()
         for p in verifica_dati.controlla_fonetica(fonetica, glossario,
                                                  corpus, varieta):
-            if p.codice == "F14":
+            # F14 ha due voci: le trascrizioni che non tornano con le regole
+            # (oggetto `dati/fonetica.jsonl`) e le varieta' con parole e
+            # senza suoni (oggetto la varieta'). Dalla 0.59 il centrale ha
+            # parole, quindi il secondo arriva prima: si sceglie per oggetto.
+            if p.codice == "F14" and p.dove == "dati/fonetica.jsonl":
                 return p
         return None
 
@@ -7351,6 +7360,57 @@ class TestSeiEDaiDavantiAUnSingolare(unittest.TestCase):
         self.assertTrue(verbi.seguito_singolare("sei", "bravo"))
         self.assertFalse(verbi.seguito_singolare("sei", "mele"))
         self.assertFalse(verbi.seguito_singolare("tre", "bravo"))
+
+
+
+class TestLaVarietaDelTraduttore(unittest.TestCase):
+    """0.59: le correzioni sanno di che varieta' sono, e il motore anche.
+
+    Le prime correzioni sono arrivate da Villanova di Denore (centrale). Fino
+    alla 0.58 il margine contava insieme le varieta' e il motore non le
+    distingueva: una persona di un paese avrebbe cambiato il ferrarese di
+    citta'. Ora una voce, una coppia o una regola di frase di un'altra varieta'
+    resta pubblicata ma dall'italiano non risponde.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        from traduttore.cli import carica
+        cls.motore = carica()
+
+    def test_una_voce_del_centrale_non_risponde_per_la_citta(self):
+        voce = self.motore.glossario.per_id("V19092")
+        self.assertEqual((voce.ferrarese, voce.varieta), ("dman", "centrale"))
+        self.assertEqual(self.motore.traduci("domani").testo, "admàn")
+        self.assertEqual(self.motore.traduci("fino a domani").testo,
+                         "fin a admàn")
+
+    def test_la_frase_e_la_regola_del_centrale_restano_pubblicate(self):
+        from traduttore import frase
+        coppie = [c for c in self.motore.corpus_intero.coppie
+                  if c.varieta == "centrale"]
+        self.assertEqual(len(coppie), 6)
+        self.assertFalse([c for c in self.motore.corpus.coppie
+                          if c.varieta == "centrale"])
+        # La regola «dopo» → `dop` e' nel file ma non vale per il cittadino.
+        self.assertIsNone(frase.cerca_contesto("dopo", "consonante"))
+        self.assertEqual(self.motore.traduci("dopo cena").testo, "dopo zéna")
+
+    def test_il_margine_si_conta_dentro_una_varieta(self):
+        from traduttore import correzioni
+        base = {"italiano": "il cane", "proposta": "al can",
+                "ferrarese": "al cagn", "chi": "prova"}
+        citta = correzioni.elementi(self.motore, dict(base, varieta="cittadino"))
+        paese = correzioni.elementi(self.motore, dict(base, varieta="centrale"))
+        self.assertTrue(all("@" not in e["elemento"] for e in citta))
+        self.assertTrue(paese and all("@centrale" in e["elemento"] for e in paese))
+
+    def test_la_stessa_frase_in_un_altra_varieta_non_e_un_doppione(self):
+        from traduttore import correzioni
+        riga = {"italiano": "cena", "ferrarese": "zena", "chi": "prova"}
+        self.assertNotEqual(
+            correzioni._chiave_correzione(dict(riga, varieta="cittadino")),
+            correzioni._chiave_correzione(dict(riga, varieta="centrale")))
 
 
 if __name__ == "__main__":

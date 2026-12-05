@@ -45,6 +45,10 @@ def carica(percorso: str = None) -> dict:
     if os.path.exists(percorso):
         with io.open(percorso, encoding="utf-8") as f:
             for r in json.load(f).get("regole", []):
+                # Le regole di un'altra varieta' non valgono per il traduttore
+                # (0.59, `glossario.VARIETA_DEL_TRADUTTORE`).
+                if (r.get("varieta") or "cittadino") != "cittadino":
+                    continue
                 regole[(normalizza.normale(r["italiano"]), r["contesto"])] = r
     _cache[percorso] = regole
     return regole

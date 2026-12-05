@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 from . import frase as frase_modulo
 from . import grammatica
 from . import italiano, morfologia, normalizza, pronominali, verbi
-from .glossario import IT_FE
+from .glossario import IT_FE, VARIETA_DEL_TRADUTTORE
 
 # Le quattro origini, e la confidenza che portano con se'.
 ORIGINE = {
@@ -151,7 +151,10 @@ class Motore:
     def __init__(self, glossario, corpus, regole=None, modello=None,
                  soglia_rifiuto: float = SOGLIA_RIFIUTO, italiano_analisi=None):
         self.glossario = glossario
-        self.corpus = corpus
+        # Le frasi intere si cercano solo fra le coppie della varieta' del
+        # traduttore (0.59); `corpus_intero` resta per i conteggi.
+        self.corpus_intero = corpus
+        self.corpus = corpus.della_varieta(VARIETA_DEL_TRADUTTORE)
         self.regole = regole or []
         # L'analizzatore grammaticale dell'italiano. Senza di lui il livello 3
         # lavora come ha sempre lavorato, per desinenza; con lui una regola
@@ -542,8 +545,9 @@ class Motore:
         """Che cosa sa il motore, in numeri. Serve al pannello del gioco."""
         return {
             "voci_glossario": len(self.glossario),
-            "coppie": len(self.corpus.coppie_valide()),
-            "coppie_senza_fonte": sum(1 for c in self.corpus.coppie if not c.valida()),
+            "coppie": len(self.corpus_intero.coppie_valide()),
+            "coppie_senza_fonte": sum(1 for c in self.corpus_intero.coppie
+                                      if not c.valida()),
             "proverbi": len(self.corpus.proverbi),
             "regole": len(self.regole),
             # Le varieta' coperte: un numero solo che dica «tutte le voci» mente

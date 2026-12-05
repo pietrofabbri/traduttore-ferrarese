@@ -52,7 +52,10 @@ ESITI = ("si_dice", "non_si_dice", "non_la_conosco")
 # fonte che contiene voci di un'altra misura la cosa sbagliata.
 AUTORI = (("Ferri", "S004"), ("Biondelli", "S001"),
           ("wikipedia.org/wiki/Dialetto_ferrarese", "S002"),
-          ("Nannini", "S005"))
+          ("Nannini", "S005"),
+          # Le voci nate da una correzione promossa (0.40) non vengono da un
+          # vocabolario: hanno una famiglia loro, e non si estraggono.
+          ("correzioni X", "correzioni"))
 ALTRO = "altro"
 
 # Il livello di confidenza dell'intervallo. 95% e' la convenzione; e' scritto

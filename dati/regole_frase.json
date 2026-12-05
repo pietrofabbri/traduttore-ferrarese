@@ -1,4 +1,17 @@
 {
-  "regole": [],
+  "regole": [
+    {
+      "italiano": "dopo",
+      "contesto": "consonante",
+      "ferrarese": "dop",
+      "varieta": "centrale",
+      "fonte": "correzioni X0011 (Vittoria Colombani), 1 concordi e nessuna contraria",
+      "da": [
+        "X0011"
+      ],
+      "elemento": "funzionale@centrale|dopo|consonante|dop",
+      "data": "2026-12-05"
+    }
+  ],
   "_nota": "Le regole di frase: una parola funzionale italiana e la sua resa ferrarese davanti a vocale, a consonante o in fine di frase. File scritto da `correzioni promuovi`, mai a mano: ogni regola viene da correzioni di parlanti che la sostengono e che nessuna smentisce. Vedi dati/correzioni/README.md."
 }

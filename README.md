@@ -1,6 +1,6 @@
 ---
 titolo: Traduttore italiano-ferrarese
-versione: 0.59
+versione: 0.60
 data: 2026-12-05
 autore: progetto «I cinque duchi»
 ---
@@ -593,12 +593,31 @@ traduttore-ferrarese/
   .github/workflows/   verifica continua e pubblicazione
 ```
 
-## Il livello 4 non e' nella pagina
+## L'IA nella pagina: una seconda risposta, non un livello
 
-La pagina web e' statica e non ha chiavi dentro. Chi la usa vede i livelli
-1, 2, 3 e 5. E' una scelta deliberata: la pagina si distribuisce con un
-doppio clic e funziona senza rete, il che significa che nessuna chiave puo'
-esserci dentro.
+La pagina web e' statica e non ha chiavi dentro: il motore della pagina usa
+i livelli 1, 2, 3 e 5, e funziona senza rete. Dalla 0.60 il traduttore ha
+anche un pannello **«Chiedi all'IA una proposta»**, per il titolare e i
+parlanti adulti:
+
+- ognuno mette la **sua** chiave dell'API di Anthropic in «Chiave e modello»;
+  resta nel suo browser, e la pagina la manda solo a `api.anthropic.com`, solo
+  premendo «Chiedi la proposta» (AGENTS.md §2, seconda eccezione di rete);
+- il modello (predefinito `claude-sonnet-5-5`; si puo' scegliere
+  `claude-haiku-5-5`, piu' economico, o `claude-opus-5-5`) riceve la frase, la
+  traduzione del motore con l'origine di ogni parola, fino a tre voci del
+  glossario per parola (di ogni varieta', con l'etichetta) e le otto frasi
+  parallele piu' vicine, e risponde in JSON dichiarando per ogni parola se e'
+  attestata e da quale voce o frase;
+- la pagina **controlla** ogni parola dichiarata attestata: se la voce o la
+  frase non esiste, o non contiene quella parola, la mostra barrata
+  («falsa»); le ipotesi del modello sono tratteggiate;
+- la proposta non cambia la traduzione del motore e non entra nei dati: con
+  «E' giusta: usala come correzione» finisce nel modulo di correzione, dove
+  il parlante la rilegge e la invia come qualunque correzione.
+
+Le istruzioni del modello sono in `sorgenti/traduttore/modello.py`
+(`ISTRUZIONI_FRASE`); un test controlla che la pagina usi quelle.
 
 ## I dati, e dove metterli
 
@@ -950,7 +969,7 @@ leggono le loro tabelle in `dati/grammatica.json`.
 ## I controlli
 
 ```bash
-python3 prove/test_traduttore.py     # 473 test
+python3 prove/test_traduttore.py     # 479 test
 python3 prove/ci_locale.py           # i passi del workflow, in locale
 python3 prove/scanner.py             # caratteri sbagliati nei file tracciati
 python3 raccolta/copertura.py        # quanto italiano copre il glossario

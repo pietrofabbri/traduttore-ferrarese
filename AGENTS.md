@@ -39,6 +39,23 @@ un dizionario che non esiste.
   solo verso questo repository; senza token la pagina non chiama nessuno e
   funziona da `file://` come prima. E' **una riga sola**, marcata
   `RETE-DICHIARATA`, e il controllo della CI rifiuta ogni altra chiamata.
+  **Una seconda eccezione, decisa il 2026-12-08 da chi usa il sito:** il
+  pulsante «Chiedi la proposta» del pannello IA (pagina del traduttore) chiama
+  l'API di Anthropic (`https://api.anthropic.com/v1/messages`, scritto per
+  esteso sulla riga) con la chiave **personale** di chi usa la pagina, salvata
+  nel suo browser (`localStorage`, chiave `traduttore-ferrarese-ia`). Parte
+  solo premendolo; senza chiave non parte niente. Anche questa e' una riga
+  sola, marcata `RETE-DICHIARATA (IA)`; il test di `TestVerificaACampione`
+  ammette al massimo queste due righe e controlla l'indirizzo di ciascuna.
+  Pubblico previsto: il titolare e i parlanti adulti. La proposta dell'IA **non
+  e' una fonte** (regola 1): la pagina controlla ogni parola che il modello
+  dice attestata contro la voce o la frase che cita, mostra barrate quelle
+  false e tratteggiate le ipotesi, e la proposta entra nei dati solo come
+  correzione di un parlante («E' giusta» la copia nel modulo di correzione,
+  con una nota che dice da dove viene; la persona la rilegge e la invia).
+  Le istruzioni del modello stanno in un posto solo,
+  `traduttore/modello.py` (`ISTRUZIONI_FRASE`, `MODELLI_PAGINA`), e arrivano
+  alla pagina nei dati.
 - **Un rimando non e' una richiesta.** Nella pagina si puo' mettere un
   `<a href>` verso la fonte di una voce — e nella colonna del significato
   moderno c'e', perche' una fonte citata e non cliccabile e' una dichiarazione.
@@ -73,7 +90,7 @@ un dizionario che non esiste.
 cd traduttore-ferrarese
 export PYTHONPATH=sorgenti
 python3 -m traduttore.cli verbi            # le forme verbali attestate e i buchi
-python3 prove/test_traduttore.py           # 473 test
+python3 prove/test_traduttore.py           # 479 test
 python3 -m traduttore.cli italiano         # che cos'e' una parola in
                                            # italiano, e il buco
 python3 prove/ci_locale.py                 # i passi del workflow, in locale
@@ -439,6 +456,12 @@ lavorare:
     margine (2 persone concordi): con pochi parlanti per varieta' puo'
     fermare tutto, e la conferma del curatore (`correzioni conferma`) e' oggi
     l'unica scorciatoia.
+    *Stato al 2026-12-08 (0.60):* la leva (a) esiste anche **in linea**, nel
+    pannello IA della pagina del traduttore (§2): il parlante chiede una
+    proposta, la pagina la controlla parola per parola contro i dati, e il
+    parlante la conferma o la corregge nel modulo di correzione. Restano
+    aperti: la versione fuori linea per le domande della revisione, e il
+    valore atteso.
 
 ## 7. Il rapporto con «I cinque duchi»
 

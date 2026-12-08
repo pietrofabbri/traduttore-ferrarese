@@ -1,7 +1,7 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.59
-data: 2026-12-05
+versione: 0.60
+data: 2026-12-08
 ---
 
 # Registro delle modifiche
@@ -23,6 +23,53 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.60 — 2026-12-08 · L'IA nella pagina del traduttore, con la chiave di chi la usa
+
+**Perché.** Il titolare ha chiesto, accanto al motore deterministico, un modello
+linguistico usabile dallo stesso sito; ha scelto lui la forma: **chiave
+personale** (ognuno mette la sua chiave Anthropic nel browser, niente server e
+niente costi per il progetto) e un pubblico di **titolare e parlanti adulti**.
+Il motore resta quello che e' — dizionario, tabelle e regole con la fonte — e
+l'IA diventa una seconda risposta, che serve dove il motore ha buchi o mette
+insieme parole senza grammatica, e che arriva nei dati solo passando da un
+parlante.
+
+- **Il pannello «Chiedi all'IA una proposta»** sotto la traduzione: il modello
+  riceve la frase, la traduzione del motore con l'origine di ogni parola, fino a
+  tre voci per parola (di ogni varieta', con l'etichetta; per le parole senza
+  voce, quelle che cominciano con le stesse quattro lettere) e le otto frasi
+  parallele piu' vicine. Risponde in JSON, parola per parola, dicendo se e'
+  attestata e da dove.
+- **La pagina controlla il modello**: una parola dichiarata attestata deve stare
+  nella voce o nella frase citata, dal lato della lingua d'arrivo; se no e'
+  mostrata barrata. Le ipotesi sono tratteggiate. Il conto (attestate, ipotesi,
+  false) e' scritto sotto la proposta.
+- **«E' giusta: usala come correzione»** copia la proposta nel modulo di
+  correzione con la nota «proposta dell'IA (modello), riletta e confermata da
+  chi corregge»; la persona la rilegge e la invia. Nessun'altra strada porta la
+  proposta nei dati.
+- **Una seconda eccezione di rete** (AGENTS.md §2): una riga marcata
+  `RETE-DICHIARATA (IA)` verso `https://api.anthropic.com/v1/messages`, solo
+  premendo il pulsante e solo con la chiave salvata. Il test ammette due righe
+  di rete e controlla l'indirizzo di ciascuna; il piede di pagina non dice piu'
+  «nessuna richiesta di rete», dice quando la pagina chiama e chi.
+- **Le istruzioni in un posto solo**: `traduttore/modello.py` ha
+  `ISTRUZIONI_FRASE`, `MODELLI_PAGINA` e `INDIRIZZO_API`; `costruisci_web.py`
+  le mette nei dati della pagina (`DATI.ia`). Il modello predefinito era
+  `claude-sonnet-5`, un nome superato: ora `claude-sonnet-5-5` (con
+  `claude-haiku-5-5` e `claude-opus-5-5` da scegliere), dalla tabella della
+  documentazione Anthropic letta oggi.
+
+**Da sapere.** La chiamata vera non e' provata dalla CI (vuole una chiave e
+costa): e' provata la pagina con una risposta finta in un browser vero
+(Playwright), e i controlli in `node`. La prima prova con una chiave vera la fa
+il titolare.
+
+**Verifiche.** 479 test (erano 473): sei in `TestLaPropostaDellIA` (il
+controllo delle parole attestate, la fonte inventata, la direzione inversa, il
+JSON dentro un blocco di codice, il contesto, le istruzioni uguali a quelle del
+modulo); cambiato il test delle righe di rete.
 
 ## 0.59 — 2026-12-05 · Ogni correzione ha la sua varieta', e il traduttore parla il cittadino
 

@@ -313,9 +313,10 @@
 
 
   <footer>
-    Progetto di &laquo;I cinque duchi&raquo;. Nessun account, nessun server, nessuna richiesta di rete:
-    la pagina funziona anche senza connessione.
-    Il livello &laquo;modello&raquo; non e' in questa pagina: richiede una chiave e gira solo dal terminale.
+    Progetto di &laquo;I cinque duchi&raquo;. Nessun account, nessun server, nessuna telemetria:
+    la pagina funziona anche senza connessione. Chiama la rete solo in due casi, quando premi tu
+    e con una chiave tua salvata nel browser: &laquo;Invia&raquo; di una correzione (GitHub) e
+    &laquo;Chiedi la proposta&raquo; dell&rsquo;IA (Anthropic).
   </footer>
 </main>
 
@@ -1836,11 +1837,231 @@ function tokenizza(t) {
     });
   }
 
+  // --- la proposta dell'IA (0.60) ------------------------------------------
+  // Un modello linguistico, chiamato da questo browser con la chiave di chi
+  // usa la pagina. Non e' un livello del motore e non cambia la traduzione
+  // qui sopra: e' una seconda risposta, scritta in un altro colore, che entra
+  // nel traduttore solo se un parlante la usa come correzione. Le istruzioni
+  // stanno in `traduttore/modello.py` (ISTRUZIONI_FRASE) e arrivano nei dati.
+  var CHIAVE_IA = "traduttore-ferrarese-ia";
+  function leggiIA() {
+    try { return JSON.parse(window.localStorage.getItem(CHIAVE_IA) || "{}"); }
+    catch (e) { return {}; }
+  }
+  function salvaIA() {
+    var i = { chiave: el("chiaveIA").value.trim(), modello: el("modelloIA").value };
+    try { window.localStorage.setItem(CHIAVE_IA, JSON.stringify(i)); } catch (e) { /* niente */ }
+    return i;
+  }
+  function voceCorta(v) {
+    var c = { id: v.id, it: v.it || "", fe: v.fe || "" };
+    if (v.varieta && v.varieta !== VARIETA_DEL_TRADUTTORE) c.varieta = v.varieta;
+    if (v.attendibilita) c.attendibilita = v.attendibilita;
+    if ((v.varianti || []).length) c.varianti = v.varianti;
+    return c;
+  }
+  // Il contesto che il modello riceve: la traduzione del motore parola per
+  // parola, fino a tre voci per ogni parola della frase (e, per le parole che
+  // il glossario non ha, fino a tre voci che cominciano allo stesso modo), e
+  // le otto frasi parallele che hanno piu' parole in comune con la frase.
+  // Tutte le varieta' entrano, con l'etichetta: il modello sa che la sua e'
+  // il cittadino.
+  // L'indice del contesto ha tutte le varieta' (quello del motore, dal lato
+  // italiano, ha solo il cittadino): si costruisce alla prima richiesta, e
+  // dentro ogni chiave il cittadino viene prima.
+  var INDICE_IA = {};
+  function indiceIA(lato) {
+    if (INDICE_IA[lato]) return INDICE_IA[lato];
+    var indice = {};
+    VOCI.forEach(function (v) {
+      var forme = lato === "it" ? chiaviResi(v.it, v.principale_it)
+        : chiaviResi(v.fe, v.principale_fe).concat(v.varianti || []);
+      forme.forEach(function (f) {
+        var k = chiave(f); if (!k) return;
+        if ((indice[k] || []).indexOf(v) === -1) (indice[k] = indice[k] || []).push(v);
+      });
+    });
+    Object.keys(indice).forEach(function (k) {
+      indice[k].sort(function (a, b) { return (dellaVarieta(a) ? 0 : 1) - (dellaVarieta(b) ? 0 : 1); });
+    });
+    return (INDICE_IA[lato] = indice);
+  }
+  function contestoIA(ultima) {
+    var lato = ultima.direzione === "it-fe" ? "it" : "fe";
+    var indice = indiceIA(lato);
+    var chiavi = tokenizza(ultima.italiano).map(chiave).filter(function (k) { return k; });
+    var viste = {}, voci = [];
+    function prendi(v) {
+      if (viste[v.id] || voci.length >= 40) return;
+      viste[v.id] = true; voci.push(voceCorta(v));
+    }
+    var tutte = null;
+    chiavi.forEach(function (k) {
+      var trovate = indice[k] || [];
+      trovate.slice(0, 3).forEach(prendi);
+      if (!trovate.length && k.length >= 4) {
+        tutte = tutte || Object.keys(indice);
+        var radice = k.slice(0, 4), n = 0;
+        for (var i = 0; i < tutte.length && n < 3; i++) {
+          if (tutte[i].slice(0, 4) === radice) { prendi(indice[tutte[i]][0]); n++; }
+        }
+      }
+    });
+    var cercate = {};
+    chiavi.forEach(function (k) { if (FUNZIONALI_IT.indexOf(k) === -1) cercate[k] = true; });
+    var frasi = (DATI.coppie || []).map(function (c) {
+      var punti = 0, gia = {};
+      tokenizza(lato === "it" ? c.it : c.fe).forEach(function (t) {
+        var k = chiave(t);
+        if (cercate[k] && !gia[k]) { punti++; gia[k] = true; }
+      });
+      return { c: c, punti: punti + (dellaVarieta(c) ? 0.5 : 0) };
+    }).filter(function (x) { return x.punti >= 1; })
+      .sort(function (a, b) { return b.punti - a.punti; })
+      .slice(0, 8).map(function (x) {
+        var f = { id: x.c.id, it: x.c.it, fe: x.c.fe };
+        if (!dellaVarieta(x.c)) f.varieta = x.c.varieta;
+        return f;
+      });
+    return {
+      frase: ultima.italiano, direzione: ultima.direzione,
+      motore: { traduzione: ultima.proposta,
+                parole: (ultima.parole || []).map(function (p) {
+                  return { parola: p.italiano, resa: p.proposto, origine: p.origine,
+                           fonte: p.voce || "" };
+                }) },
+      voci: voci, frasi: frasi
+    };
+  }
+  // Copia di `modello._leggi_json`: il testo intero, poi fra la prima e
+  // l'ultima graffa. E' tolleranza, non fiducia: lo schema si controlla dopo.
+  function leggiJsonIA(testo) {
+    testo = String(testo || "").trim();
+    var a = testo.indexOf("{"), b = testo.lastIndexOf("}");
+    var candidati = [testo, (a >= 0 && b > a) ? testo.slice(a, b + 1) : ""];
+    for (var i = 0; i < candidati.length; i++) {
+      if (!candidati[i]) continue;
+      try {
+        var d = JSON.parse(candidati[i]);
+        if (d && typeof d === "object" && typeof d.traduzione === "string") return d;
+      } catch (e) { /* il prossimo */ }
+    }
+    return null;
+  }
+  // Il controllo che rende la proposta leggibile: ogni parola che il modello
+  // dice «attestata» deve avere una fonte che esiste, e la parola deve stare
+  // in quella fonte, dal lato della lingua d'arrivo. Se no, e' «falsa» e si
+  // mostra barrata. Una parola dichiarata ipotesi resta ipotesi.
+  function formeDellaFonte(id, direzione) {
+    var arrivo = direzione === "it-fe" ? "fe" : "it";
+    var v = vocePerId(id);
+    if (v) {
+      return arrivo === "fe"
+        ? [v.fe, v.principale_fe, v.grafia_fonte].concat(v.varianti || [])
+        : [v.it, v.principale_it];
+    }
+    var c = (DATI.coppie || []).filter(function (x) { return x.id === id; })[0] ||
+            (DATI.proverbi || []).filter(function (x) { return x.id === id; })[0];
+    return c ? [arrivo === "fe" ? c.fe : c.it] : null;
+  }
+  function controllaIA(risposta, direzione) {
+    return (risposta.parole || []).map(function (p) {
+      var testo = String(p.testo || "");
+      if (!p.attestata) return { testo: testo, stato: "ipotesi", fonte: "", perche: p.perche || "" };
+      var fonte = String(p.fonte || "").trim();
+      var forme = fonte ? formeDellaFonte(fonte, direzione) : null;
+      if (!forme) {
+        return { testo: testo, stato: "falsa", fonte: fonte, perche: p.perche || "",
+                 motivo: fonte ? "la fonte " + fonte + " non esiste" : "attestata senza fonte" };
+      }
+      var dentro = {};
+      forme.forEach(function (f) {
+        tokenizza(f || "").forEach(function (t) { var k = chiave(t); if (k) dentro[k] = true; });
+      });
+      var mancano = tokenizza(testo).map(chiave).filter(function (k) { return k && !dentro[k]; });
+      if (mancano.length) {
+        return { testo: testo, stato: "falsa", fonte: fonte, perche: p.perche || "",
+                 motivo: "in " + fonte + " non c'e' " + mancano.join(", ") };
+      }
+      return { testo: testo, stato: "attestata", fonte: fonte, perche: p.perche || "" };
+    });
+  }
+  // La SECONDA chiamata di rete del sito (AGENTS.md §2, eccezione decisa il
+  // 2026-12-08): parte solo premendo «Chiedi la proposta», solo con una chiave
+  // salvata in questo browser, e solo verso l'API di Anthropic, scritta qui
+  // per esteso perche' la CI e i test la cercano su questa riga.
+  function chiamaIA(chiaveApi, modello, contesto) {
+    return window.fetch("https://api.anthropic.com/v1/messages", {  // RETE-DICHIARATA (IA)
+      method: "POST",
+      headers: { "x-api-key": chiaveApi, "anthropic-version": "2023-06-01",
+                 "anthropic-dangerous-direct-browser-access": "true",
+                 "content-type": "application/json" },
+      body: JSON.stringify({
+        model: modello, max_tokens: 2000, system: (DATI.ia || {}).istruzioni || "",
+        messages: [{ role: "user", content: JSON.stringify(contesto) }]
+      })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, stato: r.status, j: j }; });
+    }).then(function (e) {
+      if (!e.ok) throw new Error(e.stato + " " + ((e.j && e.j.error && e.j.error.message) || ""));
+      return (e.j.content || []).filter(function (b) { return b.type === "text"; })
+        .map(function (b) { return b.text; }).join("");
+    });
+  }
+  var ULTIMA_IA = null;
+  function mostraIA(risposta, controllate, modello) {
+    var conti = { attestata: 0, ipotesi: 0, falsa: 0 };
+    var parole = controllate.map(function (p) {
+      conti[p.stato]++;
+      var titolo = p.stato === "attestata" ? "dal glossario o dal corpus, " + p.fonte + " (controllato dalla pagina)"
+        : p.stato === "falsa" ? "dichiarata attestata, ma " + p.motivo
+        : "ipotesi del modello, non attestata";
+      if (p.perche) titolo += " - " + p.perche;
+      return '<span class="parola ia-' + p.stato + '" title="' + scappa(titolo) + '">' + scappa(p.testo) + '</span>';
+    });
+    var conf = typeof risposta.confidenza === "number" ? risposta.confidenza.toFixed(2) : "non dichiarata";
+    el("rispostaIA").innerHTML =
+      '<div class="etichetta-risultato">Proposta dell&rsquo;IA, da verificare</div>' +
+      '<div class="traduzione-grande">' + scappa(risposta.traduzione) + '</div>' +
+      '<div class="riga-parola">' + parole.join(" ") + '</div>' +
+      '<div class="dettaglio">' + conti.attestata + ' attestate e controllate, ' + conti.ipotesi +
+      ' ipotesi, ' + conti.falsa + ' dichiarate attestate ma false &middot; confidenza del modello ' + conf +
+      ' &middot; ' + scappa(modello) + '</div>' +
+      (risposta.note ? '<div class="avviso">' + scappa(risposta.note) + '</div>' : "");
+    el("azioniIA").hidden = false;
+  }
+  function chiediIA() {
+    var stato = el("statoIA");
+    el("rispostaIA").innerHTML = ""; el("azioniIA").hidden = true; ULTIMA_IA = null;
+    if (!ULTIMA) { stato.textContent = "Prima traduci una frase."; return; }
+    var imp = leggiIA();
+    if (!imp.chiave) {
+      el("impostazioniIA").open = true;
+      stato.textContent = "Manca la chiave: mettila qui sotto e premi Salva.";
+      return;
+    }
+    var modello = imp.modello || (DATI.ia || {}).predefinito || "";
+    var ultima = ULTIMA;
+    stato.textContent = "Chiedo a " + modello + "…";
+    chiamaIA(imp.chiave, modello, contestoIA(ultima)).then(function (testo) {
+      var risposta = leggiJsonIA(testo);
+      if (!risposta) throw new Error("la risposta non e' JSON con una traduzione");
+      ULTIMA_IA = { traduzione: risposta.traduzione, modello: modello, ultima: ultima };
+      stato.textContent = "";
+      mostraIA(risposta, controllaIA(risposta, ultima.direzione), modello);
+    }).catch(function (errore) {
+      stato.textContent = "";
+      el("rispostaIA").innerHTML = '<p class="errore">Nessuna proposta (' +
+        scappa(String(errore.message || errore)) + ').</p>';
+    });
+  }
+
   function traduci() {
     var testo = el("testo").value.trim();
     var box = el("risposta");
     var avviso = el("avviso");
     avviso.innerHTML = "";
+    el("rispostaIA").innerHTML = ""; el("azioniIA").hidden = true; ULTIMA_IA = null;
     if (!testo) { box.innerHTML = '<span class="vuoto">Scrivi qualcosa.</span>'; return; }
 
     var token = tokenizza(testo);
@@ -2604,6 +2825,43 @@ function tokenizza(t) {
       a.href = URL.createObjectURL(new Blob([riga + "\n"], { type: "application/x-ndjson" }));
       a.download = "correzione-" + oggiIso() + ".jsonl";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+  })();
+  (function () {
+    var scelta = el("modelloIA");
+    var ia = DATI.ia || {}, imp = leggiIA();
+    if (scelta.appendChild && document.createElement) {
+      (ia.modelli || []).forEach(function (m) {
+        var o = document.createElement("option");
+        o.value = m; o.textContent = m + (m === ia.predefinito ? " (consigliato)" : "");
+        scelta.appendChild(o);
+      });
+    }
+    scelta.value = imp.modello || ia.predefinito || "";
+    el("chiaveIA").value = imp.chiave || "";
+    el("salvaIA").addEventListener("click", function () {
+      salvaIA();
+      el("statoIA").textContent = "Chiave e modello salvati in questo browser.";
+    });
+    el("chiediIA").addEventListener("click", chiediIA);
+    el("copiaIA").addEventListener("click", function () {
+      if (ULTIMA_IA && navigator.clipboard) navigator.clipboard.writeText(ULTIMA_IA.traduzione).catch(function () {});
+    });
+    // «E' giusta» non manda niente: mette la proposta nel modulo di
+    // correzione, dove la persona la rilegge, la firma con le sue
+    // impostazioni e la invia come qualunque correzione. La nota dice da
+    // dove viene il testo, perche' chi cura il progetto lo sappia.
+    el("correggiConIA").addEventListener("click", function () {
+      if (!ULTIMA_IA || ULTIMA_IA.ultima !== ULTIMA || ULTIMA.direzione !== "it-fe") {
+        el("statoIA").textContent = "La correzione si fa dall'italiano al ferrarese, sulla frase appena tradotta.";
+        return;
+      }
+      el("ferraresCorretto").value = ULTIMA_IA.traduzione;
+      el("notaCorregge").value = "proposta dell'IA (" + ULTIMA_IA.modello + "), riletta e confermata da chi corregge";
+      el("correzione").open = true;
+      preparaCorrezione();
+      var c = document.getElementById("correzione");
+      if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth" });
     });
   })();
   // 0.54: Invio traduce (Maiuscolo+Invio va a capo, come in una chat).

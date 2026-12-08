@@ -140,10 +140,10 @@ jobs:
             echo "ERRORE: una pagina carica una risorsa esterna"
             exit 1
           fi
-          # L'unica eccezione e' l'invio delle correzioni (AGENTS.md §2,
-          # decisa il 2026-11-05): una riga marcata RETE-DICHIARATA, che parte
-          # solo premendo «Invia» con un token salvato nel browser. Ogni altra
-          # chiamata resta un errore.
+          # Le eccezioni sono due (AGENTS.md §2): l'invio delle correzioni
+          # (2026-11-05) e la proposta dell'IA (2026-12-08), ciascuna una riga
+          # marcata RETE-DICHIARATA che parte solo premendo un pulsante con una
+          # chiave salvata nel browser. Ogni altra chiamata resta un errore.
           if grep -rnE '\b(fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(' web/*.html | grep -v 'RETE-DICHIARATA'; then
             echo "ERRORE: una pagina chiama la rete dal codice"
             exit 1

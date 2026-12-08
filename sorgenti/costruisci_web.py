@@ -67,6 +67,7 @@ from traduttore import __version__  # noqa: E402
 # e non una richiesta (AGENTS.md §2).
 REPOSITORY = "https://github.com/pietrofabbri/traduttore-ferrarese"
 from traduttore import verifica_dati  # noqa: E402
+from traduttore import modello as modello_ia  # noqa: E402
 from traduttore import campioni as campioni_modulo  # noqa: E402
 from traduttore.glossario import Glossario  # noqa: E402
 from traduttore.motore import ORIGINE  # noqa: E402
@@ -922,6 +923,12 @@ def costruisci(radice: str = None, web_dir: str = None) -> list:
                 "api": REPOSITORY.replace("https://github.com/",
                                           "https://api.github.com/repos/"),
                 "versione": __version__}
+            # Il pannello IA (0.60): le istruzioni e i modelli vengono da
+            # `traduttore.modello`, che e' l'unico posto in cui stanno. La
+            # chiave no: la mette chi usa la pagina, e resta nel suo browser.
+            dati["ia"] = {"istruzioni": modello_ia.ISTRUZIONI_FRASE,
+                          "modelli": list(modello_ia.MODELLI_PAGINA),
+                          "predefinito": modello_ia.MODELLO_PREDEFINITO}
             # La grammatica di S015 (0.41): articoli, pronomi, numeri...
             percorso_grammatica = os.path.join(radice, "dati", "grammatica.json")
             if os.path.exists(percorso_grammatica):

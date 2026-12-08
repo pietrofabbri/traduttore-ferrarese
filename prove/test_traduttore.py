@@ -7218,13 +7218,19 @@ class TestVerificaACampione(unittest.TestCase):
                     self.assertIn(attesa, pagina,
                                   "%s di %s non e' in verifica.html" % (vid, e.id))
         self.assertNotIn("<!--VERIFICA-->", pagina)
-        # L'unica chiamata ammessa e' l'invio delle correzioni, marcata
-        # RETE-DICHIARATA (AGENTS.md §2, eccezione del 2026-11-05).
+        # Le chiamate ammesse sono due, marcate RETE-DICHIARATA (AGENTS.md
+        # §2): l'invio delle correzioni (2026-11-05) e la proposta dell'IA
+        # (2026-12-08), che deve portare l'indirizzo di Anthropic per esteso.
         chiamate = [r for r in pagina.splitlines()
                     if re.search(r"\b(fetch|XMLHttpRequest|WebSocket|"
                                  r"EventSource)\s*\(", r)]
         self.assertEqual([r for r in chiamate if "RETE-DICHIARATA" not in r], [])
-        self.assertLessEqual(len(chiamate), 1)
+        self.assertLessEqual(len(chiamate), 2)
+        for riga in chiamate:
+            if "(IA)" in riga:
+                self.assertIn('fetch("https://api.anthropic.com/v1/messages"', riga)
+            else:
+                self.assertIn('fetch(repository + "/issues"', riga)
 
 
 
@@ -7415,3 +7421,108 @@ class TestLaVarietaDelTraduttore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestLaPropostaDellIA(_ModelloInNode, unittest.TestCase):
+    """Il pannello IA della pagina del traduttore (0.60).
+
+    Il modello non e' una fonte: la pagina controlla da sola ogni parola che
+    il modello dice «attestata», e la mostra falsa se la fonte non esiste o
+    non contiene la parola. Questi test guardano il controllo, il contesto
+    che il modello riceve e la provenienza delle istruzioni; la chiamata vera
+    non si prova, perche' costa e vuole una chiave.
+    """
+
+    DATI = {"glossario": {"intestazione": ["id", "it", "fe", "varieta", "varianti",
+                                           "principale_it", "principale_fe"],
+                          "voci": [["V1", "cane", "can", "cittadino", [], "cane", "can"],
+                                   ["V2", "casa", "ca", "cittadino", ["cà"], "casa", "ca"],
+                                   ["V3", "cantare", "cantàr", "centrale", [], "cantare", "cantàr"]]},
+            "coppie": [{"id": "C1", "it": "il cane dorme", "fe": "al can al dorma",
+                        "varieta": "cittadino"},
+                       {"id": "C2", "it": "la casa e' bella", "fe": "la ca l'è bèla",
+                        "varieta": "cittadino"}],
+            "ia": {"istruzioni": "x", "modelli": ["m"], "predefinito": "m"}}
+
+    def _controlla(self, parole, direzione="it-fe"):
+        return self._valuta_js("controllaIA(r, d)",
+                               variabili={"r": {"traduzione": "", "parole": parole},
+                                          "d": direzione},
+                               dati=self.DATI)
+
+    def test_una_parola_attestata_si_controlla_sulla_sua_fonte(self):
+        if not self._js():
+            self.skipTest("node non e' installato")
+        esito = self._controlla([
+            {"testo": "al can", "attestata": True, "fonte": "C1"},
+            {"testo": "cà", "attestata": True, "fonte": "V2"},
+            {"testo": "dorma", "attestata": False, "fonte": ""}])
+        self.assertEqual([e["stato"] for e in esito],
+                         ["attestata", "attestata", "ipotesi"])
+
+    def test_una_fonte_inventata_o_sbagliata_rende_la_parola_falsa(self):
+        if not self._js():
+            self.skipTest("node non e' installato")
+        esito = self._controlla([
+            {"testo": "can", "attestata": True, "fonte": "V9"},
+            {"testo": "gat", "attestata": True, "fonte": "V1"},
+            {"testo": "can", "attestata": True, "fonte": ""}])
+        self.assertEqual([e["stato"] for e in esito], ["falsa"] * 3)
+        self.assertIn("V9", esito[0]["motivo"])
+        self.assertIn("gat", esito[1]["motivo"])
+
+    def test_dal_ferrarese_si_controlla_il_lato_italiano(self):
+        if not self._js():
+            self.skipTest("node non e' installato")
+        esito = self._controlla([{"testo": "cane", "attestata": True, "fonte": "V1"},
+                                 {"testo": "can", "attestata": True, "fonte": "V1"}],
+                                direzione="fe-it")
+        self.assertEqual([e["stato"] for e in esito], ["attestata", "falsa"])
+
+    def test_il_json_si_legge_anche_dentro_un_blocco_di_codice(self):
+        if not self._js():
+            self.skipTest("node non e' installato")
+        esito = self._valuta_js(
+            "[leggiJsonIA(a), leggiJsonIA(b), leggiJsonIA(c)]",
+            variabili={"a": '```json\n{"traduzione": "al can"}\n```',
+                       "b": "non lo so", "c": '{"parole": []}'},
+            dati=self.DATI)
+        self.assertEqual(esito[0]["traduzione"], "al can")
+        self.assertIsNone(esito[1])
+        self.assertIsNone(esito[2])
+
+    def test_il_contesto_porta_il_motore_le_voci_e_le_frasi_vicine(self):
+        if not self._js():
+            self.skipTest("node non e' installato")
+        ultima = {"italiano": "il cane canta", "direzione": "it-fe",
+                  "proposta": "al can canta",
+                  "parole": [{"italiano": "il", "proposto": "al", "origine": "frase", "voce": ""},
+                             {"italiano": "cane", "proposto": "can", "origine": "glossario", "voce": "V1"},
+                             {"italiano": "canta", "proposto": "canta", "origine": "nessuna", "voce": ""}]}
+        c = self._valuta_js("contestoIA(u)", variabili={"u": ultima}, dati=self.DATI)
+        self.assertEqual(c["motore"]["traduzione"], "al can canta")
+        self.assertEqual(c["motore"]["parole"][2]["origine"], "nessuna")
+        ids = [v["id"] for v in c["voci"]]
+        self.assertIn("V1", ids)
+        # «canta» non e' nel glossario: entra la voce che comincia uguale, con
+        # la sua varieta' dichiarata perche' non e' il cittadino.
+        self.assertIn("V3", ids)
+        self.assertEqual([v for v in c["voci"] if v["id"] == "V3"][0]["varieta"], "centrale")
+        self.assertEqual([f["id"] for f in c["frasi"]], ["C1"])
+
+    def test_le_istruzioni_della_pagina_sono_quelle_del_modulo(self):
+        percorso = os.path.join(RADICE, "web", "traduttore.html")
+        if not os.path.exists(percorso):
+            self.skipTest("il sito non e' stato generato")
+        from traduttore import modello
+        with io.open(percorso, encoding="utf-8") as f:
+            pagina = f.read()
+        sys.path.insert(0, os.path.join(RADICE, "sorgenti"))
+        from costruisci_web import dati_della_pagina
+        dati = dati_della_pagina(pagina)
+        self.assertEqual(dati["ia"]["istruzioni"], modello.ISTRUZIONI_FRASE)
+        self.assertEqual(dati["ia"]["modelli"], list(modello.MODELLI_PAGINA))
+        self.assertIn(dati["ia"]["predefinito"], dati["ia"]["modelli"])
+        self.assertIn(modello.INDIRIZZO_API, pagina)
+        # La chiave non sta mai nei dati: la mette chi usa la pagina.
+        self.assertNotIn("sk-ant-", json.dumps(dati))

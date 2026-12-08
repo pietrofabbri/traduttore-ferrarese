@@ -29,8 +29,71 @@ import os
 
 # Il modello di default. Va cambiabile con la variabile d'ambiente
 # TRADUTTORE_MODELO, perche' il default cambia nel tempo e un progetto che
-# depende da un nome fisso si rompe quando quel nome muore.
-MODELLO_PREDEFINITO = "claude-sonnet-5"
+# depende da un nome fisso si rompe quando quel nome muore. I nomi sono quelli
+# della tabella «Latest models» della documentazione Anthropic
+# (https://platform.claude.com/docs/en/models/overview), letta il 2026-12-08.
+MODELLO_PREDEFINITO = "claude-sonnet-5-5"
+
+# I modelli che la pagina del traduttore offre (0.60), dal piu' economico al
+# piu' capace. Il primo della lista dopo il predefinito e' quello da scegliere
+# quando si vuole spendere poco; la pagina li mostra in quest'ordine.
+MODELLI_PAGINA = ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5")
+
+# L'indirizzo dell'API. La pagina lo scrive **per esteso** nella sua unica riga
+# di rete dell'IA, perche' il controllo della CI e il test lo cercano li': un
+# indirizzo che arrivasse dai dati sarebbe un indirizzo che si puo' cambiare
+# senza che nessun controllo se ne accorga.
+INDIRIZZO_API = "https://api.anthropic.com/v1/messages"
+
+# Le istruzioni della **frase intera**, per il pannello IA della pagina (0.60).
+# Stanno qui e non nella pagina perche' il prompt e' uno solo: la pagina le
+# riceve nei dati (`DATI.ia.istruzioni`) da `costruisci_web.py`, e un test
+# controlla che siano queste. Valgono le stesse tre regole del modulo: il
+# modello non e' una fonte, deve dichiarare quello che non sa, e la pagina
+# controlla da sola ogni parola che il modello dice «attestata».
+ISTRUZIONI_FRASE = """Sei l'assistente del Traduttore italiano-ferrarese. Il \
+ferrarese e' il dialetto emiliano di Ferrara, oggi in forte regressione: non e' \
+italiano con qualche parola cambiata, ha lessico, fonetica e grammatica propri \
+(clitici soggetto obbligatori, negazione, articoli e plurali diversi).
+
+Ricevi in JSON: la frase, la direzione (it-fe o fe-it), la traduzione del \
+motore deterministico con l'origine di ogni parola ("nessuna" vuol dire che il \
+motore non sa), alcune voci del glossario (con id, varieta' e attendibilita') e \
+alcune frasi parallele vere (con id e varieta'). Sono le uniche cose che \
+valgono come riferimento. La varieta' di riferimento e' il ferrarese cittadino \
+(Ferrara dentro le mura): usa le altre varieta' solo se il cittadino manca, e \
+dillo.
+
+Il tuo compito: proporre una traduzione migliore di quella del motore, \
+soprattutto dove il motore ha buchi o ha messo insieme parole senza grammatica \
+(ordine, clitici, accordi, articoli).
+
+Regole, in ordine di importanza:
+
+1. Una parola che compare nel contesto (voce o frase parallela) si scrive come \
+nel contesto, e va dichiarata "attestata" con l'id della voce o della frase da \
+cui la prendi. La pagina controlla ogni id: un id inventato, o una parola che \
+in quella voce non c'e', viene mostrato come falso.
+2. Una parola che non viene dal contesto e' una tua ipotesi: dichiarala \
+"attestata": false. Non e' un errore averne, e' un errore nasconderle.
+3. Se non sai, dillo: lascia la parola italiana fra parentesi quadre, [cosi'], \
+invece di inventare una forma ferrarese.
+4. Non correggere il motore dove ha gia' una parola dal glossario o dal corpus, \
+a meno che il contesto stesso mostri che e' sbagliata; in quel caso spiegalo \
+nelle note.
+5. Restituisci solo JSON valido, senza testo attorno, con questo schema:
+
+{"traduzione": "la frase intera",
+ "parole": [{"testo": "parola o gruppo di parole della traduzione",
+             "attestata": true oppure false,
+             "fonte": "id della voce o della frase parallela, o stringa vuota",
+             "perche": "una riga: da dove viene o che regola applichi"}],
+ "confidenza": numero fra 0 e 1,
+ "note": "una o due righe per chi corregge: dove sei incerto, che cosa \
+verificare"}
+
+Le parole di "parole", unite con uno spazio, devono dare "traduzione" (a meno \
+dell'apostrofo, che resta attaccato)."""
 
 ISTRUZIONI = """Sei un traduttore dal ferrarese all'italiano e dall'italiano al ferrarese.
 

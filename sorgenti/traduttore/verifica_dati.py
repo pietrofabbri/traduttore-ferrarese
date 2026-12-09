@@ -544,15 +544,50 @@ def controlla_verbi(verbi, fonti=None, percorso: str = None) -> list:
     # Il disaccordo fra due fonti. Due righe con la stessa chiave e due fonti
     # diverse non sono un errore: sono due attestazioni che il progetto non
     # sa mettere d'accordo, e che deve tenere visibili.
+    grafia = []
+    for chiave, gruppo in caselle_in_disaccordo(righe):
+        fonti_diverse = {r["fonte"] for r in gruppo}
+        if disaccordo_di_grafia(gruppo):
+            grafia.append(chiave.replace("|", " ").strip())
+            continue
+        forme = ", ".join("%s (%s)" % (r["forma"], r["fonte"])
+                          for r in gruppo)
+        problemi.append(Problema(
+            "F16", gruppo[0].get("id", "senza id"),
+            "la casella %s è scritta da %d fonti diverse: %s. Il progetto "
+            "non sceglie e le due forme restano; decidere spetta a un "
+            "parlante (domanda nel gruppo «Le forme dei verbi su cui i libri "
+            "non concordano» della revisione)"
+            % (chiave.replace("|", " "), len(fonti_diverse), forme),
+            gravita="avviso"))
+    if grafia:
+        problemi.append(Problema(
+            "F16", "dati/verbi.jsonl",
+            "%d caselle hanno fonti che scrivono in modo diverso ma "
+            "concordano su almeno una forma, a meno della grafia (accento, "
+            "consonante doppia, j/i, h): non sono domande per un parlante. "
+            "Sono: %s" % (len(grafia), "; ".join(grafia)),
+            gravita="avviso"))
+    return problemi
+
+
+def caselle_in_disaccordo(righe: list) -> list:
+    """Le caselle di `verbi.jsonl` scritte da piu' fonti che non si confermano.
+
+    Lista di (chiave, righe) in ordine di chiave. Due fonti che scrivono la
+    **stessa** forma principale non sono in disaccordo, si confermano («vòl»
+    di S015 e di S027, dalla 0.53).
+    """
+    from . import verbi as verbi_modulo
     per_casella = {}
     for riga in righe:
         chiave = verbi_modulo.chiave_forma(riga["lemma"], riga.get("persona", ""),
                                           riga["tempo"], riga.get("clitico", ""))
         per_casella.setdefault(chiave, []).append(riga)
+    out = []
     for chiave, gruppo in sorted(per_casella.items()):
-        fonti_diverse = {r["fonte"] for r in gruppo}
-        # Dalla 0.53: due fonti che scrivono la **stessa** forma principale non
-        # sono in disaccordo, si confermano («vòl» di S015 e di S027).
+        if len({r["fonte"] for r in gruppo}) < 2:
+            continue
         principali = {}
         for r in gruppo:
             if not r.get("variante_di"):
@@ -561,17 +596,25 @@ def controlla_verbi(verbi, fonti=None, percorso: str = None) -> list:
         insiemi = list(principali.values())
         if len(insiemi) > 1 and all(v == insiemi[0] for v in insiemi):
             continue
-        if len(fonti_diverse) > 1:
-            forme = ", ".join("%s (%s)" % (r["forma"], r["fonte"])
-                              for r in gruppo)
-            problemi.append(Problema(
-                "F16", gruppo[0].get("id", "senza id"),
-                "la casella %s è scritta da %d fonti diverse: %s. Il progetto "
-                "non sceglie e le due forme restano; decidere spetta a un "
-                "parlante" % (chiave.replace("|", " "), len(fonti_diverse),
-                              forme),
-                gravita="avviso"))
-    return problemi
+        out.append((chiave, gruppo))
+    return out
+
+
+def disaccordo_di_grafia(gruppo: list) -> bool:
+    """Vero se ogni fonte ha almeno una forma (principale o variante) che,
+    a meno della grafia, e' anche di tutte le altre (0.61).
+
+    «A meno della grafia» e' `glossario.forma_confrontabile`, la stessa misura
+    con cui il glossario conta due voci come conferme l'una dell'altra: senza
+    accenti, j come i, senza h, consonanti doppie come scempie. Cosi' `dìga`
+    (S015) e `diga` (S027), o `dsén` di S015 e la variante `dsén` di S027,
+    non diventano una domanda: un parlante risponderebbe «sono la stessa».
+    """
+    from . import glossario as G
+    per_fonte = {}
+    for r in gruppo:
+        per_fonte.setdefault(r["fonte"], set()).add(G.forma_confrontabile(r["forma"]))
+    return bool(set.intersection(*per_fonte.values())) if per_fonte else False
 
 
 def controlla_pronominali(voci_glossario=None, fonti=None, percorso: str = None) -> list:

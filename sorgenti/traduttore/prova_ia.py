@@ -30,10 +30,15 @@ motore e, attraverso il contesto, anche al modello; la differenza fra i due e'
 quindi stimata per difetto. Le frasi sono poche (una cinquantina): la prova dice
 un ordine di grandezza, non un punteggio da classifica.
 
-**Dove gira.** Nella CI, a mano (`.github/workflows/prova-ia.yml`), con GitHub
-Models: gratuito entro i limiti giornalieri, con il token del workflow, senza
-nessuna chiave a pagamento. Il modello qui e' solo un **banco di prova**: la
-pagina continua a chiamare Anthropic con la chiave di chi la usa.
+**Dove gira.** Nella CI, a mano (`.github/workflows/prova-ia.yml`), con un
+servizio **gratuito** che parla il formato delle chat completions di OpenAI. Il
+predefinito e' l'API di Gemini (Google AI Studio, livello gratuito) con una
+chiave gratuita nel segreto `PROVA_IA_CHIAVE` del repository; un altro servizio
+compatibile (OpenRouter con i modelli `:free`, per esempio) si usa cambiando
+`PROVA_IA_INDIRIZZO`. Nella 0.62 era GitHub Models, ritirato da GitHub il
+2026-07-30: rispondeva «OK» a ogni chiamata, e la prima prova ha dato 52 errori
+su 52. Il modello qui e' solo un **banco di prova**: la pagina continua a
+chiamare Anthropic con la chiave di chi la usa.
 """
 from __future__ import annotations
 
@@ -47,7 +52,9 @@ import urllib.request
 from . import normalizza
 from .modello import ISTRUZIONI_FRASE
 
-INDIRIZZO_GITHUB_MODELS = "https://models.github.ai/inference/chat/completions"
+# Il servizio predefinito: l'endpoint compatibile con OpenAI dell'API di Gemini
+# (https://ai.google.dev/api/compatibility), letto il 2026-12-09.
+INDIRIZZO_PREDEFINITO = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 VARIETA = "cittadino"
 FUNZIONALI = None  # si legge da glossario alla prima chiamata
 
@@ -225,9 +232,13 @@ def confronta(proposta: str, vera: str) -> dict:
 # --- la chiamata --------------------------------------------------------------
 
 def chiedi(modello: str, contesto_json: dict, token: str,
-           indirizzo: str = INDIRIZZO_GITHUB_MODELS, attesa: float = 60.0) -> str:
+           indirizzo: str = None, attesa: float = 90.0) -> str:
     """Una chiamata a un'API compatibile con le chat completions di OpenAI
-    (GitHub Models lo e'). Restituisce il testo della risposta."""
+    (Gemini e OpenRouter lo sono). Restituisce il testo della risposta.
+
+    Una risposta che non e' JSON con `choices` e' un errore con il suo testo
+    (cosi' un servizio spento che risponde «OK» si vede subito)."""
+    indirizzo = indirizzo or os.environ.get("PROVA_IA_INDIRIZZO") or INDIRIZZO_PREDEFINITO
     corpo = json.dumps({
         "model": modello, "temperature": 0, "max_tokens": 2000,
         "messages": [{"role": "system", "content": ISTRUZIONI_FRASE},
@@ -237,8 +248,12 @@ def chiedi(modello: str, contesto_json: dict, token: str,
         "Authorization": "Bearer " + token, "Content-Type": "application/json",
         "Accept": "application/json"})
     with urllib.request.urlopen(richiesta, timeout=attesa) as r:
-        dati = json.loads(r.read().decode("utf-8"))
-    return dati["choices"][0]["message"]["content"] or ""
+        grezzo = r.read().decode("utf-8", "replace")
+    try:
+        dati = json.loads(grezzo)
+        return dati["choices"][0]["message"]["content"] or ""
+    except (ValueError, KeyError, IndexError, TypeError):
+        raise ValueError("risposta inattesa del servizio: %r" % grezzo[:200])
 
 
 def esegui(modelli: list, token: str, chiedi_fn=chiedi, pausa: float = 4.0,
@@ -343,6 +358,14 @@ def come_markdown(esito: dict, data: str) -> str:
             nome, s.get("frasi"), s.get("esatte"), s.get("f1_parole"),
             s.get("meglio_del_motore"), s.get("peggio_del_motore"),
             s.get("parole_false"), s.get("parole_ipotesi"), s.get("errori")))
+    for nome in r:
+        if nome == "motore":
+            continue
+        primo = next((f["modelli"][nome].get("errore") for f in esito["frasi"]
+                      if "errore" in f["modelli"].get(nome, {})), None)
+        if primo:
+            righe.append("")
+            righe.append("Primo errore di %s: %s" % (nome, primo[:400]))
     righe += ["", "## Frase per frase", ""]
     for f in esito["frasi"]:
         righe.append("- **%s** %s  \n  vero `%s` · motore `%s` (F1 %s)" % (

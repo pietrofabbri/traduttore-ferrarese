@@ -7673,11 +7673,32 @@ class TestLaProvaDellIA(unittest.TestCase):
                                 pausa=0, limite=2, stampa=lambda *a: None)
         self.assertEqual(esito["riassunto"]["rotto"]["errori"], 2)
 
-    def test_il_workflow_usa_il_token_gratuito_e_nessuna_chiave(self):
+    def test_il_workflow_gira_a_mano_con_la_chiave_gratuita(self):
         with io.open(os.path.join(RADICE, ".github", "workflows", "prova-ia.yml"),
                      encoding="utf-8") as f:
             testo = f.read()
-        self.assertIn("models: read", testo)
+        self.assertIn("secrets.PROVA_IA_CHIAVE", testo)
         self.assertIn("workflow_dispatch", testo)
         self.assertNotIn("ANTHROPIC", testo)
+        # GitHub Models e' stato ritirato il 2026-07-30 (0.63).
+        self.assertNotIn("models.github.ai", testo)
         self.assertNotIn("push:", testo, "la prova non deve girare da sola")
+
+    def test_un_servizio_che_risponde_ok_e_un_errore_leggibile(self):
+        # Quello che faceva GitHub Models dopo il ritiro: HTTP 200 e «OK».
+        from unittest import mock
+        from traduttore import prova_ia
+
+        class Risposta:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return b"OK"
+        with mock.patch("urllib.request.urlopen", return_value=Risposta()):
+            with self.assertRaises(ValueError) as e:
+                prova_ia.chiedi("m", {}, "x", indirizzo="https://esempio.invalid/v1/chat/completions")
+        self.assertIn("'OK'", str(e.exception))

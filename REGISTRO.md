@@ -1,6 +1,6 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.62
+versione: 0.63
 data: 2026-12-09
 ---
 
@@ -23,6 +23,36 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.63 — 2026-12-09 · La prova dell'IA passa a Gemini: GitHub Models non c'e' piu'
+
+**Perché.** La prima prova della 0.62 ha dato 52 errori su 52. GitHub Models e'
+stato ritirato da GitHub il 2026-07-30 (changelog di GitHub del 2026-07-30): il
+dominio risponde ancora HTTP 200, ma con il testo «OK» al posto del JSON, e il
+catalogo e' vuoto. Il nome era nella memoria di chi ha scritto la 0.62 ed era
+superato: andava controllato prima, ed e' la ragione per cui la 0.63 controlla
+la risposta invece di fidarsi del codice HTTP.
+
+- **Servizio gratuito compatibile con OpenAI**, predefinito l'API di Gemini
+  (livello gratuito di Google AI Studio, endpoint
+  `generativelanguage.googleapis.com/v1beta/openai/`). La chiave gratuita va
+  nel segreto `PROVA_IA_CHIAVE` del repository; un altro servizio compatibile
+  (OpenRouter con i modelli `:free`) si sceglie con la variabile
+  `PROVA_IA_INDIRIZZO`.
+- **Il workflow** si ferma con il motivo se la chiave manca, stampa i modelli
+  del giorno, scrive il riassunto nel riepilogo del run (l'artifact resta per
+  il dettaglio) e fa una pausa regolabile fra le chiamate (predefinita 7 s, per
+  i limiti al minuto del livello gratuito).
+- **Una risposta che non e' JSON con `choices` e' un errore con il suo testo**
+  (`'OK'`), non un `Expecting value`; il riassunto riporta il primo errore di
+  ogni modello.
+
+**Da fare, per il titolare.** Creare una chiave gratuita in Google AI Studio e
+metterla nel segreto `PROVA_IA_CHIAVE` (Settings → Secrets and variables →
+Actions). Poi la prova si lancia da Actions → «Prova dell'IA» → Run workflow.
+
+**Verifiche.** 492 test (erano 491): uno nuovo (il servizio che risponde «OK»);
+quello del workflow controlla il segreto al posto del permesso `models: read`.
 
 ## 0.62 — 2026-12-09 · Quanto vale la proposta dell'IA, misurato gratis
 

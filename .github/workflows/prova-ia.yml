@@ -35,15 +35,24 @@ jobs:
           python-version: '3.11'
 
       - name: I modelli disponibili
-        # Il catalogo cambia: la riga stampata qui dice quali nomi si possono
+        # Il catalogo cambia: le righe stampate qui dicono quali nomi si possono
         # usare oggi, ed e' il primo posto da guardare se un modello da' errore.
+        # Poi una chiamata minima, con il codice HTTP e l'inizio della risposta:
+        # se il servizio rifiuta il token, lo si vede qui e non dopo 52 errori.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" \
-            https://models.github.ai/catalog/models \
-            | python3 -c "import sys,json; [print(m['id'], m.get('rate_limit_tier','')) for m in json.load(sys.stdin)]" \
-            || echo "catalogo non leggibile"
+          curl -sS -o catalogo.json -w "catalogo: HTTP %{http_code}\n" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/json" \
+            https://models.github.ai/catalog/models || true
+          python3 -c "import json; [print(m['id'], m.get('rate_limit_tier','')) for m in json.load(open('catalogo.json'))]" \
+            || head -c 500 catalogo.json
+          echo
+          curl -sS -o prova.json -w "chiamata minima: HTTP %{http_code}\n" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
+            -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"ok?"}]}' \
+            https://models.github.ai/inference/chat/completions || true
+          head -c 500 prova.json; echo
 
       - name: La prova
         env:

@@ -343,6 +343,14 @@ def come_markdown(esito: dict, data: str) -> str:
             nome, s.get("frasi"), s.get("esatte"), s.get("f1_parole"),
             s.get("meglio_del_motore"), s.get("peggio_del_motore"),
             s.get("parole_false"), s.get("parole_ipotesi"), s.get("errori")))
+    for nome in r:
+        if nome == "motore":
+            continue
+        primo = next((f["modelli"][nome].get("errore") for f in esito["frasi"]
+                      if "errore" in f["modelli"].get(nome, {})), None)
+        if primo:
+            righe.append("")
+            righe.append("Primo errore di %s: %s" % (nome, primo[:400]))
     righe += ["", "## Frase per frase", ""]
     for f in esito["frasi"]:
         righe.append("- **%s** %s  \n  vero `%s` · motore `%s` (F1 %s)" % (

@@ -1,32 +1,45 @@
 name: Prova dell'IA
 
 # La misura di quanto vale la proposta dell'IA (sorgenti/traduttore/prova_ia.py),
-# con GitHub Models: gratuito entro i limiti giornalieri, con il token del
-# workflow e il permesso `models: read`, senza nessuna chiave a pagamento.
+# con un servizio gratuito compatibile con le chat completions di OpenAI. Il
+# predefinito e' l'API di Gemini (livello gratuito di Google AI Studio).
+#
+# Una volta sola, chi cura il progetto mette una chiave **gratuita** nel segreto
+# del repository `PROVA_IA_CHIAVE` (Settings -> Secrets and variables ->
+# Actions -> New repository secret). Per un altro servizio compatibile si mette
+# anche la variabile `PROVA_IA_INDIRIZZO` (stessa pagina, scheda Variables).
 #
 # Gira solo a mano (Actions -> «Prova dell'IA» -> Run workflow), perche' i
 # limiti gratuiti sono per giorno e una prova consuma una chiamata per frase
-# per modello. Il risultato e' un artifact (json e md): chi cura il progetto lo
-# legge e, se serve, lo copia in `dati/verifiche/ia/` con un commit.
+# per modello. Il riassunto si legge nel log e nel riepilogo del run; il
+# dettaglio e' un artifact (json e md).
+#
+# Nella 0.62 questo workflow usava GitHub Models con il token del workflow:
+# GitHub l'ha ritirato il 2026-07-30, e il servizio rispondeva «OK» a tutto.
 
 on:
   workflow_dispatch:
     inputs:
       modelli:
-        description: "modelli di GitHub Models, separati da virgola"
-        default: "openai/gpt-4.1,openai/gpt-4.1-mini"
+        description: "modelli, separati da virgola (la lista del giorno e' nel log)"
+        default: "gemini-2.5-flash"
       limite:
         description: "solo le prime N frasi (vuoto = tutte)"
         default: ""
+      pausa:
+        description: "secondi fra due chiamate (il livello gratuito ne ammette poche al minuto)"
+        default: "7"
 
 permissions:
   contents: read
-  models: read
 
 jobs:
   prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      PROVA_IA_CHIAVE: ${{ secrets.PROVA_IA_CHIAVE }}
+      PROVA_IA_INDIRIZZO: ${{ vars.PROVA_IA_INDIRIZZO }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,29 +47,35 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: I modelli disponibili
-        # Il catalogo cambia: la riga stampata qui dice quali nomi si possono
-        # usare oggi, ed e' il primo posto da guardare se un modello da' errore.
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: La chiave e i modelli disponibili
+        # Senza chiave ci si ferma qui, con il motivo. Con la chiave si stampa la
+        # lista dei modelli che il servizio offre oggi (i nomi cambiano).
         run: |
-          curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" \
-            https://models.github.ai/catalog/models \
-            | python3 -c "import sys,json; [print(m['id'], m.get('rate_limit_tier','')) for m in json.load(sys.stdin)]" \
-            || echo "catalogo non leggibile"
+          if [ -z "$PROVA_IA_CHIAVE" ]; then
+            echo "Manca il segreto PROVA_IA_CHIAVE: vedi l'intestazione di questo file."
+            exit 1
+          fi
+          INDIRIZZO="${PROVA_IA_INDIRIZZO:-https://generativelanguage.googleapis.com/v1beta/openai/chat/completions}"
+          MODELLI="${INDIRIZZO%/chat/completions}/models"
+          curl -sS -o modelli.json -w "lista dei modelli: HTTP %{http_code}\n" \
+            -H "Authorization: Bearer $PROVA_IA_CHIAVE" "$MODELLI" || true
+          python3 -c "import json; [print(m.get('id')) for m in json.load(open('modelli.json')).get('data', [])]" \
+            || head -c 500 modelli.json
 
       - name: La prova
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PYTHONPATH: sorgenti
         run: |
           LIMITE="${{ github.event.inputs.limite }}"
           python3 -m traduttore.cli prova-ia \
             --modelli "${{ github.event.inputs.modelli }}" \
+            --pausa "${{ github.event.inputs.pausa }}" \
             ${LIMITE:+--limite "$LIMITE"} \
-            --cartella esito
+            --cartella esito | tee uscita.txt
+          sed -n '/^# Prova/,$p' uscita.txt >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: prova-ia
           path: esito/

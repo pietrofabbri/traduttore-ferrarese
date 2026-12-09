@@ -1283,9 +1283,10 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p = sotto.add_parser(
         "prova-ia",
         help="misura la proposta dell'IA sulle frasi parallele, lasciandone "
-             "fuori una alla volta (GitHub Models, gratuito; vedi prova_ia.py)")
+             "fuori una alla volta (servizio gratuito compatibile con OpenAI, "
+             "predefinito Gemini; vedi prova_ia.py)")
     p.add_argument("--modelli", default=os.environ.get("PROVA_IA_MODELLI", ""),
-                   help="modelli separati da virgola (GitHub Models, es. openai/gpt-4.1)")
+                   help="modelli separati da virgola (es. gemini-2.5-flash)")
     p.add_argument("--limite", type=int, default=None, help="solo le prime N frasi")
     p.add_argument("--pausa", type=float, default=4.0, help="secondi fra due chiamate")
     p.add_argument("--cartella", default=os.path.join(RADICE, "dati", "verifiche", "ia"))
@@ -1433,10 +1434,11 @@ def costruisci_parser() -> argparse.ArgumentParser:
 def comando_prova_ia(args) -> int:
     import datetime
     from . import prova_ia
-    token = os.environ.get("GITHUB_TOKEN", "")
+    token = os.environ.get("PROVA_IA_CHIAVE", "")
     modelli = [m.strip() for m in (args.modelli or "").split(",") if m.strip()]
     if not token or not modelli:
-        print("servono GITHUB_TOKEN (con il permesso models: read) e --modelli")
+        print("servono PROVA_IA_CHIAVE (una chiave gratuita, per esempio di "
+              "Google AI Studio) e --modelli")
         return 2
     esito = prova_ia.esegui(modelli, token, pausa=args.pausa, limite=args.limite)
     data = datetime.date.today().isoformat()

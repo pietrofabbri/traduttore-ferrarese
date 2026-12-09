@@ -90,7 +90,7 @@ un dizionario che non esiste.
 cd traduttore-ferrarese
 export PYTHONPATH=sorgenti
 python3 -m traduttore.cli verbi            # le forme verbali attestate e i buchi
-python3 prove/test_traduttore.py           # 491 test
+python3 prove/test_traduttore.py           # 492 test
 python3 -m traduttore.cli italiano         # che cos'e' una parola in
                                            # italiano, e il buco
 python3 prove/ci_locale.py                 # i passi del workflow, in locale
@@ -471,9 +471,10 @@ lavorare:
     *Stato al 2026-12-09 (0.62):* la proposta dell'IA ha una misura:
     `traduttore.cli prova-ia` (`sorgenti/traduttore/prova_ia.py`), che lascia
     fuori una frase parallela alla volta e confronta motore e modello con il
-    ferrarese vero. Gira a mano nella CI con GitHub Models (gratuito, token
-    del workflow, `models: read`): il titolare non vuole chiavi a pagamento
-    per il progetto. Non e' un'eccezione alla regola di rete del §2, che vale
+    ferrarese vero. Gira a mano nella CI con un servizio gratuito compatibile
+    con OpenAI (predefinito Gemini, chiave gratuita nel segreto
+    `PROVA_IA_CHIAVE`; dalla 0.63, perche' GitHub Models e' stato ritirato il
+    2026-07-30): il titolare non vuole chiavi a pagamento per il progetto. Non e' un'eccezione alla regola di rete del §2, che vale
     per la pagina e il gioco: e' uno strumento della CI, come il livello 4 da
     terminale. I risultati datati vanno in `dati/verifiche/ia/`.
 

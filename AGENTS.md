@@ -90,7 +90,7 @@ un dizionario che non esiste.
 cd traduttore-ferrarese
 export PYTHONPATH=sorgenti
 python3 -m traduttore.cli verbi            # le forme verbali attestate e i buchi
-python3 prove/test_traduttore.py           # 492 test
+python3 prove/test_traduttore.py           # 494 test
 python3 -m traduttore.cli italiano         # che cos'e' una parola in
                                            # italiano, e il buco
 python3 prove/ci_locale.py                 # i passi del workflow, in locale
@@ -476,7 +476,13 @@ lavorare:
     `PROVA_IA_CHIAVE`; dalla 0.63, perche' GitHub Models e' stato ritirato il
     2026-07-30): il titolare non vuole chiavi a pagamento per il progetto. Non e' un'eccezione alla regola di rete del §2, che vale
     per la pagina e il gioco: e' uno strumento della CI, come il livello 4 da
-    terminale. I risultati datati vanno in `dati/verifiche/ia/`.
+    terminale. I risultati datati vanno in `misure/prova-ia/`.
+    *Stato al 2026-12-09 (0.64):* prima misura, senza rete (nessun servizio
+    gratuito disponibile: Gemini gratuito negato al progetto del titolare):
+    Claude Sonnet 14 esatte su 52 contro 12 del motore, F1 0,611 contro
+    0,574, 0 fonti false. Guadagno piccolo: la leva (a) in anticipo (proposte
+    dell'IA come risposta da confermare) **non** si fa per ora. Da rifare
+    quando ci saranno frasi d'uso comune risposte dai parlanti.
 
 ## 7. Il rapporto con «I cinque duchi»
 

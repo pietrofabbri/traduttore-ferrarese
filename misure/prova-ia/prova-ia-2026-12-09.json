@@ -1,0 +1,1270 @@
+{
+ "frasi": [
+  {
+   "id": "F0001",
+   "italiano": "non c'è pane",
+   "vero": "an ghè brisa pan",
+   "motore": "n'è pan",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.333
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "an gh'è pan",
+     "esito": {
+      "esatta": false,
+      "f1": 0.857
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.6,
+     "note": "La negazione 'an' e' ipotesi; verificare se serve anche 'brisa' (V0013) e la forma cittadina di 'non'."
+    }
+   }
+  },
+  {
+   "id": "F0002",
+   "italiano": "non ci vedo niente",
+   "vero": "a n'agh ved brisa",
+   "motore": "n'agh a véd gnént",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.75
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "an ghe véd brisa",
+     "esito": {
+      "esatta": false,
+      "f1": 0.5
+     },
+     "false": 0,
+     "ipotesi": 2,
+     "attestate": 2,
+     "confidenza": 0.5,
+     "note": "Ho usato 'brisa' (V0013) al posto di 'gnént'; la coniugazione 'véd' e il clitico soggetto 'a' vanno verificati."
+    }
+   }
+  },
+  {
+   "id": "F0003",
+   "italiano": "non è niente di buono",
+   "vero": "al n'è brisa un gran quel",
+   "motore": "n'è gnént ad bòn",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.2
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "n'è gnént ad bòn",
+     "esito": {
+      "esatta": false,
+      "f1": 0.2
+     },
+     "false": 0,
+     "ipotesi": 2,
+     "attestate": 2,
+     "confidenza": 0.6,
+     "note": "Negazione senza 'brisa' (V0013) perche' 'gnént' basta; verificare se serve il clitico: 'al n'è gnént ad bòn'. V0016 non e' fra le voci date."
+    }
+   }
+  },
+  {
+   "id": "F0004",
+   "italiano": "sai che sei bello? Sicuramente!",
+   "vero": "sat ca t'jé bèl? Oj!",
+   "motore": "at sa che at jé bel a man salva",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.143
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "at sé che at sié bel? A man salva!",
+     "esito": {
+      "esatta": false,
+      "f1": 0.143
+     },
+     "false": 0,
+     "ipotesi": 4,
+     "attestate": 3,
+     "confidenza": 0.45,
+     "note": "'che' lasciato come nell'italiano perche' V1284 (brancài) e' un'altra cosa; 'sé' per 'sai' e' ipotesi."
+    }
+   }
+  },
+  {
+   "id": "F0005",
+   "italiano": "mi sono dimenticato",
+   "vero": "oj! am son scurdà!",
+   "motore": "am són dsmantgà",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.571
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "mi am són dsmantgà",
+     "esito": {
+      "esatta": false,
+      "f1": 0.5
+     },
+     "false": 0,
+     "ipotesi": 2,
+     "attestate": 2,
+     "confidenza": 0.5,
+     "note": "V7908 offre la variante sdmandgà; verificare quale e' cittadina e la sequenza clitica."
+    }
+   }
+  },
+  {
+   "id": "F0008",
+   "italiano": "mangiare",
+   "vero": "magnàr",
+   "motore": "magnàr",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "magnàr",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 1,
+     "confidenza": 0.95,
+     "note": "Nessun dubbio."
+    }
+   }
+  },
+  {
+   "id": "F0009",
+   "italiano": "portare",
+   "vero": "portàr",
+   "motore": "purtàr",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "purtàr",
+     "esito": {
+      "esatta": false,
+      "f1": 0.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 1,
+     "confidenza": 0.8,
+     "note": "Esiste anche portàr (V0002, D): le due forme sono entrambe attendibili."
+    }
+   }
+  },
+  {
+   "id": "F0010",
+   "italiano": "principiare",
+   "vero": "principiar",
+   "motore": "principiar",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "principiar",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 1,
+     "confidenza": 0.85,
+     "note": "V14293 prinzipiàr e' solo di attendibilita' I."
+    }
+   }
+  },
+  {
+   "id": "F0011",
+   "italiano": "essere carne ed ossa con qualcuno",
+   "vero": "essar cui e camisa",
+   "motore": "essere càran ed os cón qualcùn",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "essar càran e os cón qualcùn",
+     "esito": {
+      "esatta": false,
+      "f1": 0.4
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 3,
+     "confidenza": 0.35,
+     "note": "Locuzione idiomatica: non attestata; la resa e' letterale. Verificare 'cón' e il plurale di osso."
+    }
+   }
+  },
+  {
+   "id": "F0012",
+   "italiano": "nato e sputato, identico",
+   "vero": "nat e spudà",
+   "motore": "nat e spudà cumpàgn",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.857
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "nat e spudà, cumpàgn",
+     "esito": {
+      "esatta": false,
+      "f1": 0.857
+     },
+     "false": 0,
+     "ipotesi": 2,
+     "attestate": 2,
+     "confidenza": 0.5,
+     "note": "'spudà' e' ipotesi derivata da V8625; la locuzione 'nato e sputato' potrebbe avere forma propria."
+    }
+   }
+  },
+  {
+   "id": "F0013",
+   "italiano": "il diavolo suona a predica",
+   "vero": "al diàvul va sul mantvàn",
+   "motore": "al diàvul suona a prèdica",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.4
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "al diàvul al sòna a prèdica",
+     "esito": {
+      "esatta": false,
+      "f1": 0.364
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 3,
+     "confidenza": 0.45,
+     "note": "Verbo 'sòna' non attestato; la costruzione 'a prèdica' va verificata."
+    }
+   }
+  },
+  {
+   "id": "F0014",
+   "italiano": "dare uno stramazzone",
+   "vero": "ciapàr un lièvar",
+   "motore": "dar un stramazón",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.333
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "dar un stramazón",
+     "esito": {
+      "esatta": false,
+      "f1": 0.333
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.55,
+     "note": "Articolo 'un' non attestato nel contesto; verificare se davanti a s+consonante si dice 'un' o 'n'. Attendibilita' delle voci: I."
+    }
+   }
+  },
+  {
+   "id": "F0015",
+   "italiano": "santi e palle",
+   "vero": "arma e létra",
+   "motore": "arma e létra",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "arma e létra",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 1,
+     "confidenza": 0.8,
+     "note": "Locuzione intera nel glossario (D); non tradotta parola per parola."
+    }
+   }
+  },
+  {
+   "id": "F0016",
+   "italiano": "dare un sottoccio (colpo sotto il mento)",
+   "vero": "far magnar la fava",
+   "motore": "dar un sottoccio cólp sotto al méscula",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "dar un [sottoccio] (cólp [sotto] al méscula)",
+     "esito": {
+      "esatta": false,
+      "f1": 0.0
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 4,
+     "confidenza": 0.35,
+     "note": "Mancano sottoccio e sotto nel contesto, lasciati fra parentesi. Verificare la resa di 'sotto' (probabile 'sota' o 'sòta') e il termine per sottoccio. 'un' non e' attestato nel contesto."
+    }
+   }
+  },
+  {
+   "id": "F0017",
+   "italiano": "avere la sua gatta da pelare",
+   "vero": "avèrn ad grazzia",
+   "motore": "avèrn ad grazzia",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "avèrn ad grazzia",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 1,
+     "confidenza": 0.7,
+     "note": "Locuzione presente nel glossario con attendibilita' D; resa identica al motore."
+    }
+   }
+  },
+  {
+   "id": "F0018",
+   "italiano": "cavare un pesciolino dalla frizione",
+   "vero": "cagàr i stupin",
+   "motore": "cavar un psulìn dala frizione",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "cavàr un psulìn da la [frizione]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.0
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 2,
+     "confidenza": 0.35,
+     "note": "'frizione' lasciata in italiano; la locuzione sembra idiomatica e non e' attestata."
+    }
+   }
+  },
+  {
+   "id": "F0019",
+   "italiano": "Alla più puttana",
+   "vero": "A la più putana",
+   "motore": "a la più putàna",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "A la più putàna",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 3,
+     "confidenza": 0.55,
+     "note": "Locuzione non attestata; 'putàna' e' I, controllare la forma cittadina."
+    }
+   }
+  },
+  {
+   "id": "F0020",
+   "italiano": "Andare a pampògne",
+   "vero": "Andar a pampògn",
+   "motore": "andàr a pampògne",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.667
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "andàr a [pampògne]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.667
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.4,
+     "note": "Nel contesto 'pampògne' non compare (V13904 e' pàmpan, pampino, non e' la stessa parola). Nessuna frase parallela dà la locuzione: verificare la forma nel corpus (probabile 'pampògn' come nel motore)."
+    }
+   }
+  },
+  {
+   "id": "F0021",
+   "italiano": "Andare in oca",
+   "vero": "Andar in òca",
+   "motore": "andàr in òca",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "andàr in òca",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.55,
+     "note": "Modo di dire: il senso figurato non e' attestato, resa letterale. Verificare la preposizione 'in'."
+    }
+   }
+  },
+  {
+   "id": "F0022",
+   "italiano": "Avere una brutta gabbana",
+   "vero": "Avér na bruta gabana",
+   "motore": "avèrn na brutta gabàna",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.75
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "aver na bruta gabàna",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 3,
+     "confidenza": 0.5,
+     "note": "Non uso 'avèrn' (F0017): quel -n appartiene alla locuzione 'avèrn ad grazzia'. Femminile di 'brut' da verificare (bruta/brùta)."
+    }
+   }
+  },
+  {
+   "id": "F0023",
+   "italiano": "Buttare le carte in tavola",
+   "vero": "Butàr il cart in tàvula",
+   "motore": "butàr il càrt in tàula",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.8
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Butàr al càrt in tàula",
+     "esito": {
+      "esatta": false,
+      "f1": 0.6
+     },
+     "false": 0,
+     "ipotesi": 2,
+     "attestate": 3,
+     "confidenza": 0.4,
+     "note": "Articolo e plurale femminile da verificare: il motore aveva 'il càrt', anche dubbio."
+    }
+   }
+  },
+  {
+   "id": "F0024",
+   "italiano": "Buttarsi di qua e di là",
+   "vero": "Butàrs ad zzà e d'là",
+   "motore": "buttarsi ad chi e dia",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.4
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Butàrs ad chi e dia",
+     "esito": {
+      "esatta": false,
+      "f1": 0.6
+     },
+     "false": 0,
+     "ipotesi": 4,
+     "attestate": 1,
+     "confidenza": 0.35,
+     "note": "'dia' preso dal motore, non verificabile nel contesto; verificare 'ad' davanti a chi."
+    }
+   }
+  },
+  {
+   "id": "F0025",
+   "italiano": "Cantare l'alleluia",
+   "vero": "Cantar l'alleluia",
+   "motore": "cantàr l'alleluia",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Cantàr l'alleluia",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 1,
+     "confidenza": 0.6,
+     "note": "Verificare l'adattamento fonetico di 'alleluia'."
+    }
+   }
+  },
+  {
+   "id": "F0026",
+   "italiano": "Dare il Sant'antonio",
+   "vero": "Dar al Sant'Antòni",
+   "motore": "dar al Sant'antonio",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.667
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Dar al [Sant'antonio]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.667
+     },
+     "false": 0,
+     "ipotesi": 2,
+     "attestate": 1,
+     "confidenza": 0.3,
+     "note": "Locuzione non attestata e non comprensibile dal contesto."
+    }
+   }
+  },
+  {
+   "id": "F0027",
+   "italiano": "Essere un libro stracciato, lacero, consumato",
+   "vero": "Èsar un libar strazà",
+   "motore": "essere un libar strazà làzar frùst",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.6
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "essar un libar strazà, làzar, frùst",
+     "esito": {
+      "esatta": false,
+      "f1": 0.8
+     },
+     "false": 0,
+     "ipotesi": 2,
+     "attestate": 4,
+     "confidenza": 0.5,
+     "note": "Il motore lascia 'essere' in italiano: qui 'essar' da V0161. 'strazà' e' ipotesi; verificare con 'strazzar'."
+    }
+   }
+  },
+  {
+   "id": "F0028",
+   "italiano": "Fare l'uovo anche col gallo",
+   "vero": "Far l'ov anch' col gàl",
+   "motore": "far l'ov anch cól gal",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Far l'ov anch cón al gal",
+     "esito": {
+      "esatta": false,
+      "f1": 0.727
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 3,
+     "confidenza": 0.5,
+     "note": "'ov' dal motore, non presente nelle voci del contesto; verificare 'cón al'."
+    }
+   }
+  },
+  {
+   "id": "F0029",
+   "italiano": "Furbo come l'oca di Fergnani che era in Po ed è andò a casa a bere",
+   "vero": "Fùrab cmè l'òch ad Fargnàn ch'l'éra in Po e l'è andà a cà a bévar",
+   "motore": "mogna còm l'òca ad Fergnani che al jéra in Po ed l'è andò a cà a bèvar",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.5
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "mogna còm l'òca ad Fergnani che l'éra in Po e l'è andàda a cà a bèvar",
+     "esito": {
+      "esatta": false,
+      "f1": 0.581
+     },
+     "false": 0,
+     "ipotesi": 9,
+     "attestate": 7,
+     "confidenza": 0.45,
+     "note": "Frase lunga con molti elementi ipotetici (imperfetto, participio femminile, relativo). F0051 da' 'bèar' per bere: verificare quale forma sia cittadina. Corretto il motore su 'andò' e 'ed'."
+    }
+   }
+  },
+  {
+   "id": "F0030",
+   "italiano": "Affumicare il cane",
+   "vero": "Fumàr al can",
+   "motore": "fumgàr al càn",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.667
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Fumgàr al càn",
+     "esito": {
+      "esatta": false,
+      "f1": 0.667
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.7,
+     "note": "Resa uguale al motore; ho solo dichiarato l'articolo come ipotesi."
+    }
+   }
+  },
+  {
+   "id": "F0031",
+   "italiano": "Venire la luna",
+   "vero": "Gnir la luna",
+   "motore": "vgnir la lùna",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.667
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Vgnir la lùna",
+     "esito": {
+      "esatta": false,
+      "f1": 0.667
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.65,
+     "note": "Locuzione non attestata; verificare la reggenza di vgnir."
+    }
+   }
+  },
+  {
+   "id": "F0032",
+   "italiano": "Immamorarsi come i gatti",
+   "vero": "Innamuràrss com'i gatt",
+   "motore": "immamorarsi còm i gat",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.286
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "[Immamorarsi] cmè i gat",
+     "esito": {
+      "esatta": false,
+      "f1": 0.286
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 1,
+     "confidenza": 0.4,
+     "note": "Ho preferito 'cmè' (F0029, frase vera) a 'còm' (V1944, I); 'immamorarsi' non noto."
+    }
+   }
+  },
+  {
+   "id": "F0033",
+   "italiano": "Gli occhi fanno l'eclisse",
+   "vero": "J'òcc fa l'eccliss",
+   "motore": "j occhi i fa l'eclisse",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.25
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "J oc i fa l'[eclisse]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.222
+     },
+     "false": 0,
+     "ipotesi": 4,
+     "attestate": 1,
+     "confidenza": 0.3,
+     "note": "Plurale di 'oc' e verbo 'fa' sono ipotesi; 'eclisse' non noto."
+    }
+   }
+  },
+  {
+   "id": "F0034",
+   "italiano": "Ha le gambe a coppietta",
+   "vero": "La gh'à ill gàmb a ciupéta",
+   "motore": "al a il gàmb a ciupéta",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.667
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Al gh'à al gàmb a ciupéta",
+     "esito": {
+      "esatta": false,
+      "f1": 0.667
+     },
+     "false": 0,
+     "ipotesi": 5,
+     "attestate": 1,
+     "confidenza": 0.35,
+     "note": "Articolo, plurale e verbo avere sono ipotesi; verificare 'gh'à'."
+    }
+   }
+  },
+  {
+   "id": "F0035",
+   "italiano": "Legare i cani con la salsiccia",
+   "vero": "Ligar i can con la salzzizza",
+   "motore": "ligàr i càn cón la salsìza",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.833
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Ligàr i càn cón la salsìza",
+     "esito": {
+      "esatta": false,
+      "f1": 0.833
+     },
+     "false": 0,
+     "ipotesi": 4,
+     "attestate": 2,
+     "confidenza": 0.6,
+     "note": "Plurale di 'càn' non attestato."
+    }
+   }
+  },
+  {
+   "id": "F0036",
+   "italiano": "Menare in lunga",
+   "vero": "Mnàr in lunga",
+   "motore": "mnar in passa",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.667
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Mnar in passa",
+     "esito": {
+      "esatta": false,
+      "f1": 0.667
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 3,
+     "confidenza": 0.45,
+     "note": "'passa' per 'lunga' e' un'attendibilita' I e il senso idiomatico non e' sicuro."
+    }
+   }
+  },
+  {
+   "id": "F0038",
+   "italiano": "Nudo e crudo",
+   "vero": "Nud e crud",
+   "motore": "nud e crud",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Nud e crud",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.7,
+     "note": "Solo la congiunzione 'e' e' ipotesi."
+    }
+   }
+  },
+  {
+   "id": "F0039",
+   "italiano": "Nuvola (a forma di) grattugina",
+   "vero": "Nuvla gratusina",
+   "motore": "nùvla a fórma ad grattugina",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.286
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Nùvla (a fórma ad) [grattugina]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.286
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 2,
+     "confidenza": 0.4,
+     "note": "'grattugina' lasciata in italiano; V3759 'gradlina' e' un'altra cosa."
+    }
+   }
+  },
+  {
+   "id": "F0040",
+   "italiano": "Oca d'aprile",
+   "vero": "Oca d'avril",
+   "motore": "òca d'aprile",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.5
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Òca d'[aprile]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.4
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 1,
+     "confidenza": 0.45,
+     "note": "Verificare il nome del mese e la preposizione."
+    }
+   }
+  },
+  {
+   "id": "F0041",
+   "italiano": "Quadro da cucina",
+   "vero": "Quàdar da cusina",
+   "motore": "quàdar da cusìna",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Quàdar da cusìna",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.7,
+     "note": "Resa uguale al motore."
+    }
+   }
+  },
+  {
+   "id": "F0042",
+   "italiano": "Rombo delle budella",
+   "vero": "Rùza dil budèll",
+   "motore": "ròmb dil budella",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.333
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Ròmb di pantàzz",
+     "esito": {
+      "esatta": false,
+      "f1": 0.0
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 2,
+     "confidenza": 0.4,
+     "note": "Ho usato 'pantàzz' (V5871, I) al posto di 'budella' non attestata; verificare l'articolo."
+    }
+   }
+  },
+  {
+   "id": "F0043",
+   "italiano": "La chiesa di San Romano fa la carità al Duomo",
+   "vero": "S. Rumàn fa carità al Dòm",
+   "motore": "la césa ad San Romano fa la carità al Duomo",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.375
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "La césa ad San Rumàn la fa la carità al Dòm",
+     "esito": {
+      "esatta": false,
+      "f1": 0.588
+     },
+     "false": 0,
+     "ipotesi": 6,
+     "attestate": 5,
+     "confidenza": 0.55,
+     "note": "Forma cittadina di 'chiesa' da verificare (V1892 cièsa)."
+    }
+   }
+  },
+  {
+   "id": "F0044",
+   "italiano": "Saperne una carta più del diavolo",
+   "vero": "Saveran 'na carta più dal diavul",
+   "motore": "saperne na càrta più dal diàvul",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.833
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "savèrn na càrta più d'al diàvul",
+     "esito": {
+      "esatta": false,
+      "f1": 0.833
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 5,
+     "confidenza": 0.5,
+     "note": "Il motore lascia 'saperne' italiano. 'savèrn' e' ipotesi; confronto 'più' / 'che' da verificare."
+    }
+   }
+  },
+  {
+   "id": "F0045",
+   "italiano": "Prendere, scambiare un pene per un catino",
+   "vero": "Tor un cazz pr'un cadìn",
+   "motore": "tór scambiar un pénn par un cadìn",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.5
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Tór, scambiàr un [pene] pr'un cadìn",
+     "esito": {
+      "esatta": false,
+      "f1": 0.727
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 5,
+     "confidenza": 0.55,
+     "note": "Modello sintattico da F0046 (Tor un biss pr'un busgàt); 'pene' non noto."
+    }
+   }
+  },
+  {
+   "id": "F0046",
+   "italiano": "Prendere una biscia per un maiale",
+   "vero": "Tor un biss pr'un busgàt",
+   "motore": "tór na biss par un busgàt",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.727
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Tór na biss pr'un maiàl",
+     "esito": {
+      "esatta": false,
+      "f1": 0.6
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 5,
+     "confidenza": 0.7,
+     "note": "Modello F0045 (Tor ... pr'un ...). Ho preferito maiàl (V4951) al busgàt del motore (V11184), entrambe I: verificare quale sia cittadina."
+    }
+   }
+  },
+  {
+   "id": "F0047",
+   "italiano": "Un tanto al braccio",
+   "vero": "Un tant al brazz",
+   "motore": "un tànt al braz",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Un tànt al braz",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 2,
+     "attestate": 2,
+     "confidenza": 0.6,
+     "note": "Verificare la preposizione articolata."
+    }
+   }
+  },
+  {
+   "id": "F0048",
+   "italiano": "Voglia puttana",
+   "vero": "Vòia putàna",
+   "motore": "vója putàna",
+   "esito_motore": {
+    "esatta": true,
+    "f1": 1.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "vója putàna",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 2,
+     "confidenza": 0.65,
+     "note": "Resa parola per parola; ordine aggettivo dopo il nome come in italiano. Accento di putàna da verificare."
+    }
+   }
+  },
+  {
+   "id": "F0049",
+   "italiano": "Voltare brigantino",
+   "vero": "Vultàr bargantin",
+   "motore": "vultàr brigantino",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.5
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Vultàr [brigantino]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.5
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 1,
+     "confidenza": 0.4,
+     "note": "Locuzione marinara di significato incerto; V6478 prilàr e' alternativa."
+    }
+   }
+  },
+  {
+   "id": "F0050",
+   "italiano": "lei si siede",
+   "vero": "Li è l'as senta",
+   "motore": "lié si siede",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "lié la [si siede]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.0
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 0,
+     "confidenza": 0.25,
+     "note": "Nessuna forma di sedersi nel contesto."
+    }
+   }
+  },
+  {
+   "id": "F0051",
+   "italiano": "Il mestiere di Michelaccio: mangiare e bere e andare a spasso",
+   "vero": "Al mastièr d'al Michilàzz: Magnàr e bèar e andar a spass",
+   "motore": "al mastièr ad Michelaccio magnàr e bèvar e andàr a spas",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.727
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Al mastièr ad [Michelaccio]: magnàr e bèvar e andàr a spas",
+     "esito": {
+      "esatta": false,
+      "f1": 0.727
+     },
+     "false": 0,
+     "ipotesi": 5,
+     "attestate": 6,
+     "confidenza": 0.65,
+     "note": "Il nome Michelaccio e' lasciato fra parentesi."
+    }
+   }
+  },
+  {
+   "id": "F0052",
+   "italiano": "Andare aione o aioni",
+   "vero": "Andar a vaiun",
+   "motore": "andàr aione o aioni",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.286
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "andàr [aione] o [aioni]",
+     "esito": {
+      "esatta": false,
+      "f1": 0.286
+     },
+     "false": 0,
+     "ipotesi": 3,
+     "attestate": 1,
+     "confidenza": 0.3,
+     "note": "Il contesto non contiene la locuzione 'aione/aioni'. Verificare 'o' (congiunzione) e la forma dialettale della locuzione nel corpus."
+    }
+   }
+  },
+  {
+   "id": "F0053",
+   "italiano": "Caspita!",
+   "vero": "Majall!",
+   "motore": "catsi",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.0
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Catsi!",
+     "esito": {
+      "esatta": false,
+      "f1": 0.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 1,
+     "confidenza": 0.45,
+     "note": "Voce solo I, forma dubbia; V1729 'càt' alternativa."
+    }
+   }
+  },
+  {
+   "id": "F0054",
+   "italiano": "Picchia e dai",
+   "vero": "Picia e dài",
+   "motore": "al inparnìga e dai",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.571
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Picia e dài",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 0,
+     "attestate": 3,
+     "confidenza": 0.85,
+     "note": "Ordine e forme da F0055; il motore 'al inparnìga' non e' supportato dal contesto."
+    }
+   }
+  },
+  {
+   "id": "F0055",
+   "italiano": "Dai, picchia e martella",
+   "vero": "Dài, picia e martèla",
+   "motore": "at da al inparnìga e al smértla",
+   "esito_motore": {
+    "esatta": false,
+    "f1": 0.182
+   },
+   "modelli": {
+    "claude-sonnet (agente)": {
+     "proposta": "Dài, picia e [martella]",
+     "esito": {
+      "esatta": true,
+      "f1": 1.0
+     },
+     "false": 0,
+     "ipotesi": 1,
+     "attestate": 3,
+     "confidenza": 0.5,
+     "note": "Corretto il motore ('at da al inparnìga' non e' grammaticale); modello F0054. Serve il verbo per martellare."
+    }
+   }
+  }
+ ],
+ "riassunto": {
+  "motore": {
+   "frasi": 52,
+   "esatte": 12,
+   "f1_parole": 0.574
+  },
+  "claude-sonnet (agente)": {
+   "frasi": 52,
+   "esatte": 14,
+   "f1_parole": 0.611,
+   "errori": 0,
+   "parole_false": 0,
+   "parole_ipotesi": 100,
+   "parole_attestate": 122,
+   "meglio_del_motore": 10,
+   "peggio_del_motore": 9
+  }
+ }
+}

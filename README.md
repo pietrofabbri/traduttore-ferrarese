@@ -1,6 +1,6 @@
 ---
 titolo: Traduttore italiano-ferrarese
-versione: 0.63
+versione: 0.64
 data: 2026-12-05
 autore: progetto «I cinque duchi»
 ---
@@ -642,7 +642,16 @@ Gemini (livello gratuito di Google AI Studio), con la chiave gratuita nel
 segreto del repository `PROVA_IA_CHIAVE`; un altro servizio compatibile si
 sceglie con la variabile `PROVA_IA_INDIRIZZO`. Nessuna chiave a pagamento. (Nella
 0.62 era GitHub Models, ritirato da GitHub il 2026-07-30.) I risultati datati
-stanno in `dati/verifiche/ia/`.
+stanno in `misure/prova-ia/`.
+
+Quando nessun servizio gratuito e' disponibile la prova si fa **senza rete**, in
+due tempi: `prova-ia --esporta FILE` scrive i contesti senza il ferrarese vero,
+divisi in blocchi in cui nessun contesto mostra la risposta di un altro; chi
+risponde (un assistente, un agente) scrive una riga per frase; `prova-ia
+--risposte FILE` misura. **La prima misura (2026-12-09, Claude Sonnet senza
+rete): 14 frasi esatte su 52 contro 12 del motore, F1 0,611 contro 0,574, mai
+una fonte falsa.** Il guadagno e' piccolo: la revisione resta sulle proposte del
+motore. Dettagli e limiti in `misure/prova-ia/README.md`.
 Il limite: le regole imparate non si reimparano per ogni frase lasciata fuori,
 quindi il motore ricorda un po' della frase; la differenza fra modello e motore
 e' stimata per difetto.
@@ -998,7 +1007,7 @@ leggono le loro tabelle in `dati/grammatica.json`.
 ## I controlli
 
 ```bash
-python3 prove/test_traduttore.py     # 492 test
+python3 prove/test_traduttore.py     # 494 test
 python3 prove/ci_locale.py           # i passi del workflow, in locale
 python3 prove/scanner.py             # caratteri sbagliati nei file tracciati
 python3 raccolta/copertura.py        # quanto italiano copre il glossario

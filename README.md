@@ -1,6 +1,6 @@
 ---
 titolo: Traduttore italiano-ferrarese
-versione: 0.61
+versione: 0.62
 data: 2026-12-05
 autore: progetto «I cinque duchi»
 ---
@@ -570,6 +570,7 @@ traduttore-ferrarese/
                        quale fonte lo dice
       motore.py        i quattro livelli, il buco, la confidenza
       modello.py       il livello IA, facoltativo
+      prova_ia.py      la misura della proposta dell'IA (GitHub Models, a mano)
       proposte.py      la coda di revisione del livello IA
       verifica_dati.py i controlli sui dati
       cli.py           la riga di comando
@@ -624,6 +625,23 @@ parlanti adulti:
 
 Le istruzioni del modello sono in `sorgenti/traduttore/modello.py`
 (`ISTRUZIONI_FRASE`); un test controlla che la pagina usi quelle.
+
+### Quanto vale: la prova dell'IA (0.62)
+
+`python3 -m traduttore.cli prova-ia --modelli ...` misura la proposta dell'IA
+sulle frasi parallele del cittadino, **lasciandone fuori una alla volta**: la
+frase si toglie dal corpus, il motore la traduce senza poterla ricordare, il
+modello riceve lo stesso contesto della pagina (costruito in
+`sorgenti/traduttore/prova_ia.py` con la stessa ricetta di `contestoIA`) e i due
+risultati si confrontano con il ferrarese vero, a meno della grafia (frasi
+esatte e F1 sulle parole), contando anche le parole che il modello dichiara
+attestate e che il controllo trova false. Gira nella CI **a mano**
+(`.github/workflows/prova-ia.yml`, «Run workflow») con **GitHub Models**, gratuito
+entro i limiti giornalieri e con il token del workflow (`models: read`): nessuna
+chiave a pagamento. I risultati datati stanno in `dati/verifiche/ia/`.
+Il limite: le regole imparate non si reimparano per ogni frase lasciata fuori,
+quindi il motore ricorda un po' della frase; la differenza fra modello e motore
+e' stimata per difetto.
 
 ## I dati, e dove metterli
 
@@ -976,7 +994,7 @@ leggono le loro tabelle in `dati/grammatica.json`.
 ## I controlli
 
 ```bash
-python3 prove/test_traduttore.py     # 486 test
+python3 prove/test_traduttore.py     # 491 test
 python3 prove/ci_locale.py           # i passi del workflow, in locale
 python3 prove/scanner.py             # caratteri sbagliati nei file tracciati
 python3 raccolta/copertura.py        # quanto italiano copre il glossario

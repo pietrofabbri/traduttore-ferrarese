@@ -1,6 +1,6 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.61
+versione: 0.62
 data: 2026-12-09
 ---
 
@@ -23,6 +23,33 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.62 — 2026-12-09 · Quanto vale la proposta dell'IA, misurato gratis
+
+**Perché.** Il pannello IA della 0.60 chiede ai parlanti di guardare una
+proposta; prima di farlo bisogna sapere quanto spesso la proposta e' migliore
+di quella del motore, e quanto spesso il modello dichiara attestata una parola
+che non lo e'. Il titolare non vuole chiavi a pagamento: la misura usa GitHub
+Models, gratuito entro i limiti giornalieri, con il token del workflow.
+
+- **`traduttore.cli prova-ia`** (`sorgenti/traduttore/prova_ia.py`): per ogni
+  frase parallela del cittadino la toglie dal corpus, la traduce con il motore,
+  chiede la proposta con lo stesso contesto della pagina (stessa ricetta di
+  `contestoIA`, stesse istruzioni `ISTRUZIONI_FRASE`) e confronta i due con il
+  ferrarese vero a meno della grafia: frasi esatte, F1 sulle parole, volte in
+  cui il modello fa meglio o peggio del motore, parole dichiarate attestate ma
+  false (lo stesso controllo della pagina, copiato).
+- **`.github/workflows/prova-ia.yml`**: solo a mano («Run workflow»), con
+  `models: read`; stampa il catalogo dei modelli del giorno e lascia il
+  risultato come artifact. Nessuna chiave nei segreti.
+- Il limite, dichiarato nel modulo: le regole imparate non si reimparano per
+  ogni frase lasciata fuori, quindi il motore ricorda un po' della frase.
+
+Con un modello finto che copia il motore la prova da' lo stesso punteggio del
+motore (52 frasi, 12 esatte, F1 0,574) e zero parole false: e' la base da
+battere.
+
+**Verifiche.** 491 test (erano 486): cinque in `TestLaProvaDellIA`.
 
 ## 0.61 — 2026-12-09 · Il tempo dei parlanti dove rende di piu'
 

@@ -1,0 +1,62 @@
+name: Prova dell'IA
+
+# La misura di quanto vale la proposta dell'IA (sorgenti/traduttore/prova_ia.py),
+# con GitHub Models: gratuito entro i limiti giornalieri, con il token del
+# workflow e il permesso `models: read`, senza nessuna chiave a pagamento.
+#
+# Gira solo a mano (Actions -> «Prova dell'IA» -> Run workflow), perche' i
+# limiti gratuiti sono per giorno e una prova consuma una chiamata per frase
+# per modello. Il risultato e' un artifact (json e md): chi cura il progetto lo
+# legge e, se serve, lo copia in `dati/verifiche/ia/` con un commit.
+
+on:
+  workflow_dispatch:
+    inputs:
+      modelli:
+        description: "modelli di GitHub Models, separati da virgola"
+        default: "openai/gpt-4.1,openai/gpt-4.1-mini"
+      limite:
+        description: "solo le prime N frasi (vuoto = tutte)"
+        default: ""
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: I modelli disponibili
+        # Il catalogo cambia: la riga stampata qui dice quali nomi si possono
+        # usare oggi, ed e' il primo posto da guardare se un modello da' errore.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" \
+            https://models.github.ai/catalog/models \
+            | python3 -c "import sys,json; [print(m['id'], m.get('rate_limit_tier','')) for m in json.load(sys.stdin)]" \
+            || echo "catalogo non leggibile"
+
+      - name: La prova
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PYTHONPATH: sorgenti
+        run: |
+          LIMITE="${{ github.event.inputs.limite }}"
+          python3 -m traduttore.cli prova-ia \
+            --modelli "${{ github.event.inputs.modelli }}" \
+            ${LIMITE:+--limite "$LIMITE"} \
+            --cartella esito
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prova-ia
+          path: esito/

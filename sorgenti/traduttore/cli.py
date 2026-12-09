@@ -1280,6 +1280,17 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=comando_verifica)
 
+    p = sotto.add_parser(
+        "prova-ia",
+        help="misura la proposta dell'IA sulle frasi parallele, lasciandone "
+             "fuori una alla volta (GitHub Models, gratuito; vedi prova_ia.py)")
+    p.add_argument("--modelli", default=os.environ.get("PROVA_IA_MODELLI", ""),
+                   help="modelli separati da virgola (GitHub Models, es. openai/gpt-4.1)")
+    p.add_argument("--limite", type=int, default=None, help="solo le prime N frasi")
+    p.add_argument("--pausa", type=float, default=4.0, help="secondi fra due chiamate")
+    p.add_argument("--cartella", default=os.path.join(RADICE, "dati", "verifiche", "ia"))
+    p.set_defaults(func=comando_prova_ia)
+
     p = sotto.add_parser("stato", help="che cosa sa il motore")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=comando_stato)
@@ -1417,6 +1428,22 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=comando_web)
 
     return parser
+
+
+def comando_prova_ia(args) -> int:
+    import datetime
+    from . import prova_ia
+    token = os.environ.get("GITHUB_TOKEN", "")
+    modelli = [m.strip() for m in (args.modelli or "").split(",") if m.strip()]
+    if not token or not modelli:
+        print("servono GITHUB_TOKEN (con il permesso models: read) e --modelli")
+        return 2
+    esito = prova_ia.esegui(modelli, token, pausa=args.pausa, limite=args.limite)
+    data = datetime.date.today().isoformat()
+    for percorso in prova_ia.salva(esito, args.cartella, data):
+        print("scritto", percorso)
+    print(prova_ia.come_markdown(esito, data).split("## Frase per frase")[0])
+    return 0
 
 
 def main(argv=None) -> int:

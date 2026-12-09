@@ -7619,3 +7619,65 @@ class TestIlTempoDeiParlanti(unittest.TestCase):
         for g in self.pagina["gruppi"]:
             for d in g["domande"]:
                 self.assertEqual(visti.setdefault(d["id"], d["it"]), d["it"], d["id"])
+
+
+class TestLaProvaDellIA(unittest.TestCase):
+    """0.62: la misura della proposta dell'IA, con un modello finto.
+
+    La chiamata vera gira solo nella CI a mano (`prova-ia.yml`, GitHub Models).
+    Qui si prova tutto il resto: che la frase lasciata fuori non sia nel
+    contesto, che il controllo trovi le parole false, che il confronto sia a
+    meno della grafia.
+    """
+
+    def test_il_confronto_e_a_meno_della_grafia(self):
+        from traduttore import prova_ia
+        self.assertTrue(prova_ia.confronta("al càn", "al can")["esatta"])
+        self.assertEqual(prova_ia.confronta("al can", "al gat")["f1"], 0.5)
+        self.assertEqual(prova_ia.confronta("", "al can")["f1"], 0.0)
+
+    def test_solo_voci_frasi_e_proverbi_si_citano(self):
+        from traduttore import prova_ia
+        self.assertEqual(prova_ia._id_citabile("V0012 (Ferri)"), "V0012")
+        self.assertEqual(prova_ia._id_citabile("F0003"), "F0003")
+        self.assertEqual(prova_ia._id_citabile("C0023 S015"), "")
+        self.assertEqual(prova_ia._id_citabile(""), "")
+
+    def test_la_frase_lasciata_fuori_non_si_vede(self):
+        import json as _json
+        from traduttore import prova_ia
+        visti = []
+
+        def finto(modello, ctx, token):
+            visti.append(ctx)
+            return _json.dumps({"traduzione": ctx["motore"]["traduzione"],
+                                "parole": [{"testo": "brisa", "attestata": True,
+                                            "fonte": "V99999999"}],
+                                "confidenza": 0.5, "note": ""})
+        esito = prova_ia.esegui(["finto"], "x", chiedi_fn=finto, pausa=0,
+                                limite=4, stampa=lambda *a: None)
+        self.assertEqual(len(esito["frasi"]), 4)
+        for riga, ctx in zip(esito["frasi"], visti):
+            self.assertNotIn(riga["id"], [f["id"] for f in ctx["frasi"]])
+            self.assertEqual(riga["modelli"]["finto"]["false"], 1,
+                             "una fonte inventata e' una parola falsa")
+            # Il modello che copia il motore fa come il motore.
+            self.assertEqual(riga["modelli"]["finto"]["esito"], riga["esito_motore"])
+        r = esito["riassunto"]
+        self.assertEqual(r["finto"]["meglio_del_motore"] + r["finto"]["peggio_del_motore"], 0)
+        self.assertIn("| motore |", prova_ia.come_markdown(esito, "oggi"))
+
+    def test_una_risposta_che_non_e_json_e_un_errore_contato(self):
+        from traduttore import prova_ia
+        esito = prova_ia.esegui(["rotto"], "x", chiedi_fn=lambda m, c, t: "boh",
+                                pausa=0, limite=2, stampa=lambda *a: None)
+        self.assertEqual(esito["riassunto"]["rotto"]["errori"], 2)
+
+    def test_il_workflow_usa_il_token_gratuito_e_nessuna_chiave(self):
+        with io.open(os.path.join(RADICE, ".github", "workflows", "prova-ia.yml"),
+                     encoding="utf-8") as f:
+            testo = f.read()
+        self.assertIn("models: read", testo)
+        self.assertIn("workflow_dispatch", testo)
+        self.assertNotIn("ANTHROPIC", testo)
+        self.assertNotIn("push:", testo, "la prova non deve girare da sola")

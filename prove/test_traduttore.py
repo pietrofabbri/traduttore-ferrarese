@@ -7702,3 +7702,48 @@ class TestLaProvaDellIA(unittest.TestCase):
             with self.assertRaises(ValueError) as e:
                 prova_ia.chiedi("m", {}, "x", indirizzo="https://esempio.invalid/v1/chat/completions")
         self.assertIn("'OK'", str(e.exception))
+
+
+class TestLaProvaSenzaRete(unittest.TestCase):
+    """0.64: la prova dell'IA in due tempi, contesti esportati e risposte
+    importate, quando nessun servizio gratuito e' disponibile."""
+
+    def test_i_blocchi_non_mostrano_le_risposte_degli_altri(self):
+        from traduttore import prova_ia
+        righe = [{"frase": "a", "vero": "AA", "contesto": {"frasi": [{"fe": "BB"}]}},
+                 {"frase": "b", "vero": "BB", "contesto": {"frasi": []}},
+                 {"frase": "c", "vero": "CC", "contesto": {"frasi": [{"fe": "AA"}]}},
+                 {"frase": "d", "vero": "DD", "contesto": {"frasi": []}}]
+        blocchi = prova_ia.blocchi_indipendenti(righe)
+        self.assertEqual(sorted(i for b in blocchi for i in b), [0, 1, 2, 3])
+        for b in blocchi:
+            self.assertFalse({0, 1} <= set(b), "a mostra la risposta di b")
+            self.assertFalse({0, 2} <= set(b), "c mostra la risposta di a")
+
+    def test_esporta_e_importa(self):
+        import glob
+        import json as _json
+        import tempfile
+        from traduttore import prova_ia
+        with tempfile.TemporaryDirectory() as d:
+            n = prova_ia.esporta_contesti(os.path.join(d, "c.jsonl"), limite=3)
+            self.assertEqual(n, 3)
+            righe = []
+            for f in sorted(glob.glob(os.path.join(d, "c-*.jsonl"))):
+                with io.open(f, encoding="utf-8") as h:
+                    righe += [_json.loads(r) for r in h if r.strip()]
+            self.assertEqual(len(righe), 3)
+            for r in righe:
+                self.assertEqual(set(r), {"frase", "contesto"}, "il vero non esce")
+            risposte = os.path.join(d, "r.jsonl")
+            with io.open(risposte, "w", encoding="utf-8") as h:
+                for r in righe:
+                    h.write(_json.dumps({"modello": "m", "frase": r["frase"],
+                                         "risposta": {"traduzione": r["contesto"]["motore"]["traduzione"],
+                                                      "parole": []}}) + "\n")
+            esito = prova_ia.esegui(["m"], "", pausa=0, limite=3, stampa=lambda *a: None,
+                                    chiedi_fn=prova_ia.chiedi_da_file(
+                                        prova_ia.risposte_da_file(risposte)))
+            self.assertEqual(esito["riassunto"]["m"]["errori"], 0)
+            self.assertEqual(esito["riassunto"]["m"]["f1_parole"],
+                             esito["riassunto"]["motore"]["f1_parole"])

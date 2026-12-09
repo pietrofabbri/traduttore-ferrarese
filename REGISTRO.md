@@ -1,6 +1,6 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.63
+versione: 0.64
 data: 2026-12-09
 ---
 
@@ -23,6 +23,33 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.64 — 2026-12-09 · La prima misura dell'IA, senza rete
+
+**Perché.** La 0.63 portava la prova su Gemini gratuito, ma il livello gratuito
+non e' disponibile per il progetto Google del titolare (AI Studio chiede la
+fatturazione), e il titolare non vuole chiavi a pagamento. La prova si e' fatta
+lo stesso, senza nessun servizio.
+
+- **`prova-ia --esporta FILE`** scrive i contesti senza il ferrarese vero, in
+  blocchi indipendenti (`blocchi_indipendenti`): in nessun blocco un contesto
+  mostra la risposta di un'altra frase del blocco. **`prova-ia --risposte FILE`**
+  misura le risposte scritte da chiunque (un assistente, un agente), una riga
+  `{modello, frase, risposta}` per frase.
+- **Un primo tentativo buttato**: un agente con tutti i 52 contesti insieme
+  trovava la risposta di F0013 fra le frasi vicine di F0044 e faceva 27 esatte
+  su 52. Il numero era falso; da li' i blocchi.
+- **La misura** (`misure/prova-ia/`, cartella nuova fuori da `dati/`, perche'
+  una misura dell'IA non e' una fonte): tre agenti Claude Sonnet separati, uno
+  per blocco. **14 esatte su 52 contro 12 del motore, F1 sulle parole 0,611
+  contro 0,574, meglio del motore 10 volte e peggio 9, 0 fonti false, 100
+  parole dichiarate ipotesi.**
+- **La decisione**: il guadagno e' piccolo, quindi le proposte dell'IA non
+  diventano risposte precompilate della revisione (AGENTS.md §6, punto 13,
+  leva (a) in anticipo). Il pannello resta com'e': una seconda opinione onesta,
+  che non inventa fonti.
+
+**Verifiche.** 494 test (erano 492): due in `TestLaProvaSenzaRete`.
 
 ## 0.63 — 2026-12-09 · La prova dell'IA passa a Gemini: GitHub Models non c'e' piu'
 

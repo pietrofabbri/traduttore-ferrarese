@@ -311,6 +311,103 @@ def esegui(modelli: list, token: str, chiedi_fn=chiedi, pausa: float = 4.0,
     return {"frasi": righe, "riassunto": riassumi(righe, modelli)}
 
 
+# --- la prova senza rete (0.64) ----------------------------------------------
+#
+# Quando nessun servizio gratuito e' disponibile (GitHub Models ritirato, il
+# livello gratuito di Gemini negato al progetto del titolare), la prova si fa
+# in due tempi: si **esportano** i contesti, senza il ferrarese vero, e un
+# modello qualsiasi (un assistente, un agente, una persona) scrive una
+# risposta per riga; poi si **importano** le risposte e si misura come sempre.
+# Il ferrarese vero non esce mai dal repository: chi risponde vede solo quello
+# che vedrebbe il modello del pannello.
+
+def esporta_contesti(percorso: str, limite: int = None) -> int:
+    """Scrive i contesti in JSONL {"frase", "contesto"}, senza il ferrarese
+    vero, **in piu' file**: `percorso` con `-1`, `-2`, ... prima
+    dell'estensione, uno per blocco di `blocchi_indipendenti`. Ogni file va
+    dato a chi risponde **da solo**, senza gli altri. Restituisce il numero
+    di frasi."""
+    from .cli import PERCORSI
+    from .corpora import Corpus
+    veri = {c.italiano: c.ferrarese
+            for c in Corpus.da_file(PERCORSI["coppie"], PERCORSI["proverbi"]).coppie}
+    righe = []
+
+    def registra(modello, ctx, token):
+        righe.append({"frase": ctx["frase"], "contesto": ctx, "vero": veri[ctx["frase"]]})
+        return ""
+    esegui(["esporta"], "", chiedi_fn=registra, pausa=0, limite=limite,
+           stampa=lambda *a: None)
+    radice, estensione = os.path.splitext(percorso)
+    for n, blocco in enumerate(blocchi_indipendenti(righe), 1):
+        with io.open("%s-%d%s" % (radice, n, estensione), "w", encoding="utf-8") as f:
+            for i in blocco:
+                f.write(json.dumps({"frase": righe[i]["frase"],
+                                    "contesto": righe[i]["contesto"]},
+                                   ensure_ascii=False) + "\n")
+    return len(righe)
+
+
+def blocchi_indipendenti(righe: list) -> list:
+    """Divide i contesti esportati in blocchi in cui **nessun contesto mostra
+    la frase da indovinare di un altro** del blocco.
+
+    Serve a chi risponde in blocco (un agente che legge un file intero): il
+    pannello vede una frase alla volta, ma chi legge 52 contesti insieme
+    trova la risposta di F0013 fra le frasi vicine di F0044. La prima prova
+    senza rete del 2026-12-09 l'ha fatto, e il risultato e' stato buttato.
+    Colorazione golosa del grafo dei conflitti: due frasi sono in conflitto
+    se una compare (come italiano o come ferrarese vero) nel contesto
+    dell'altra. Le righe sono quelle di `esporta_contesti`, con "vero".
+    """
+    def testo(r):
+        return json.dumps(r["contesto"], ensure_ascii=False)
+    n = len(righe)
+    conflitti = [set() for _ in range(n)]
+    for i in range(n):
+        ti = testo(righe[i])
+        for j in range(n):
+            if i != j and (righe[j]["vero"] in ti):
+                conflitti[i].add(j)
+                conflitti[j].add(i)
+    colore = {}
+    for i in sorted(range(n), key=lambda k: -len(conflitti[k])):
+        usati = {colore[j] for j in conflitti[i] if j in colore}
+        c = 0
+        while c in usati:
+            c += 1
+        colore[i] = c
+    blocchi = {}
+    for i in range(n):
+        blocchi.setdefault(colore[i], []).append(i)
+    return [blocchi[c] for c in sorted(blocchi)]
+
+
+def risposte_da_file(percorso: str) -> dict:
+    """(modello, frase) -> testo della risposta, da JSONL
+    {"modello", "frase", "risposta"} (la risposta e' il testo grezzo, o un
+    oggetto JSON gia' letto)."""
+    out = {}
+    with io.open(percorso, encoding="utf-8") as f:
+        for riga in f:
+            riga = riga.strip()
+            if not riga:
+                continue
+            d = json.loads(riga)
+            r = d["risposta"]
+            out[(d["modello"], d["frase"])] = r if isinstance(r, str) else json.dumps(r, ensure_ascii=False)
+    return out
+
+
+def chiedi_da_file(risposte: dict):
+    """Un `chiedi_fn` che legge le risposte importate."""
+    def chiedi_fn(modello, ctx, token):
+        if (modello, ctx["frase"]) not in risposte:
+            raise KeyError("nessuna risposta di %s per %r" % (modello, ctx["frase"]))
+        return risposte[(modello, ctx["frase"])]
+    return chiedi_fn
+
+
 def riassumi(righe: list, modelli: list) -> dict:
     def medie(esiti):
         esiti = [e for e in esiti if e]

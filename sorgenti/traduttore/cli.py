@@ -1289,7 +1289,13 @@ def costruisci_parser() -> argparse.ArgumentParser:
                    help="modelli separati da virgola (es. gemini-2.5-flash)")
     p.add_argument("--limite", type=int, default=None, help="solo le prime N frasi")
     p.add_argument("--pausa", type=float, default=4.0, help="secondi fra due chiamate")
-    p.add_argument("--cartella", default=os.path.join(RADICE, "dati", "verifiche", "ia"))
+    p.add_argument("--cartella", default=os.path.join(RADICE, "misure", "prova-ia"))
+    p.add_argument("--esporta", default=None,
+                   help="scrive i contesti (senza il ferrarese vero) in questo "
+                        "JSONL e si ferma: la prova senza rete, primo tempo")
+    p.add_argument("--risposte", default=None,
+                   help="legge le risposte da questo JSONL {modello, frase, "
+                        "risposta} invece di chiamare un servizio: secondo tempo")
     p.set_defaults(func=comando_prova_ia)
 
     p = sotto.add_parser("stato", help="che cosa sa il motore")
@@ -1434,8 +1440,22 @@ def costruisci_parser() -> argparse.ArgumentParser:
 def comando_prova_ia(args) -> int:
     import datetime
     from . import prova_ia
+    if args.esporta:
+        n = prova_ia.esporta_contesti(args.esporta, limite=args.limite)
+        print("scritti %d contesti in %s" % (n, args.esporta))
+        return 0
     token = os.environ.get("PROVA_IA_CHIAVE", "")
     modelli = [m.strip() for m in (args.modelli or "").split(",") if m.strip()]
+    if args.risposte:
+        risposte = prova_ia.risposte_da_file(args.risposte)
+        modelli = modelli or sorted({m for m, _ in risposte})
+        esito = prova_ia.esegui(modelli, "", chiedi_fn=prova_ia.chiedi_da_file(risposte),
+                                pausa=0, limite=args.limite)
+        data = datetime.date.today().isoformat()
+        for percorso in prova_ia.salva(esito, args.cartella, data):
+            print("scritto", percorso)
+        print(prova_ia.come_markdown(esito, data).split("## Frase per frase")[0])
+        return 0
     if not token or not modelli:
         print("servono PROVA_IA_CHIAVE (una chiave gratuita, per esempio di "
               "Google AI Studio) e --modelli")

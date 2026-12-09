@@ -4668,7 +4668,7 @@ class TestRevisione(unittest.TestCase):
             "chiave": "x", "titolo": "x", "domande": [
                 {"id": "A1", "it": "ho mangiato"},
                 {"id": "A2", "it": "buongiorno"}]}]})
-        d1, d2 = p["gruppi"][0]["domande"]
+        d1, d2 = [g for g in p["gruppi"] if g["chiave"] == "x"][0]["domande"]
         self.assertEqual(d1["p"], motore.traduci("ho mangiato", IT_FE).testo)
         self.assertNotIn("b", d1)
         self.assertEqual(d2["b"], ["buongiorno"])
@@ -7331,9 +7331,12 @@ class TestGliErroriNotiDella055(unittest.TestCase):
         # in tutti e due i gruppi.
         tutti = {d["id"] for g in domande["gruppi"] for d in g["domande"]}
         self.assertTrue({d["id"] for d in gruppo["domande"]} <= tutti)
-        # Nella pagina viene secondo, subito dopo le frasi.
+        # Nella pagina viene subito dopo le frasi (dalla 0.61 il primo
+        # gruppo e' «Prima queste»).
         pagina = revisione.per_la_pagina(self.motore, domande)
-        self.assertEqual(pagina["gruppi"][1]["chiave"], revisione.CHIAVE_DUBBIE)
+        chiavi = [g["chiave"] for g in pagina["gruppi"]]
+        self.assertEqual(chiavi[:3], [revisione.CHIAVE_PRIMA, "frasi",
+                                      revisione.CHIAVE_DUBBIE])
 
 
 
@@ -7526,3 +7529,93 @@ class TestLaPropostaDellIA(_ModelloInNode, unittest.TestCase):
         self.assertIn(modello.INDIRIZZO_API, pagina)
         # La chiave non sta mai nei dati: la mette chi usa la pagina.
         self.assertNotIn("sk-ant-", json.dumps(dati))
+
+
+class TestIlTempoDeiParlanti(unittest.TestCase):
+    """0.61: le domande dove una risposta rende di piu'.
+
+    Tre gruppi calcolati a ogni generazione della pagina: «Prima queste»
+    (valore atteso = frequenza per incertezza), le parole frequenti che
+    mancano, e le forme dei verbi su cui le fonti non concordano davvero.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        from traduttore import revisione
+        from traduttore.cli import carica
+        cls.revisione = revisione
+        cls.motore = carica()
+        cls.domande = revisione.leggi()
+        cls.pagina = revisione.per_la_pagina(cls.motore, cls.domande)
+        cls.gruppi = {g["chiave"]: g for g in cls.pagina["gruppi"]}
+
+    def test_le_frequenze_sono_dichiarate_e_in_ordine(self):
+        righe = self.revisione.frequenze()
+        self.assertEqual(len(righe), 10000)
+        self.assertEqual(righe[1][0], "non")
+        conti = [n for _, n in righe]
+        self.assertEqual(conti, sorted(conti, reverse=True))
+        with io.open(self.revisione.PERCORSO_FREQUENZE, encoding="utf-8") as f:
+            testa = f.read(2000)
+        self.assertIn("CC-BY-SA 4.0", testa)
+        self.assertIn("FrequencyWords", testa)
+
+    def test_il_valore_e_frequenza_per_incertezza(self):
+        pesi = self.revisione.peso()
+        sicura = self.motore.traduci("io non so")
+        ignota = self.motore.traduci("non")
+        self.assertGreater(self.revisione.valore(ignota, pesi),
+                           self.revisione.valore(sicura, pesi))
+        # Una parola fuori dalla lista pesa zero.
+        self.assertEqual(self.revisione.valore(self.motore.traduci("zzzzq"), pesi), 0.0)
+
+    def test_prima_queste_viene_prima_ed_e_varia(self):
+        g = self.pagina["gruppi"][0]
+        self.assertEqual(g["chiave"], self.revisione.CHIAVE_PRIMA)
+        self.assertEqual(len(g["domande"]), self.revisione.QUANTE_PRIMA)
+        parole = [d["t"].split("»")[0].split("«")[1] for d in g["domande"]]
+        for p in set(parole):
+            self.assertLessEqual(parole.count(p), self.revisione.PER_PAROLA, p)
+        # Gli id sono quelli delle domande da cui vengono.
+        tutti = {d["id"] for gr in self.domande["gruppi"] for d in gr["domande"]}
+        self.assertTrue({d["id"] for d in g["domande"]} <= tutti)
+
+    def test_le_parole_che_mancano_sono_italiano_e_non_sono_gia_domande(self):
+        g = self.gruppi[self.revisione.CHIAVE_MANCANO]
+        self.assertEqual(len(g["domande"]), self.revisione.QUANTE_MANCANO)
+        gia = {d["it"] for gr in self.domande["gruppi"] for d in gr["domande"]}
+        for d in g["domande"]:
+            self.assertNotIn(d["it"], gia)
+            self.assertTrue(d["id"].startswith("M"))
+            self.assertEqual(d["b"], [d["it"]], "il motore non deve sapere niente")
+        parole = {d["it"] for d in g["domande"]}
+        # Nomi propri, inglese e forme senza accento dei sottotitoli restano fuori.
+        for intrusa in ("john", "ok", "wow", "puo", "sara"):
+            self.assertNotIn(intrusa, parole)
+        self.assertIn("stasera", parole)
+
+    def test_i_verbi_discordi_sono_solo_quelli_veri(self):
+        g = self.gruppi[self.revisione.CHIAVE_VERBI_DISCORDI]
+        temi = " ".join(d["t"] for d in g["domande"])
+        self.assertIn("che tu abbia", [d["it"] for d in g["domande"]])
+        self.assertIn("io vorrei", [d["it"] for d in g["domande"]])
+        # «dìga»/«diga» e' solo grafia: non e' una domanda.
+        self.assertNotIn("dìga (S015)", temi)
+        self.assertEqual(len({d["id"] for d in g["domande"]}), len(g["domande"]))
+
+    def test_f16_separa_la_grafia_dalle_forme(self):
+        from traduttore import verifica_dati
+        fonti = verifica_dati.fonti_dichiarate()
+        f16 = [p for p in verifica_dati.controlla_verbi(None, fonti)
+               if p.codice == "F16" and p.gravita == "avviso"]
+        di_grafia = [p for p in f16 if "a meno della grafia" in p.messaggio]
+        self.assertEqual(len(di_grafia), 1, "la grafia e' un avviso solo, riassunto")
+        per_casella = [p for p in f16 if p not in di_grafia]
+        self.assertEqual(len(per_casella),
+                         len(self.gruppi[self.revisione.CHIAVE_VERBI_DISCORDI]["domande"]))
+
+    def test_nessun_id_ripetuto_con_un_italiano_diverso(self):
+        visti = {}
+        for g in self.pagina["gruppi"]:
+            for d in g["domande"]:
+                self.assertEqual(visti.setdefault(d["id"], d["it"]), d["it"], d["id"])

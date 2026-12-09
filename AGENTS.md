@@ -90,7 +90,7 @@ un dizionario che non esiste.
 cd traduttore-ferrarese
 export PYTHONPATH=sorgenti
 python3 -m traduttore.cli verbi            # le forme verbali attestate e i buchi
-python3 prove/test_traduttore.py           # 479 test
+python3 prove/test_traduttore.py           # 486 test
 python3 -m traduttore.cli italiano         # che cos'e' una parola in
                                            # italiano, e il buco
 python3 prove/ci_locale.py                 # i passi del workflow, in locale
@@ -462,6 +462,12 @@ lavorare:
     parlante la conferma o la corregge nel modulo di correzione. Restano
     aperti: la versione fuori linea per le domande della revisione, e il
     valore atteso.
+    *Stato al 2026-12-09 (0.61):* la leva (b) e' fatta. La revisione comincia
+    da «Prima queste» (valore atteso = frequenza della parola per
+    incertezza del motore) e da «Le parole frequenti che mancano»; le forme
+    dei verbi su cui le fonti non concordano davvero sono domande (F16
+    riassume quelle che differiscono solo per la grafia). Dettagli in
+    `dati/revisione/README.md`.
 
 ## 7. Il rapporto con «I cinque duchi»
 

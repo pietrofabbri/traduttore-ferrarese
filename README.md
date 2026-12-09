@@ -1,6 +1,6 @@
 ---
 titolo: Traduttore italiano-ferrarese
-versione: 0.60
+versione: 0.61
 data: 2026-12-05
 autore: progetto «I cinque duchi»
 ---
@@ -175,6 +175,10 @@ con le risposte; servono 18 anni) e si gioca in due modi:
 Ci sono punti, la serie di risposte di fila e l'avanzamento di ogni gruppo: frasi che
 insegnano le regole, frasi di ogni giorno (a casa, a tavola, in giro...), le 1000
 parole più usate, plurali, preposizioni, pronomi, venti verbi in tutti i tempi.
+Dalla 0.61 si comincia da **«Prima queste»** (le domande con il valore atteso più
+alto: parole frequenti su cui il traduttore è incerto) o, in «Traduci tu», dalle
+**parole frequenti che mancano**; c'è anche il gruppo delle forme dei verbi su cui
+due grammatiche non concordano davvero. Come si calcolano: `dati/revisione/README.md`.
 
 Le risposte restano nel browser finché non si preme **Manda le risposte**. Chi non
 ha un token le manda con il menu del telefono (WhatsApp, posta, «Copia») a chi cura il
@@ -541,6 +545,8 @@ traduttore-ferrarese/
     varieta.json       le cinque varieta' del ferrarese, con i territori
     fonetica.jsonl     le trascrizioni IPA, con il sistema dichiarato
     regole.json        generato da `impara`, non si modifica a mano
+    frequenze.tsv      le 10000 parole italiane piu' usate (FrequencyWords,
+                       CC-BY-SA 4.0): ordinano le domande della revisione
     fonti.json         il registro delle fonti e delle loro licenze
     audio.jsonl        il manifesto dei brani, con il consenso
     da_verificare/     i dati con la licenza non ancora verificata: li
@@ -944,7 +950,8 @@ casella (lette sulle immagini, non con l'OCR).
   *védar*, *tór*... pag. 145-150) e 87 participi passati irregolari (pag. 151-154).
   «io vado» è `mi a vagh`, «ho visto» `aj ò vist`. Dove S015 scrive già la stessa
   casella vince S015, e le due forme restano (controllo F16, che dalla 0.53 avvisa
-  solo quando le forme sono diverse).
+  solo quando le forme sono diverse, e dalla 0.61 riassume in un avviso solo le
+  caselle che differiscono solo per la grafia; le altre sono domande della revisione).
 - **Le preposizioni articolate** (pag. 160-163), che S015 non tabella: «del» `dal`,
   «della» `dla`, «nella» `int la`, «sul» `sul`, «col» `cól`; e «con» `cón`, «per»
   `par`.
@@ -969,7 +976,7 @@ leggono le loro tabelle in `dati/grammatica.json`.
 ## I controlli
 
 ```bash
-python3 prove/test_traduttore.py     # 479 test
+python3 prove/test_traduttore.py     # 486 test
 python3 prove/ci_locale.py           # i passi del workflow, in locale
 python3 prove/scanner.py             # caratteri sbagliati nei file tracciati
 python3 raccolta/copertura.py        # quanto italiano copre il glossario

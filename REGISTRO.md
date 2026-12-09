@@ -1,7 +1,7 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.60
-data: 2026-12-08
+versione: 0.61
+data: 2026-12-09
 ---
 
 # Registro delle modifiche
@@ -23,6 +23,41 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.61 — 2026-12-09 · Il tempo dei parlanti dove rende di piu'
+
+**Perché.** Prima di nuove correzioni, la cosa che cambia di piu' il traduttore
+e' **quali** domande arrivano ai parlanti: sono pochi, e il loro tempo e' il
+collo di bottiglia (AGENTS.md §6, punto 13). Fino alla 0.60 la revisione
+cominciava dalle frasi, con tutte le domande dello stesso peso; due grammatiche
+in disaccordo su un accento facevano 66 avvisi uguali a quelli in disaccordo su
+una parola.
+
+- **«Prima queste»**, primo gruppo della revisione e predefinito di «Controlla»:
+  le 40 domande con il valore atteso piu' alto (quota della parola
+  nell'italiano parlato per l'incertezza del motore), al piu' 3 per la stessa
+  parola. Le prime sono frasi su «non», «e», «che», «a», «si», «mi» — le parole
+  funzionali che il motore oggi non sa, e che compaiono in quasi ogni frase — e
+  fanno vedere errori veri («mi vedi?» → `mi birucchieda`).
+- **«Le parole frequenti che mancano»**, predefinito di «Traduci tu»: 100 parole
+  fra le 10000 piu' usate per cui il motore non ha niente (`stasera`,
+  `importa`, `dimmi`, `stamattina`, `buio`, `fiume`...), solo se sono italiano
+  attestato nelle definizioni del glossario o nelle domande.
+- **F16 separa la grafia dalle forme.** Una casella in cui le fonti hanno almeno
+  una forma comune a meno della grafia (la misura di
+  `glossario.forma_confrontabile`, la stessa delle conferme) non e' piu' un
+  avviso a se': le 44 caselle sono riassunte in un avviso solo. Le 22 in cui le
+  forme sono diverse davvero (`àva`/`àbia`, `vré`/`vrév`, `ò`/`jò`) restano
+  avvisi e diventano il gruppo «Le forme dei verbi su cui i libri non
+  concordano». `verifica` passa da 75 a 32 avvisi.
+- **`dati/frequenze.tsv`**: le prime 10000 righe di *FrequencyWords* (la stessa
+  lista delle 1000 parole, CC-BY-SA 4.0), con la fonte nell'intestazione.
+- `ascolto-ferrarese` legge il fratello alla 0.60 (FRATELLO 699570d, PR #2 di
+  quel repository).
+
+**Verifiche.** 486 test (erano 479): sette in `TestIlTempoDeiParlanti`; i due
+test che contavano la posizione dei gruppi della revisione ora cercano il
+gruppo per chiave.
 
 ## 0.60 — 2026-12-08 · L'IA nella pagina del traduttore, con la chiave di chi la usa
 

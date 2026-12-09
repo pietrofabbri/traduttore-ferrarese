@@ -3539,13 +3539,19 @@ function tokenizza(t) {
         salvaRevisione(stato);
       }
     } catch (e) { /* senza indirizzo, come prima */ }
-    var PREDEFINITI = { controlla: "frasi", traduci: "situazioni" };  // chiavi dei gruppi
+    // 0.61: chi arriva la prima volta comincia dalle domande che rendono di
+    // piu' (revisione.py): «Prima queste» per controllare, le parole che
+    // mancano per tradurre. Se il gruppo non c'e', si torna a quelli di prima.
+    var PREDEFINITI = { controlla: "prima", traduci: "mancano" };  // chiavi dei gruppi
+    var DI_RISERVA = { controlla: "frasi", traduci: "situazioni" };
 
     function modo() { return stato.modo; }
     function chiave(id) { return chiaveRisposta(modo(), id); }
     function gruppoScelto() {
-      var c = stato.gruppi[modo()] || PREDEFINITI[modo()];
-      for (var i = 0; i < gruppi.length; i++) if (gruppi[i].chiave === c) return gruppi[i];
+      var scelte = [stato.gruppi[modo()], PREDEFINITI[modo()], DI_RISERVA[modo()]];
+      for (var j = 0; j < scelte.length; j++) {
+        for (var i = 0; i < gruppi.length; i++) if (gruppi[i].chiave === scelte[j]) return gruppi[i];
+      }
       return gruppi[0] || null;
     }
     function fatte(g) { return g.domande.filter(function (d) { return stato.risposte[chiave(d.id)]; }).length; }

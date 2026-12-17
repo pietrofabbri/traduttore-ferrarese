@@ -7747,3 +7747,29 @@ class TestLaProvaSenzaRete(unittest.TestCase):
             self.assertEqual(esito["riassunto"]["m"]["errori"], 0)
             self.assertEqual(esito["riassunto"]["m"]["f1_parole"],
                              esito["riassunto"]["motore"]["f1_parole"])
+
+
+class TestRipartire(unittest.TestCase):
+    """0.65: `RIPARTIRE.md` e' il punto da cui riparte una chat nuova avendo
+    solo GitHub. Un file di stato che non segue il codice mente; questi test
+    obbligano ad aggiornarlo a ogni versione."""
+
+    def _testo(self):
+        with io.open(os.path.join(RADICE, "RIPARTIRE.md"), encoding="utf-8") as f:
+            return f.read()
+
+    def test_la_versione_di_ripartire_e_quella_del_codice(self):
+        import traduttore
+        breve = ".".join(traduttore.__version__.split(".")[:2])
+        testo = self._testo()
+        self.assertIn("versione: %s\n" % breve, testo.split("---")[1])
+        self.assertIn("(versione %s)" % breve, testo)
+
+    def test_ripartire_porta_ai_file_che_contano_e_ha_il_messaggio(self):
+        testo = self._testo()
+        for nome in ("AGENTS.md", "CONTRIBUTING.md", "REGISTRO.md",
+                     "misure/prova-ia/README.md", "ascolto-ferrarese"):
+            self.assertIn(nome, testo)
+        self.assertIn("## 6. Il messaggio per ripartire", testo)
+        with io.open(os.path.join(RADICE, "AGENTS.md"), encoding="utf-8") as f:
+            self.assertIn("RIPARTIRE.md", f.read())

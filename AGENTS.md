@@ -10,6 +10,9 @@ autore: progetto «I cinque duchi»
 Leggi questo prima di modificare qualsiasi cosa. Vale per i due progetti:
 «I cinque duchi» e il traduttore.
 
+**Se riparti da una chat nuova**, leggi prima `RIPARTIRE.md`: lo stato di
+oggi, che cosa aspetta chi, come si lavora in pratica e le trappole note.
+
 **Come** una modifica arriva su `main` (rami, pull request, chi approva, i
 conflitti sui file generati) è in `CONTRIBUTING.md`. In breve: su `main` non si
 scrive direttamente.
@@ -90,7 +93,7 @@ un dizionario che non esiste.
 cd traduttore-ferrarese
 export PYTHONPATH=sorgenti
 python3 -m traduttore.cli verbi            # le forme verbali attestate e i buchi
-python3 prove/test_traduttore.py           # 494 test
+python3 prove/test_traduttore.py           # 496 test
 python3 -m traduttore.cli italiano         # che cos'e' una parola in
                                            # italiano, e il buco
 python3 prove/ci_locale.py                 # i passi del workflow, in locale
@@ -436,6 +439,7 @@ lavorare:
     niente di la', e aggiornare il patto e' una scelta esplicita.
     Il 2026-11-20 il patto e' stato portato dalla 0.34 alla 0.56 (glossario
     19073 righe, coppie 52): il viaggio di andata e ritorno resta al 96%.
+    Il 2026-12-09 alla 0.60 (commit 699570d: glossario 19075, coppie 58).
 
 13. **Come cresce il traduttore se arrivano correzioni e non fonti.** (Aperta
     il 2026-12-05.) Il titolare prevede poche fonti nuove e molte correzioni.

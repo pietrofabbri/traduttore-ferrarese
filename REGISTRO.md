@@ -1,7 +1,7 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.64
-data: 2026-12-09
+versione: 0.65
+data: 2026-12-17
 ---
 
 # Registro delle modifiche
@@ -23,6 +23,31 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.65 — 2026-12-17 · Ripartire solo da GitHub
+
+**Perché.** Il titolare vuole poter riprendere il lavoro da un'altra chat, o da
+un'altra IA, avendo solo quello che sta su GitHub, senza dipendere dal contesto
+di una conversazione o da un computer.
+
+- **`RIPARTIRE.md`**, nuovo, alla radice: che cosa leggere e in che ordine, lo
+  stato di oggi con i numeri, che cosa aspetta una persona e che cosa puo' fare
+  un'IA, le istruzioni pratiche (controlli, versione, pull request con `gh`,
+  riallineamento del fratello, correzioni incollate in chat), le trappole gia'
+  incontrate, e il messaggio da incollare in una chat nuova. `AGENTS.md` e
+  `README.md` lo indicano in testa.
+- **Una discrepanza scritta, non risolta**: `CONTRIBUTING.md` dice che Claude
+  non unisce le proprie pull request; dal 2026-10-08 le sessioni di Claude lo
+  hanno fatto a CI verde. La regola resta quella scritta; se il titolare vuole
+  la pratica, la scrive lui. `RIPARTIRE.md` §2 lo dice.
+- **Una correzione del titolare**, incollata in chat: X0013, «ciao come stai?» →
+  «ciao cùm stàt?» (cittadino), archiviata **da verificare**; entra con un
+  secondo parlante concorde. Il suo campo `luogo` (`pietrofabbri/2b`) sembra un
+  errore delle impostazioni della pagina: e' fra le cose in attesa.
+- `AGENTS.md` §6 punto 12: il patto con il fratello e' alla 0.60.
+
+**Verifiche.** 496 test (erano 494): due in `TestRipartire`, che falliscono se la
+versione di `RIPARTIRE.md` non e' quella del codice.
 
 ## 0.64 — 2026-12-09 · La prima misura dell'IA, senza rete
 

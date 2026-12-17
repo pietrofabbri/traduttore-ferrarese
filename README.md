@@ -1,9 +1,11 @@
 ---
 titolo: Traduttore italiano-ferrarese
-versione: 0.64
+versione: 0.65
 data: 2026-12-05
 autore: progetto «I cinque duchi»
 ---
+
+> **Per riprendere il lavoro da una chat nuova o da un'altra IA**: `RIPARTIRE.md`.
 
 # Traduttore italiano &ndash; ferrarese
 
@@ -1007,7 +1009,7 @@ leggono le loro tabelle in `dati/grammatica.json`.
 ## I controlli
 
 ```bash
-python3 prove/test_traduttore.py     # 494 test
+python3 prove/test_traduttore.py     # 496 test
 python3 prove/ci_locale.py           # i passi del workflow, in locale
 python3 prove/scanner.py             # caratteri sbagliati nei file tracciati
 python3 raccolta/copertura.py        # quanto italiano copre il glossario

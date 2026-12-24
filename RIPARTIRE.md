@@ -1,7 +1,7 @@
 ---
 titolo: Da dove si riparte
-versione: 0.65
-data: 2026-12-17
+versione: 0.66
+data: 2026-12-24
 ---
 
 # Da dove si riparte
@@ -28,7 +28,7 @@ I due repository sono `pietrofabbri/traduttore-ferrarese` (questo: motore,
 dati, sito su GitHub Pages) e `pietrofabbri/ascolto-ferrarese` (il fratello:
 legge i dati di questo a un commit fissato nel suo file `FRATELLO`).
 
-## 2. Lo stato al 2026-12-17 (versione 0.65)
+## 2. Lo stato al 2026-12-24 (versione 0.66)
 
 **Il titolare** e' Pietro Fabbri. **L'obiettivo** (2026-10-08): un punto di
 accesso a tutta la conoscenza disponibile sul ferrarese, con verifica umana a
@@ -72,9 +72,19 @@ Che cosa c'e':
 - **La misura dell'IA** (0.64): Claude Sonnet 14 frasi esatte su 52 contro 12
   del motore, 0 fonti inventate. Guadagno piccolo: **non** si preparano
   risposte dell'IA da far confermare ai parlanti.
-- **Il fratello** `ascolto-ferrarese` legge questo repository alla 0.60
-  (commit 699570d).
-- **I numeri dei controlli**: 496 test, `verifica` 0 errori e 32 avvisi,
+- **La voce sintetica** (0.66): la `c` in fondo alla parola e' dolce (`vèc`),
+  come dice il titolare, parlante nativo; i dodici suoni sono rifatti con la `r`
+  italiana. Nessun orecchio umano li ha ancora giudicati.
+- **Il fratello** `ascolto-ferrarese` e' alla 0.4.2 (2026-12-22) e legge questo
+  repository alla 0.65 (commit 4464c0d). Il viaggio suono → grafia → suono tiene
+  27 trascrizioni su 28 (96%). C'e' una prima forma del **vincolo di lessico**
+  con l'astensione: contiene 317 parole su 385 delle frasi vere (82%). In una
+  **simulazione senza audio**, con un suono sbagliato, su quelle parole ne
+  ritrova il 18%, si astiene sul 63% e sbaglia il 19%: una parola alla volta non
+  basta, manca il contesto della frase. Protocollo e scheda per registrare sono
+  pronti in `registrazioni/`; audio, nessuno. I giudizi del titolare su 40
+  femminili stanno in `prove/giudizi_femminili.jsonl`.
+- **I numeri dei controlli**: 500 test, `verifica` 0 errori e 32 avvisi,
   equivalenza 0 divergenze.
 
 ## 3. Che cosa aspetta, e chi
@@ -101,6 +111,10 @@ Che cosa c'e':
 
 1. Importare e promuovere le correzioni che arrivano (`AGENTS.md` §4 bis).
 2. Riallineare il fratello quando i dati qui cambiano (§4 di questo file).
+   **Da fare dopo l'unione della 0.66**: portare `FRATELLO` al commit nuovo. I
+   dati contati dal patto non cambiano, e la sua regola per la `c` in fondo
+   (`suona` in `prove/lessico_del_fratello.py`) da' gli stessi suoni; si puo'
+   togliere, ma resta il caso del Tréb (`póc`, `séc`), dove la `c` e' dura.
 3. Rifare la misura dell'IA quando ci saranno frasi d'uso comune risposte dai
    parlanti (`misure/prova-ia/README.md`).
 4. Le «Letture piu' dubbie» (31) si chiudono con i parlanti, non da sole.
@@ -188,6 +202,11 @@ Ognuna e' costata almeno un errore; sono scritte perche' non si ripetano.
 - **`dati/regole.json` e `web/` sono generati**: un conflitto su di loro si
   risolve rigenerando, mai a mano; la CI fallisce se `regole.json` non e'
   quello che i dati producono.
+- **I codici di `espeak-ng` non sono l'IPA**, e un codice sbagliato non da'
+  errore: `r` e' la r inglese (l'italiana e' `R`). Si chiede al programma che
+  cosa dice con `--ipa`, non si guarda il file prodotto. `N` e' la n di «anche»
+  e non la «gn»: `voce.py` lo usa ancora per /ɲ/, e va corretto prima di far
+  suonare una parola con quel suono (oggi nessuna).
 - **Python e JavaScript** fanno lo stesso motore: una regola cambiata in uno
   solo dei due e' un errore che `controlla_equivalenza.py` trova.
 - **La rete nelle pagine**: due sole chiamate ammesse, marcate

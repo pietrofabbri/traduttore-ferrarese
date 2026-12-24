@@ -3243,20 +3243,44 @@ class TestLetturaGrafia(unittest.TestCase):
             got = leggi(parola)["ipa"]
             self.assertEqual(got, atteso, "%s: %s" % (parola, got))
 
-    def test_una_c_o_g_a_fine_parola_non_e_palatale(self):
+    def test_una_g_a_fine_parola_non_e_palatale(self):
         # Difetto trovato facendo il viaggio di andata e ritorno della grafia,
         # in un altro repository: in Python la stringa vuota e' sottostringa di
         # qualunque stringa, quindi `"" in "eie"` e' vero, e ogni `c` o `g`
         # finale di parola diventava affricata. `nag` = /nadʒ/, `mang` =
         # /mandʒ/: parole che si cercano ogni giorno, e la voce le diceva
-        # sbagliate senza dichiararlo.
-        for parola, atteso in (("nag", "/nag/"), ("nac", "/nak/"),
+        # sbagliate senza dichiararlo. Dalla 0.66 vale solo per la `g`: la `c`
+        # in fondo e' dolce davvero, vedi il test seguente.
+        for parola, atteso in (("nag", "/nag/"),
                                ("mang", "/mang/"), ("gh", "/g/"),
                                ("ghè", "/gˈɛ/")):
             got = leggi(parola)["ipa"]
             self.assertEqual(got, atteso, "%s: %s" % (parola, got))
         # E il caso palatale vero non deve essere perso togliendo la guardia.
         self.assertEqual(leggi("cena")["ipa"], "/tʃena/")
+
+    def test_la_c_in_fondo_alla_parola_e_dolce(self):
+        # Lo dice un parlante (2026-12-22): `vèc`, `vècia`. La dura in fondo si
+        # scrive `ch`, e la `c` davanti a consonante o ad `a` resta dura.
+        for parola, atteso in (("vèc", "/vˈɛtʃ/"), ("ranòcc", "/ranˈotʃ/"),
+                               ("biànch", "/biˈank/"), ("mancà", "/mankˈa/"),
+                               ("crusca", "/kruska/")):
+            self.assertEqual(leggi(parola)["ipa"], atteso, parola)
+        self.assertTrue(leggi("vècia")["ipa"].startswith("/vˈɛtʃ"))
+        # Due `c` in fondo sono un suono solo, e il dubbio resta scritto.
+        self.assertTrue(any("doppia" in d for d in leggi("ranòcc")["dubbi"]))
+        self.assertFalse(leggi("vèc")["dubbi"])
+
+    def test_la_c_in_fondo_e_quella_della_conversione_da_bigoni(self):
+        # La stessa parola letta dalle due strade: il suono di Bigoni, che
+        # distingue `c` e `k`, e la nostra grafia letta da `legge`. Se una delle
+        # due cambia la `c` in fondo, qui si vede.
+        from traduttore import grafia
+        for bigoni, nostra in (("vèc", "vèc"), ("ranòc", "ranòc"),
+                               ("bjaŋk", "bianch")):
+            self.assertEqual(grafia.da_bigoni(bigoni), nostra)
+            fine = grafia.ipa_da_bigoni(bigoni).strip("/")[-1]
+            self.assertEqual(leggi(nostra)["ipa"].strip("/")[-1], fine, nostra)
 
     def test_una_lettera_ignosta_si_dichiara_e_non_si_indovina(self):
         esito = leggi("qqq")
@@ -3350,10 +3374,10 @@ class TestVoceSintetica(unittest.TestCase):
         # `tʃ` e `ɲ` non sono nell'alfabeto del programma: se si passassero
         # come sono, lui **taglierebbe la parola** e produrrebbe un wav che
         # sembra parlato ma sta zoppicando.
-        for ipa, atteso in (("/prinˈtʃipar/", "printS'ipar"),
-                            ("/maˈɲnar/", "maNn'ar"),
+        for ipa, atteso in (("/prinˈtʃipar/", "pRintS'ipaR"),
+                            ("/maˈɲnar/", "maNn'aR"),
                             ("/aˈma/", "am'a"),
-                            ("/dʒɛˈsper/", "dZEsp'er")):
+                            ("/dʒɛˈsper/", "dZEsp'eR")):
             got, problema = ipa_a_fonemi(ipa)
             self.assertEqual(problema, "", ipa)
             self.assertEqual(got, atteso, ipa)
@@ -3362,8 +3386,36 @@ class TestVoceSintetica(unittest.TestCase):
         # In `/maˈɲnar/` il segno e' sulla sillaba, e la sua vocale arriva
         # DOPO la `ɲ`. Un accento messo sul segno andrebbe perso, e la parola
         # si direbbe con l'accento nel posto sbagliato.
-        self.assertEqual(ipa_a_fonemi("/maˈɲnar/")[0], "maNn'ar")
-        self.assertEqual(ipa_a_fonemi("/magnˈar/")[0], "magn'ar")
+        self.assertEqual(ipa_a_fonemi("/maˈɲnar/")[0], "maNn'aR")
+        self.assertEqual(ipa_a_fonemi("/magnˈar/")[0], "magn'aR")
+        # Anche sulla `ɛ`, che si chiama `E` solo dopo la traduzione: senza
+        # l'apostrofo il programma la chiude in /e/.
+        self.assertEqual(ipa_a_fonemi("/gˈɛ/")[0], "g'E")
+        self.assertEqual(ipa_a_fonemi("/frarˈɛs/")[0], "fRaR'Es")
+
+    def test_nel_manifesto_la_r_e_quella_italiana_e_la_e_e_accentata(self):
+        # I file pubblicati, non la funzione: chi cambia la tabella e non
+        # rigenera i suoni lascia in pagina quelli vecchi.
+        sintesi = Sintesi.da_file(os.path.join(RADICE, "dati", "sintesi.jsonl"))
+        con_r = [s for s in sintesi if "r" in s.forma]
+        self.assertTrue(con_r)
+        for s in sintesi:
+            self.assertEqual(s.fonemi, ipa_a_fonemi(s.ipa)[0], s.forma)
+            self.assertNotIn("r", s.fonemi, s.forma)
+            self.assertIn("'", s.fonemi, s.forma)
+
+    @unittest.skipUnless(percorso_espeak(), "espeak-ng non e' installato")
+    def test_il_programma_dice_i_suoni_che_il_manifesto_dichiara(self):
+        # Si chiede al programma che cosa dice davvero: ne' la `r` inglese ([ɹ])
+        # ne' una `ɛ` chiusa in /e/. La `g` ha due segni che sono lo stesso
+        # suono.
+        sintesi = Sintesi.da_file(os.path.join(RADICE, "dati", "sintesi.jsonl"))
+        for s in sintesi:
+            fatto = subprocess.run(
+                [percorso_espeak(), "-v", s.voce, "-q", "--ipa",
+                 "[[%s]]" % s.fonemi], stdout=subprocess.PIPE)
+            detto = fatto.stdout.decode("utf-8", "replace").strip()
+            self.assertEqual(detto.replace("ɡ", "g"), s.ipa.strip("/"), s.forma)
 
     def test_un_simbolo_senza_corrispondenza_ferma_la_trascrizione(self):
         got, problema = ipa_a_fonemi("/sɑmɛ/")   # `ɑ` non c'e' nel sistema

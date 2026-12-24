@@ -29,6 +29,10 @@
 //   3. `gn` davanti a vocale anteriore = /n/ palatale, resa /ɲ/.
 //   4. `c` = /k/ davanti a a, o, u e consonantica; = /tʃ/ davanti a e, i.
 //      `g` = /g/ davanti ad a, o, u; = /dʒ/ davanti a e, i.
+//      In fondo alla parola la `c` e' dolce: `vèc` = /vˈɛtʃ/, e la dura si
+//      scrive `ch` (`biànch`). Lo dice un parlante nativo, il titolare, il
+//      2026-12-22 (`ascolto-ferrarese`, `prove/giudizi_femminili.jsonl`). Della
+//      `g` in fondo nessuno ha detto niente: resta dura.
 //   5. `ci`, `gi` quindi si leggono /tʃi/, /dʒi/. `majàl` = /maˈjal/: la `j`
 //      e' la semivocale, non una consonante.
 //   6. la `s` e la `z` si leggono **come sono scritte**, e questo non e' una
@@ -169,6 +173,11 @@
 //     per uso non commerciale, con la licenza accanto a ciascuno — **non
 //     bastano**: serve un `espeak-ng` che li sappia pilotare, e qui non
 //     c'e'.
+//
+//   - **la `r` era inglese, ed era un errore di qui** (misurato il 24 dicembre
+//     2026 con espeak-ng 1.51): il codice `r` del programma davanti a vocale
+//     e' [ɹ], quella italiana e' `R`. Dalla 0.66 `voce.py` manda `R`, e la
+//     `ɛ` accentata resta aperta invece di chiudersi in /e/.
 //
 // Queste righe non sono un rimpianto e non sono una scusa: sono le misure. E
 // misurate le misure, quello che resta e' che il suono migliore che si puo'

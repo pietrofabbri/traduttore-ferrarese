@@ -20,7 +20,12 @@ LETTURA, non conoscenze sul parlato:
 2. `gh` = /g/, `ch` = /k/; nessuna eccezione documentata;
 3. `gn` davanti a vocale anteriore = /ɲ/;
 4. `c` = /k/ davanti ad a, o, u e consonante; = /tʃ/ davanti a e, i. `g` = /g/
-   davanti ad a, o, u; = /dʒ/ davanti a e, i;
+   davanti ad a, o, u; = /dʒ/ davanti a e, i. **In fondo alla parola la `c`
+   e' dolce**: `vèc` (vecchio) = /vˈɛtʃ/, e la dura in fondo si scrive `ch`
+   (`biànch`). Lo dice un parlante nativo (il titolare, 2026-12-22; il giudizio
+   e' in `ascolto-ferrarese`, `prove/giudizi_femminili.jsonl`, riga «vècia»), e
+   la conversione da Bigoni la scrive gia' cosi'. La `g` in fondo resta dura:
+   di quella nessuno ha detto niente;
 5. `ci`, `gi` si leggono /tʃi/, /dʒi/; `majàl` = /maˈjal/, la `j` e' semivocale;
 6. `s` e `z` si leggono **come sono scritte**, e non e' una regola ma una
    scelta che puo' essere sbagliata.
@@ -132,10 +137,10 @@ def _scansiona(parola: str) -> tuple:
         vocale = parola[i + 1].lower() if i + 1 < n else ""
         # `vocale and` non e' piu' zelo di quanto sembri: in Python la
         # stringa vuota e' sottostringa di qualunque stringa, quindi
-        # `"" in "eie"` e' vero e una `c` **finale di parola** diventava
-        # /tʃ/. Il sintomo era `nag` = /nadʒ/ e `mang` = /mandʒ/, parole che
-        # si cercano ogni giorno. Trovato facendo il viaggio di andata e
-        # ritorno della grafia, non leggendo il codice.
+        # `"" in "eie"` e' vero e una `g` **finale di parola** diventava
+        # /dʒ/ per caso. Il sintomo era `nag` = /nadʒ/ e `mang` = /mandʒ/,
+        # parole che si cercano ogni giorno. Trovato facendo il viaggio di
+        # andata e ritorno della grafia, non leggendo il codice.
         if c == "c" and vocale and vocale in ANTERIORI:
             pezzi.append(("tʃ", ""))
             i += 1
@@ -144,6 +149,13 @@ def _scansiona(parola: str) -> tuple:
             pezzi.append(("dʒ", ""))
             i += 1
             continue
+        # La `c` in fondo alla parola e' dolce (regola 4): `vèc` = /vˈɛtʃ/.
+        # `ranòcc` scrive lo stesso suono con due `c`, e il suono e' uno solo:
+        # il dubbio sulla consonante doppia lo aggiunge `leggi`. La dura e'
+        # `ch`, ed e' gia' passata dal digramma qui sopra.
+        if c == "c" and not parola[i:].strip("c"):
+            pezzi.append(("tʃ", ""))
+            break
         # Il caso velare, che e' metà della regola 4 e la parte che il
         # glossario del 1889 usa di piu': `g` e `c` davanti ad a, o, u o
         # consonante. Senza questo ramo ogni `magnar` finiva «ignota».

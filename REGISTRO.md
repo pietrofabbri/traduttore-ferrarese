@@ -1,7 +1,7 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.65
-data: 2026-12-17
+versione: 0.66
+data: 2026-12-24
 ---
 
 # Registro delle modifiche
@@ -23,6 +23,41 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.66 — 2026-12-24 · La `c` in fondo e' dolce, e la `r` non e' piu' inglese
+
+**Perché.** Il progetto fratello ha trovato due errori di suono che erano nati
+qui: `legge` leggeva dura la `c` in fondo alla parola, e i suoni generati avevano
+la `r` inglese. Il titolare, parlante nativo, ha giudicato la prima; la seconda
+si misura.
+
+- **La `c` in fondo alla parola e' dolce**: `vèc` = /vˈɛtʃ/, non /vˈɛk/. La dura
+  in fondo si scrive `ch` (`biànch`), come fa gia' la conversione da Bigoni.
+  `ranòcc` ha un suono solo, e il dubbio sulla doppia resta scritto. La fonte e'
+  il giudizio del 2026-12-22 (`ascolto-ferrarese`,
+  `prove/giudizi_femminili.jsonl`, riga «vècia»). `vècia` si leggeva gia' dolce.
+  La `g` in fondo resta dura: nessuno l'ha giudicata.
+- **La `r` italiana**: per `espeak-ng` il codice `r` davanti a vocale e' [ɹ];
+  `voce.py` ora manda `R`. I dodici suoni sono rifatti. La `r` c'e' in cinque
+  (`portàr`, `padrón`, `frarés`, `frarèz`, `fràra`); in `portàr` cambia il suono
+  prodotto anche se il programma lo chiamava gia' [r].
+- **Un terzo errore, trovato rifacendoli**: la `ɛ` accentata perdeva l'accento, e
+  il programma la chiudeva in /e/. `gh'è`, `n'è`, `frarés` e `frarèz` non
+  suonavano come la loro trascrizione. In tutto cambiano sette suoni su dodici;
+  gli altri cinque sono identici byte per byte.
+- **Che cosa resta dichiarato e non deciso.** `legge` vede la parola e non la
+  fonte: il Tréb scrive `póc` e `séc` con la `c` dura, e alcune voci del Nannini
+  (`Bac`, «bastone», `bak` in Bigoni) sembrano fare lo stesso. Nella grafia del
+  progetto sarebbero `póch`, `séch`, `bach`. Il glossario non e' toccato.
+- **Nessuna conferma nuova**: le trascrizioni e i suoni restano `I` e
+  `da_verificare`. Il controllo dice che il programma pronuncia quello che la
+  trascrizione dichiara, non che a Ferrara si dica cosi'.
+- `RIPARTIRE.md` e `AGENTS.md` §6 punto 12: il fratello e' alla 0.4.2 e legge la
+  0.65, non la 0.60.
+
+**Verifiche.** 500 test (erano 496): due in `TestLetturaGrafia`, due in
+`TestVoceSintetica`. Il test sulla `c` e `g` finali ora guarda solo la `g`: il
+caso `nac` = /nak/ diceva il contrario del parlante.
 
 ## 0.65 — 2026-12-17 · Ripartire solo da GitHub
 

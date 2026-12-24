@@ -87,14 +87,23 @@ DA_IPA = {
     "a": "a", "e": "e", "i": "i", "o": "o", "u": "u",
     "s": "s", "z": "z",
     "b": "b", "d": "d", "f": "f", "k": "k", "g": "g",
-    "l": "l", "m": "m", "n": "n", "p": "p", "r": "r",
+    "l": "l", "m": "m", "n": "n", "p": "p",
+    # `R` e non `r`: per `espeak-ng` la `r` davanti a vocale e' quella inglese
+    # ([ɹ]), e la vibrante italiana e' `R`, che e' anche quella che la sua voce
+    # `it` usa da sola per «caro». Misurato con 1.51: `[[fr'ara]]` da'
+    # `fɹˈaɹa`, `[[fR'aRa]]` da' `frˈara`.
+    "r": "R",
     "t": "t", "v": "v", "j": "j",
 }
 
 # Le vocali toniche si marcano con l'apostrofo, che e' come `espeak-ng` le
 # marca. Le consonanti non si marcano: in italiano l'accento non puo' cadere
 # su una, e segnarlo produrrebbe una sillaba che nella lingua non esiste.
-VOCALI_ESPEAK = set("aeiouE")
+#
+# Sono simboli **IPA**, cioe' le chiavi di `DA_IPA`: qui c'era `E`, che e' il
+# valore, e quindi la `ɛ` accentata perdeva l'apostrofo. Senza accento
+# `espeak-ng` chiude la vocale: `gh'è` suonava /ge/ e non /gɛ/.
+VOCALI_ESPEAK = set("aeiouɛ")
 
 # La velocita' e la voce di quando `dati/fonetica.jsonl` **non** dichiara
 # niente. Sono il ripiego, non la scelta: la scelta sta nel file delle regole,

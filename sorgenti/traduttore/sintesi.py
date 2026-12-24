@@ -38,7 +38,7 @@ controllo che impedisce che la comodo' diventi un buco.
 
 **Il peso.** Suonare tutte le 10401 parole del glossario costerebbe circa
 **493 megabyte**, che non e' una pagina. Percio' il suono esiste solo dove il
-progetto ha gia' scritto come si pronuncia: 12 parole, circa 556 KB.
+progetto ha gia' scritto come si pronuncia: 12 parole, circa 565 KB.
 
 **Quello che chiude la domanda resta un altro.** Una voce di macchina non
 insegna la musicalita' dell'italiano ferrarese, che e' quasi tutto il modo in
@@ -70,7 +70,7 @@ CARTELLA = "sintesi"
 CARTELLA_BRANI = "audio"
 
 # Quanti byte puo' pesare un suono prima di essere un problema. Serve al
-# controllo Y3: 556 KB per dodici parole sono ~46 KB l'una, e una parola che
+# controllo Y3: 565 KB per dodici parole sono ~47 KB l'una, e una parola che
 # ne pesa mille non e' una parola.
 PESO_MAX = 120 * 1024
 

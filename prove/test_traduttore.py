@@ -45,6 +45,7 @@ e il progetto non puo' essere pubblicato con i dati rotti dentro.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import io
 import shutil
@@ -3851,6 +3852,30 @@ class TestLaVoceDichiarata(unittest.TestCase):
         self.assertEqual(len(problemi), 1)
         self.assertEqual(problemi[0].gravita, "avviso")
 
+    def test_una_variante_si_chiama_come_il_suo_file(self):
+        # Il caso vero, trovato su Linux il 2026-12-24: la voce «Antonio» sta
+        # nel file `antonio`, e con `it+Antonio` il programma suona `it` senza
+        # dirlo. Qui parla un programma finto, quindi il test gira ovunque.
+        testa = "Pty Language       Age/Gender VoiceName          File\n"
+        uscite = {
+            "--voices": testa + " 5  it              --/M      Italian"
+                        "            roa/it\n",
+            "--voices=variant": testa +
+            " 5  variant         --/M      Antonio            !v/antonio  \n"
+            " 5  variant         --/M      Mr_Serious         !v/Mr serious  \n"
+            " 5  variant         --/M      Storm              !v/Storm"
+            "             (en-us 5)\n"}
+
+        def finto(comando, **_):
+            return subprocess.CompletedProcess(
+                comando, 0, uscite[comando[1]].encode("utf-8"), b"")
+        with unittest.mock.patch.object(voce_modulo, "percorso_espeak",
+                                        return_value="espeak-ng"), \
+                unittest.mock.patch.object(voce_modulo.subprocess, "run",
+                                           side_effect=finto):
+            self.assertEqual(voce_modulo.voci_espeak("it"),
+                             {"it", "it+antonio", "it+Mr serious", "it+Storm"})
+
     @unittest.skipUnless(percorso_espeak(), "espeak-ng non e' installato")
     def test_i_voti_dichiarati_producono_file_diversi(self):
         # Il test che prende il difetto vero, e non un difetto di scrittura.
@@ -7474,10 +7499,6 @@ class TestLaVarietaDelTraduttore(unittest.TestCase):
             correzioni._chiave_correzione(dict(riga, varieta="centrale")))
 
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
-
-
 class TestLaPropostaDellIA(_ModelloInNode, unittest.TestCase):
     """Il pannello IA della pagina del traduttore (0.60).
 
@@ -7825,3 +7846,66 @@ class TestRipartire(unittest.TestCase):
         self.assertIn("## 6. Il messaggio per ripartire", testo)
         with io.open(os.path.join(RADICE, "AGENTS.md"), encoding="utf-8") as f:
             self.assertIn("RIPARTIRE.md", f.read())
+
+
+class TestLeProveGiranoTutte(unittest.TestCase):
+    """0.67: due modi in cui una prova sembrava fatta e non lo era."""
+
+    def _mutazioni(self):
+        import importlib.util
+        percorso = os.path.join(RADICE, "prove", "controlla_mutazioni.py")
+        spec = importlib.util.spec_from_file_location("mutazioni", percorso)
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        return modulo
+
+    def test_l_avvio_dei_test_e_l_ultima_cosa_del_file(self):
+        # `unittest.main()` esegue le classi che esistono **in quel momento**:
+        # con cinque classi scritte dopo, il comando della CI saltava 23 test
+        # senza dirlo.
+        import ast
+        with io.open(os.path.abspath(__file__), encoding="utf-8") as f:
+            ultimo = ast.parse(f.read()).body[-1]
+        self.assertIsInstance(ultimo, ast.If)
+        self.assertIn("main", ast.dump(ultimo))
+
+    def test_una_suite_gia_rossa_non_misura_le_mutazioni(self):
+        m = self._mutazioni()
+        verde = m._leggi("Ran 500 tests in 1s\n\nOK (skipped=9)\n")
+        self.assertEqual(verde, {"eseguiti": 500, "saltati": 9, "rotti": []})
+        self.assertEqual(m._perche_non_vale(verde), "")
+        rossa = m._leggi("FAIL: test_voti (prove.T.test_voti)\n"
+                         "Ran 500 tests in 1s\n\nFAILED (failures=1)\n")
+        self.assertIn("test_voti", m._perche_non_vale(rossa))
+        self.assertTrue(m._perche_non_vale(m._leggi("SyntaxError")))
+
+    def test_presa_vuol_dire_un_test_nuovo_in_una_suite_intera(self):
+        m = self._mutazioni()
+
+        def suite(rotti=(), eseguiti=500, saltati=9):
+            return {"eseguiti": eseguiti, "saltati": saltati,
+                    "rotti": list(rotti)}
+        self.assertEqual(m._giudica(suite(), suite(["test_a (T.test_a)"])),
+                         ("preso", "test_a"))
+        self.assertEqual(m._giudica(suite(), suite())[0], "sopravvissuta")
+        # Il falso positivo del 2026-12-24: rosso prima, rosso dopo.
+        rosso = suite(["test_voti (T.test_voti)"])
+        self.assertEqual(m._giudica(rosso, rosso)[0], "sopravvissuta")
+        # Il file rotto non e' una decisione rotta.
+        self.assertEqual(m._giudica(suite(), suite(
+            ["prove (_FailedTest)"], eseguiti=1, saltati=0))[0], "non misurata")
+
+    def test_senza_la_pagina_le_mutazioni_non_partono(self):
+        m = self._mutazioni()
+        uscita = io.StringIO()
+        with unittest.mock.patch.object(m, "_albero_sporco", return_value=""), \
+                unittest.mock.patch.object(m, "GREZZO", "/non/esiste"), \
+                unittest.mock.patch.object(
+                    m, "_suite", side_effect=AssertionError("partita")), \
+                contextlib.redirect_stdout(uscita):
+            self.assertEqual(m.main(), 1)
+        self.assertIn("si saltano", uscita.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

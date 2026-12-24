@@ -93,7 +93,7 @@ un dizionario che non esiste.
 cd traduttore-ferrarese
 export PYTHONPATH=sorgenti
 python3 -m traduttore.cli verbi            # le forme verbali attestate e i buchi
-python3 prove/test_traduttore.py           # 500 test
+python3 prove/test_traduttore.py           # 505 test
 python3 -m traduttore.cli italiano         # che cos'e' una parola in
                                            # italiano, e il buco
 python3 prove/ci_locale.py                 # i passi del workflow, in locale
@@ -101,8 +101,8 @@ python3 prove/scanner.py                   # caratteri sbagliati
 python3 -m traduttore.cli verifica         # i controlli sui dati
 python3 prove/controlla_equivalenza.py     # la pagina dice come il motore
 python3 prove/controlla_mutazioni.py       # i test prendono le
-                                           # decisioni rotte? quattro
-                                           # minuti e mezzo
+                                           # decisioni rotte? una
+                                           # ventina di minuti
 ```
 
 Devono uscire tutti senza errori. Se hai toccato `dati/`, aggiungi anche:

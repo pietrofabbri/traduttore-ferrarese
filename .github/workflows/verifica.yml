@@ -47,7 +47,10 @@ jobs:
         # volta, e rilancia tutta la suite: se nessun test se ne accorge, il
         # passo fallisce e dice quale decisione e' rimasta senza controllo.
         #
-        # Costa quattro minuti e mezzo, ed e' il prezzo: la prima versione di
+        # Prima gira la suite sul codice intatto: se e' gia' rossa la prova non
+        # vale, e lo dice.
+        #
+        # Costa una ventina di minuti, ed e' il prezzo: la prima versione di
         # questo controllo girava una sola classe di test e concludeva che due
         # regole non fossero protette. Erano protette, da un'altra classe: era il
         # controllo a essere parziale, e un controllo parziale produce un

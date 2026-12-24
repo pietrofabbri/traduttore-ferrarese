@@ -1,6 +1,6 @@
 ---
 titolo: Raccolta dei materiali ferraresi
-versione: 0.7
+versione: 0.8
 data: 2026-12-24
 autore: progetto «I cinque duchi»
 ---
@@ -218,62 +218,120 @@ conosce.
 
 ## 2 bis. Le undici piste del 2026-12-24, aperte una per una
 
-**Esito: nove aperte, due no. Nessuna licenza permette oggi di copiare qualcosa
-nei dati**, e niente e' stato copiato. Tre opere hanno la loro riga in
-`dati/fonti.json`, con stato `reperto` (S028, S029, S030).
+**Esito: dieci aperte, una sola ancora senza testo** (il *Testamento* di Croce,
+di cui si sa dov'e' il libro). **Niente e' stato copiato nei dati.** Tre opere
+antiche si leggono per intero su archive.org e sono libere per eta': Papanti
+(S028), Ferraro (S029) e la *Lum dal manegh* (S031). Che cosa farne lo decide il
+titolare (vedi «Che cosa si puo' decidere adesso»).
 
-Le pagine sono state aperte il 2026-12-24 con uno strumento che le legge e le
-riassume, non con un browser. Quindi «nessuna licenza» vuol dire «nessuna nel
-testo letto»: il pie' di pagina puo' averla. Dei PDF lunghi non e' stata letta
-la fine.
+**Come sono state lette.** Al primo giro con uno strumento che riassume le
+pagine: li' «nessuna licenza» vuol dire «nessuna nel testo letto». Al secondo
+giro, lo stesso giorno, i libri antichi sono stati aperti nel testo OCR di
+archive.org, e letti nelle parti indicate. L'OCR sbaglia, soprattutto sugli
+accenti e sulla `s` lunga del Settecento: **una parola presa da li' si controlla
+sulla pagina fotografata**.
 
 **La data non basta: si guarda chi e' morto e quando.** «Libera per eta'» vuol
-dire che l'autore risulta morto da piu' di 70 anni. E' un ragionamento sulle
-date, non una licenza letta. E **opera libera e copia libera sono due cose**: una
-biblioteca puo' limitare l'uso delle proprie immagini di un'opera senza diritti.
+dire che l'autore risulta morto da piu' di 70 anni. **Opera libera e copia libera
+sono due cose**: archive.org segna le tre opere `NOT_IN_COPYRIGHT`, e Google, che
+le ha fotografate, scrive in testa a ogni copia che l'opera e' di dominio
+pubblico ma **chiede** di usare i suoi file solo per scopi non commerciali e di
+lasciare la sua dicitura.
 
-### La scoperta che conta
+### La scoperta che conta: Papanti ha sedici versioni che ci servono
 
-La pagina di Papanti (S028) non ha solo il ferrarese di citta'. Sotto «Alter
-variant» ci sono **dieci versioni della stessa novella** da paesi del Polesine:
-Ariano nel Polesine, Corbola, Crespino, Ficarolo, Castelmassa, Melara,
-Occhiobello, Papozze, Polesella e Stienta. Castelmassa, Occhiobello e Stienta
-sono nei territori del **transpadano**, che in `dati/varieta.json` e' vuoto.
-L'originale italiano si conosce, quindi sono testi paralleli. E' la prima cosa da
-riprendere, in quest'ordine:
+E' la stessa novella (*Decameron* I, 9) tradotta in ogni paese, quindi sono testi
+paralleli. Il libro e' stato aperto
+([archive.org](https://archive.org/details/iparlariitalian00unkngoog)) e i dubbi
+rimasti dalla pagina di Wikisource sono chiusi cosi':
 
-1. leggere in fondo alla pagina la licenza della trascrizione;
-2. confrontare la trascrizione con la scansione del libro (pp. 212-213 e 412);
-3. vedere se ogni versione e' intera o e' solo un pezzo;
-4. decidere la varieta' dei paesi che `dati/varieta.json` non nomina, e di
-   Occhiobello, che oggi sta sia nel centrale sia nel transpadano.
+1. **La licenza della trascrizione di Wikisource non serve piu'**: si parte dal
+   libro. (`wikisource.org` non si apre dal cloud, quindi resta non letta.)
+2. **Le pagine ci sono tutte**, e i paesi sono piu' di quelli che si credeva.
+3. **Ogni versione e' intera**: arriva alla frase finale.
+4. **Chi ha tradotto e' nominato**: ogni versione porta la firma. Per Ferrara
+   l'OCR legge «Edmondo Boroatti»: il cognome va visto sulla pagina.
+
+| Dove | Pagine | Varieta' in `dati/varieta.json` |
+|---|---|---|
+| Ferrara | 212-213 | da decidere: il libro dice solo «Ferrara» |
+| Codigoro | 209-210 | orientale |
+| Comacchio, **tre versioni**: «civile», «volgare» (libera), «plateale» | 210-212 | orientale |
+| Cento | 208-209 | nessuna: vedi sotto |
+| Occhiobello | 428 | centrale **e** transpadano: da decidere |
+| Castelmassa (nel libro «Massa»), Stienta | 425, 435 | transpadano |
+| Ariano nel Polesine, Corbola, Crespino, Ficarolo, Melara, Papozze, Polesella | 412, 418, 419, 421, 427, 429, 430 | nessuna: da decidere |
+
+L'**orientale** e il **transpadano** oggi sono vuoti. Le versioni del Polesine
+hanno le note di un professore, Francescantonio Bocchi, che dicono quanto c'e' di
+veneto e quanto di ferrarese.
+
+**Cento, un indizio.** Ferraro (S029, pp. 9-10) scrive che i canti di Cento
+«ricordano molto il dialetto Bolognese», e per questo li tiene separati. E' un
+giudizio del 1877 e non decide, ma va contro l'idea di metterli nel cittadino. Di
+Pontelagoscuro dice che ha «molte parole venete».
 
 ### Testi antichi
 
-| Opera | Aperta? | Che cosa dice la pagina sui diritti | Che cosa manca |
+| Opera | Aperta? | Diritti | Che cosa manca |
 |---|---|---|---|
-| **S028** Papanti, *I parlari italiani in Certaldo*, 1875, pp. 212-213 e 412 ([Wikisource](https://wikisource.org/wiki/Novella_IX_della_Giornata_I_del_Decamerone_(Lumbaart)/18)) | si', testo letto | niente nel testo letto. Opera libera per eta' (Papanti: 1830-1893, catalogo BnF); chi ha tradotto non e' nominato | i quattro passi qui sopra |
-| **S029** Ferraro, *Canti popolari di Ferrara, Cento e Pontelagoscuro*, 1877, 145 pp. ([scheda](https://www.deutsche-digitale-bibliothek.de/item/L4EWFHAWM5HEGILZSTKBDCAFKDFNRILP?lang=en)) | si', la scheda; il testo no | «No copyright - Non-commercial use only» | aprire la copia digitale dall'URN `urn:nbn:de:bvb:12-bsb11360150-9` e vedere se ha un testo OCR; decidere la varieta' di Cento |
-| **S030** Giovanni Pellegrini, *Raccolta di sacre poesie*, 1446, a cura di Ferraro, 1877 ([PDF del Warburg Institute](https://resources.warburg.sas.ac.uk/pdf/enh135b2765695.pdf)) | si', in parte. **Pista nuova**, trovata cercando Ferraro | niente nella parte letta | leggere la fine e le condizioni del sito. E' ferrarese del Quattrocento, mescolato a testi copiati da altri: serve alla storia della lingua, non al traduttore |
-| Zuccagni-Orlandini, *Raccolta di dialetti italiani*, 1864, 483 pp. ([scheda](https://www.deutsche-digitale-bibliothek.de/item/CICZEY3V7BJS2BAY7TVQFH5KUCCZMRLM)) | si', la scheda; il testo no | «No copyright - Non-commercial use only» | la scheda non dice se Ferrara c'e': va visto l'indice (URN `urn:nbn:de:bvb:12-bsb10588313-9`). Data di morte dell'autore: da verificare |
-| Baruffaldi (come Ubaldo Magri Farolfi), *La lum dal managh*, 1787, 182 pp. ([libreria antiquaria](https://www.maremagnum.com/en/libri-moderni/la-lum-dal-managh-dialoghi-famigliari-in-lingua-ferrarese-e-dedicati-alt-onesta-e-gentile-villeggiatura-di-quartesana/173624151)) | **no**: il sito chiede JavaScript e non mostra la scheda | non letti. Baruffaldi: 1675-1755, libera per eta' | i dati del libro vengono ancora dal motore di ricerca. Nessuna copia digitale trovata, anche cercando di nuovo: si chiede alla Biblioteca Ariostea |
-| Croce, *Testamento ridicoloso d'un contadin del Ferrarese* ([Italique](https://journals.openedition.org/italique/790)) | **no**: il sito ferma i programmi | non letti | aprire a mano. E' ferrarese **messo in bocca a un contadino per far ridere**: una caricatura non e' una testimonianza, e la voce lo deve dire |
+| **S028** Papanti, *I parlari italiani in Certaldo*, 1875 | si', lette le pagine qui sopra | opera libera per eta' (Papanti: 1830-1893). Le date di morte dei singoli traduttori non sono note: erano gia' adulti nel 1875, e per avere ancora diritti dovrebbero essere vissuti almeno fino al 1956 | rileggere sulla pagina fotografata; le varieta' della tabella |
+| **S029** Ferraro, *Canti popolari di Ferrara, Cento e Pontelagoscuro*, 1877 ([archive.org](https://archive.org/details/cantipopolaridi00ferrgoog)) | si', letti prefazione, indice e inizio | opera libera per eta' (Ferraro: morto nel 1907). La [scheda tedesca](https://www.deutsche-digitale-bibliothek.de/item/L4EWFHAWM5HEGILZSTKBDCAFKDFNRILP?lang=en) dice della **sua** copia «No copyright - Non-commercial use only» | l'OCR c'e'. Le tre raccolte sono separate: Ferrara da p. 13, Cento da p. 49, Pontelagoscuro da p. 83. Nella parte letta i canti **non hanno la traduzione italiana**: sono testo, non coppie |
+| **S031** Ubaldo Magri Farolfi, *La lum dal manegh*, Ferrara, Pomatelli, 1787, 182 pp. ([archive.org](https://archive.org/details/lalumdalmanaghd00farogoog)) | **si', pista chiusa**: letti l'inizio e la fine | opera libera per eta' | vedi il paragrafo qui sotto |
+| **S030** Giovanni Pellegrini, *Raccolta di sacre poesie*, 1446, a cura di Ferraro, 1877 ([PDF del Warburg Institute](https://resources.warburg.sas.ac.uk/pdf/enh135b2765695.pdf)) | in parte, al primo giro; al secondo il sito era bloccato | niente nella parte letta | leggere la fine e le condizioni del sito. Nessuna copia trovata su archive.org. E' ferrarese del Quattrocento, mescolato a testi copiati da altri: serve alla storia della lingua, non al traduttore |
+| Zuccagni-Orlandini, *Raccolta di dialetti italiani*, 1864 ([archive.org](https://archive.org/details/raccoltadidialet00zuccuoft)) | **si', pista chiusa: il ferrarese non c'e'** | opera libera per eta' (1783-1872) | niente. L'indice dell'Emilia non ha Ferrara: ha, fra gli altri, Piacenza, Parma, Modena, Reggio e Bologna. Di Ferrara c'e' un cenno di storia (p. 186) |
+| **S032** Giulio Cesare Croce, *Testamento ridiculoso d'vn contadin del ferrarese*, Bologna, Cochi, 1607, 4 carte | **il testo no**, la scheda del catalogo nazionale si' (UBOE086344) | opera libera per eta' (1550-1609) | vedi il paragrafo qui sotto |
+
+**La *Lum dal manegh*.** Dieci dialoghi in versi, in ferrarese: le suore, i
+cocchieri, la maestra, la balia, i matrimoni, il battesimo e altri. Da sapere:
+
+- **Il titolo e' `manegh`** sul frontespizio e nella scheda di un altro esemplare
+  (UBOE000083); `managh` e' la forma che si trova nei cataloghi (FERE000250).
+- **L'autore stampato e' Ubaldo Magri Farolfi**, e il catalogo nazionale
+  ([opac.sbn.it](https://opac.sbn.it)) registra lui. L'attribuzione a Baruffaldi,
+  scritta qui fino alla 0.7, veniva da un libraio antiquario: **e' da
+  verificare**, e finche' non lo e' non si ripete.
+- **Non ha la traduzione italiana** nella parte letta, e l'OCR legge male la `s`
+  lunga. Non da' coppie: da' **ferrarese di fila**, circa trentamila parole
+  contate nell'OCR. E' la lingua del Settecento, scritta per divertire: non e' il
+  parlato di oggi. L'Ariostea di Ferrara ne ha tre esemplari.
+
+**Il *Testamento* di Croce.** Il catalogo nazionale da' un esemplare solo, alla
+Biblioteca d'arte e di storia di San Giorgio in Poggiale di Bologna, e lo segna
+**digitalizzato per intero**: si chiede a loro la copia e a quali condizioni. Su
+archive.org non e' stato trovato. La pagina indicata al primo giro
+([Italique](https://journals.openedition.org/italique/790)) non e' il testo: e'
+uno studio di Federico Baricci, *Le sonettesse «di varii linguaggi» di Giulio
+Cesare Croce*, 2020, pp. 337-367. Crossref non ne dichiara la licenza, e il sito
+non si apre dal cloud. E' ferrarese **messo in bocca a un contadino per far
+ridere**: una caricatura non e' una testimonianza, e la voce lo deve dire.
 
 Ferraro risulta morto nel 1907: lo dice la
 [locandina del convegno del centenario](https://www.isral.it/wp-content/uploads/2018/10/2007_convegnoferraro.pdf),
 dove un intervento riguarda proprio le sue ricerche in Emilia-Romagna.
+
+### Che cosa si puo' decidere adesso
+
+Sono scelte del titolare, non di un programma:
+
+1. se S028, S029 e S031 possono diventare `acquisita`, sapendo che cosa chiede
+   Google per le sue copie;
+2. a quale varieta' vanno Ferrara nel Papanti, Cento, Occhiobello e i sette paesi
+   del Polesine senza casella;
+3. se il ferrarese del Settecento serve, e a che cosa: non va mescolato con quello
+   di oggi senza dirlo.
 
 ### Studi recenti: si citano, non si copiano
 
 | Studio | A che cosa serve | Che cosa dice la pagina |
 |---|---|---|
 | Procentese, Lebani, Giusti, Cardinaletti, *The Expression of Indefiniteness in Italo-Ferrarese Bilectal Speakers*, 2024, nel volume *New Approaches to Multilingualism, Language Learning, and Teaching* ([Ca' Foscari](https://iris.unive.it/handle/10278/5046825)) | Come si dice «del pane, dei libri» nelle frasi negative, in dialetto e nell'italiano della provincia | **Chiuso**: file ad accesso personale, tutti i diritti riservati salvo diversa indicazione. Si chiede una copia agli autori |
-| Molinari e Procentese, *Indefiniteness, language contact and microvariation on the border of Emilia-Romagna*, *Acta Linguistica Academica* 72 (2), 2025, pp. 232-266 ([archivio REAL](https://real.mtak.hu/222809)) | Lo stesso fenomeno, con il piacentino accanto: il ferrarese usa di piu' «di» con l'articolo e accetta di piu' il nome senza niente davanti; il «di» da solo e' del piacentino | Nessuna licenza sulla pagina, PDF riservato al personale. Articolo ufficiale: [doi.org/10.1556/2062.2025.00825](https://doi.org/10.1556/2062.2025.00825), non aperto |
+| Molinari e Procentese, *Indefiniteness, language contact and microvariation on the border of Emilia-Romagna*, *Acta Linguistica Academica* 72 (2), 2025, pp. 232-266 ([archivio REAL](https://real.mtak.hu/222809)) | Lo stesso fenomeno, con il piacentino accanto: il ferrarese usa di piu' «di» con l'articolo e accetta di piu' il nome senza niente davanti; il «di» da solo e' del piacentino | Nessuna licenza sulla pagina, PDF riservato al personale. Articolo ufficiale: [doi.org/10.1556/2062.2025.00825](https://doi.org/10.1556/2062.2025.00825), non aperto; Crossref non ne dichiara la licenza |
 | Baiolini e Guidetti, *Saggio di grammatica comparata del dialetto ferrarese*, 2005 (citato da [Wikipedia in inglese](https://en.wikipedia.org/wiki/Ferrarese_dialect)) | Le vocali (p. 18) e le forme dell'articolo (p. 92). A p. 18 gli autori sostengono una classificazione diversa dal gallo-italico: e' una tesi loro | Aperta la voce di Wikipedia, non il libro. Opera recente, nessuna licenza trovata: si consulta in biblioteca |
 
 ### Materiali di oggi: si chiede il permesso
 
-Tutti e tre i PDF si aprono e hanno testi in dialetto. **Nessuno dichiara una
+Tutti e tre i PDF, aperti al primo giro, hanno testi in dialetto. **Nessuno dichiara una
 licenza nella parte letta**: sono testi protetti, e si chiede prima di usarli.
 
 - **Al Tréb dal Tridèl, «Nella lingua ferrarese»**

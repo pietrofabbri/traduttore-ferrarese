@@ -112,9 +112,11 @@ Che cosa c'e':
 1. Importare e promuovere le correzioni che arrivano (`AGENTS.md` §4 bis).
 2. Riallineare il fratello quando i dati qui cambiano (§4 di questo file).
    **Da fare dopo l'unione della 0.66**: portare `FRATELLO` al commit nuovo. I
-   dati contati dal patto non cambiano, e la sua regola per la `c` in fondo
-   (`suona` in `prove/lessico_del_fratello.py`) da' gli stessi suoni; si puo'
-   togliere, ma resta il caso del Tréb (`póc`, `séc`), dove la `c` e' dura.
+   dati contati dal patto non cambiano e i suoi test passano (provato il
+   2026-12-24). Una cosa va corretta di la': `suona`, in
+   `prove/lessico_del_fratello.py`, spezza le parole su `qu` e legge il pezzo
+   prima come una parola intera. Con la `c` in fondo dolce sbaglia quattro forme
+   (`acquaron`, `acquavita`, `adacquar`, `dacquar`), dove la `c` e' dura.
 3. Rifare la misura dell'IA quando ci saranno frasi d'uso comune risposte dai
    parlanti (`misure/prova-ia/README.md`).
 4. Le «Letture piu' dubbie» (31) si chiudono con i parlanti, non da sole.

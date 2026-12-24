@@ -24,7 +24,9 @@ LETTURA, non conoscenze sul parlato:
    e' dolce**: `vèc` (vecchio) = /vˈɛtʃ/, e la dura in fondo si scrive `ch`
    (`biànch`). Lo dice un parlante nativo (il titolare, 2026-12-22; il giudizio
    e' in `ascolto-ferrarese`, `prove/giudizi_femminili.jsonl`, riga «vècia»), e
-   la conversione da Bigoni la scrive gia' cosi'. La `g` in fondo resta dura:
+   la conversione da Bigoni la scrive gia' cosi'. Vale per la grafia del
+   progetto: nelle voci del Tréb (`póc`) e del Nannini (`Bac`) la `c` semplice
+   in fondo e' dura, e qui la fonte non si vede. La `g` in fondo resta dura:
    di quella nessuno ha detto niente;
 5. `ci`, `gi` si leggono /tʃi/, /dʒi/; `majàl` = /maˈjal/, la `j` e' semivocale;
 6. `s` e `z` si leggono **come sono scritte**, e non e' una regola ma una

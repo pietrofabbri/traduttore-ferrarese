@@ -46,9 +46,11 @@ si misura.
   suonavano come la loro trascrizione. In tutto cambiano sette suoni su dodici;
   gli altri cinque sono identici byte per byte.
 - **Che cosa resta dichiarato e non deciso.** `legge` vede la parola e non la
-  fonte: il Tréb scrive `póc` e `séc` con la `c` dura, e alcune voci del Nannini
-  (`Bac`, «bastone», `bak` in Bigoni) sembrano fare lo stesso. Nella grafia del
-  progetto sarebbero `póch`, `séch`, `bach`. Il glossario non e' toccato.
+  fonte. Due fonti scrivono dura la `c` semplice in fondo: il Tréb (`póc`,
+  `séc`) e il Nannini, che lo dichiara nella sua avvertenza (la dolce la scrive
+  con l'apostrofo, `occh'`; `Bac` e' «bastone», `bak` in Bigoni). Sono 2 e 14
+  parole del glossario; nella grafia del progetto finirebbero in `ch`. Il
+  glossario non e' toccato: resta come la fonte lo scrive.
 - **Nessuna conferma nuova**: le trascrizioni e i suoni restano `I` e
   `da_verificare`. Il controllo dice che il programma pronuncia quello che la
   trascrizione dichiara, non che a Ferrara si dica cosi'.

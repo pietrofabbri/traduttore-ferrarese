@@ -1,6 +1,6 @@
 ---
 titolo: Traduttore italiano-ferrarese
-versione: 0.66
+versione: 0.67
 data: 2026-12-05
 autore: progetto «I cinque duchi»
 ---
@@ -1009,7 +1009,7 @@ leggono le loro tabelle in `dati/grammatica.json`.
 ## I controlli
 
 ```bash
-python3 prove/test_traduttore.py     # 500 test
+python3 prove/test_traduttore.py     # 505 test
 python3 prove/ci_locale.py           # i passi del workflow, in locale
 python3 prove/scanner.py             # caratteri sbagliati nei file tracciati
 python3 raccolta/copertura.py        # quanto italiano copre il glossario
@@ -1026,16 +1026,19 @@ guardare niente. L'unico modo per accorgersene non è leggerlo: è romperlo appo
 `prove/controlla_mutazioni.py` prende `raccolta/da_modi.py` — il file che decide
 quali frasi della pagina entrano in `dati/coppie.jsonl` — e ne cambia una alla
 volta otto decisioni, rilanciando **tutta** la suite ogni volta. Se nessun test
-se ne accorge, il controllo esce con 1 e lo dice. Costa quattro minuti e mezzo
-(otto suite da 33 secondi, misurati), e per questo sta nel workflow e non fra i
+se ne accorge, il controllo esce con 1 e lo dice. Costa una ventina di minuti
+(nove suite da circa due minuti), e per questo sta nel workflow e non fra i
 controlli veloci: un controllo che non gira è un controllo che invecchia in
 silenzio, e questo — di misurare gli altri — è il primo a invecchiare.
 
-Tre avvertenze, dichiarate perché sono limiti e non dettagli:
+Quattro avvertenze, dichiarate perché sono limiti e non dettagli:
 
 - copre **un file solo**, quello che scrive: un suo difetto non si vede nei dati,
   perché i dati sono già scritti bene, e si vedrebbe solo alla prossima esecuzione,
   quando la riga sbagliata è già dentro `coppie.jsonl`;
+- prima gira la suite sul codice intatto, e se è già rossa, o se manca la pagina
+  di Wikiquote che i test leggono, **non misura**: un test già rosso «prende»
+  qualunque mutazione, e uno saltato nessuna. È successo il 2026-12-24;
 - se un pattern smette di agganciare il codice, il controllo **non passa in
   silenzio**: esce con 1 e dice che il pattern va riagganciato;
 - non parte se un file tracciato è modificato e non committato, e non parte se

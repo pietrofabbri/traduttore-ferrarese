@@ -47,6 +47,7 @@ che manca** e non indovina un suono.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 
@@ -157,6 +158,11 @@ def voci_espeak(lingua: str = "it") -> set:
     scritta qui: e' quello che il programma dice adesso, quindi se il programma
     cambia la lista cambia e il controllo `F15` se ne accorge.
 
+    Di una variazione conta il nome del **file** (`!v/antonio`), non quello
+    della voce (`Antonio`): `espeak-ng` apre il file, e se non lo trova suona
+    la voce di base **senza dirlo**. Sul Mac i due nomi valgono uguale perche'
+    il disco non distingue le maiuscole; su Linux no.
+
     Vuoto se `espeak-ng` non c'e': nessun programma, nessun elenco.
     """
     programma = percorso_espeak()
@@ -176,8 +182,9 @@ def voci_espeak(lingua: str = "it") -> set:
                 continue
             lingua_riga, nome = campi[1], campi[3]
             if suffisso:
-                if nome:
-                    nomi.add("%s%s%s" % (lingua, suffisso, nome))
+                variante = re.search(r"!v/(.+?)\s*(?:\(|$)", riga)
+                if variante:
+                    nomi.add("%s%s%s" % (lingua, suffisso, variante.group(1)))
             elif lingua_riga == lingua:
                 nomi.add(lingua_riga)
                 # Le voci mbrola hanno nel campo lingua lo stesso codice della

@@ -95,13 +95,14 @@ POOL = [
 # l'unica lingua romanza che questa installazione offre — non c'e' l'emiliano
 # romagnolo, che e' la famiglia giusta, quindi qui si puo' scegliere il timbro
 # e non la lingua. Il nome di ogni variante porta con se' `+`, e con `-v` vuol
-# dire «questa voce applicata a questa lingua».
+# dire «questa voce applicata a questa lingua». Si scrive il nome del **file**
+# della variante, maiuscole comprese (`antonio`, `Denis`): vedi `voci_espeak`.
 # La lista **di riserva**, per quando `dati/fonetica.jsonl` non dichiara
 # nessun voto. Quando il file li dichiara, sono quelli che si sentono: una
 # griglia che confronta voci diverse da quelle che il progetto puo' usare
 # e' una griglia che non serve a niente.
 VOCI = ["it", "it+f2", "it+f3", "it+f4", "it+f5",
-        "it+adam", "it+Antonio", "it+Belinda", "it+Denis", "it+croak"]
+        "it+adam", "it+antonio", "it+belinda", "it+Denis", "it+croak"]
 
 
 def voti_dichiarati() -> list:

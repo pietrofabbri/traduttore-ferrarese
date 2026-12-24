@@ -1,6 +1,6 @@
 ---
 titolo: Registro delle modifiche
-versione: 0.66
+versione: 0.67
 data: 2026-12-24
 ---
 
@@ -23,6 +23,35 @@ codice, e che si perde per sempre se non la si scrive qui.
    `sorgenti/traduttore/__init__.py`, e la frontmatter di `README.md`;
 3. una modifica che cambia i dati cambia la versione **anche se non cambia una
    riga di codice**, perché cambia quello che il progetto sa.
+
+## 0.67 — 2026-12-24 · Le prove che sembravano fatte e non lo erano
+
+**Perché.** La prova delle mutazioni del 24/12, in un container cloud, diceva
+«tutte prese» e non valeva: un test era gia' rosso prima di cominciare, e i test
+che guardano `raccolta/da_modi.py` si saltavano, perche' la pagina di Wikiquote
+non c'era. Cercando la causa del test rosso e' uscito un difetto vero.
+
+- **Due voci fra i voti non esistevano su Linux.** `espeak-ng` cerca il **file**
+  della variante, e i file si chiamano `antonio` e `belinda`: con `it+Antonio` e
+  `it+Belinda` suonava `it`, senza dirlo. Sul Mac funzionava, perche' il disco
+  non distingue le maiuscole. Non era la versione del programma: i nomi dei file
+  sono gli stessi nella 1.51 e nella 1.52. Ora i voti portano il nome del file.
+  I dodici suoni non cambiano: usano tutti `it`.
+- **`voci_espeak` legge il nome del file**, non quello della voce: prima dava per
+  buona `it+Antonio` e per sconosciuta `it+adam`, cioe' il contrario del vero.
+- **`prove/controlla_mutazioni.py` gira prima la suite sul codice intatto.** Se e'
+  gia' rossa, se non parte o se manca la pagina di Wikiquote si ferma e lo dice.
+  Una mutazione e' presa solo da un test che prima era verde, in una suite che
+  ha eseguito gli stessi test; altrimenti e' «non misurata».
+- **La CI saltava 23 test senza dirlo**: in `prove/test_traduttore.py` l'avvio
+  stava a meta' file, e le cinque classi scritte dopo non giravano con il
+  comando della CI (477 test eseguiti su 500). L'avvio e' in fondo, e un test lo
+  obbliga a restarci.
+- **Le modifiche le unisce Claude**: lo ha deciso il titolare il 2026-12-24, e
+  `CONTRIBUTING.md` (§1, §2, §6) e `RIPARTIRE.md` ora dicono la stessa cosa.
+
+**Verifiche.** 505 test (erano 500): quattro in `TestLeProveGiranoTutte`, uno in
+`TestLaVoceDichiarata`.
 
 ## 0.66 — 2026-12-24 · La `c` in fondo e' dolce, e la `r` non e' piu' inglese
 

@@ -1,6 +1,6 @@
 ---
 titolo: Da dove si riparte
-versione: 0.66
+versione: 0.67
 data: 2026-12-24
 ---
 
@@ -28,7 +28,7 @@ I due repository sono `pietrofabbri/traduttore-ferrarese` (questo: motore,
 dati, sito su GitHub Pages) e `pietrofabbri/ascolto-ferrarese` (il fratello:
 legge i dati di questo a un commit fissato nel suo file `FRATELLO`).
 
-## 2. Lo stato al 2026-12-24 (versione 0.66)
+## 2. Lo stato al 2026-12-24 (versione 0.67)
 
 **Il titolare** e' Pietro Fabbri. **L'obiettivo** (2026-10-08): un punto di
 accesso a tutta la conoscenza disponibile sul ferrarese, con verifica umana a
@@ -36,13 +36,9 @@ campione e la minima possibile. **Il modo di lavorare** che ha chiesto: l'IA
 sceglie da sola costo e beneficio, lavora in autonomia, e la documentazione
 deve bastare a chiunque riparta (questo file).
 
-**Chi unisce le pull request: una discrepanza da decidere.** `CONTRIBUTING.md`
-§2 e §6 dicono che Claude non unisce le proprie pull request e che unisce il
-titolare. In pratica, dal 2026-10-08 al 2026-12-09, le sessioni di Claude
-hanno unito le proprie pull request a CI verde, leggendo cosi' il «procedi
-pure» del titolare. La regola scritta e' quella di `CONTRIBUTING.md`; se il
-titolare vuole che resti la pratica, lo scrive lui in `CONTRIBUTING.md`. Finche'
-non lo fa, una sessione nuova chiede al titolare prima di unire.
+**Chi unisce le pull request: Claude.** Lo ha deciso il titolare il 2026-12-24.
+Le condizioni sono in `CONTRIBUTING.md` §1: modifica riletta, CI verde sul ramo
+aggiornato a `main`, unione che conserva la storia.
 
 Che cosa c'e':
 
@@ -84,7 +80,7 @@ Che cosa c'e':
   basta, manca il contesto della frase. Protocollo e scheda per registrare sono
   pronti in `registrazioni/`; audio, nessuno. I giudizi del titolare su 40
   femminili stanno in `prove/giudizi_femminili.jsonl`.
-- **I numeri dei controlli**: 500 test, `verifica` 0 errori e 32 avvisi,
+- **I numeri dei controlli**: 505 test, `verifica` 0 errori e 32 avvisi,
   equivalenza 0 divergenze.
 
 ## 3. Che cosa aspetta, e chi
@@ -185,6 +181,12 @@ Ognuna e' costata almeno un errore; sono scritte perche' non si ripetano.
 - **`... | tail` nasconde il codice d'uscita** dei test: una volta e' passato
   un commit con un test rosso. Si salva l'uscita in un file e si guarda `$?`.
 - **La CI dura 20-30 minuti** (le mutazioni). Non si unisce prima del verde.
+- **Le mutazioni si provano nella CI**, non nel container cloud: serve la pagina
+  di Wikiquote, che il proxy del container blocca. Dalla 0.67 il controllo si
+  ferma e lo dice, invece di dare un risultato finto.
+- **`espeak-ng` non avvisa quando una variante non esiste**: suona la voce di
+  base. Si scrive il nome del file della variante (`it+antonio`), maiuscole
+  comprese: il Mac non le distingue, Linux si'.
 - **Nomi di prodotti e servizi presi a memoria invecchiano.** GitHub Models e'
   stato ritirato il 2026-07-30 e rispondeva ancora «OK» con HTTP 200; il
   modello predefinito era un nome superato. Si controlla la documentazione del

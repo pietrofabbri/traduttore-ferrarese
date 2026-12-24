@@ -127,7 +127,7 @@
 // **La scelta sta in questo file, non nel codice.** Questa e' la riga che la
 // dichiara, e il codice la legge:
 //
-// SISTEMA {"voce": "it", "velocita": 130, "voti": ["it", "it+f2", "it+f3", "it+f4", "it+f5", "it+adam", "it+Antonio", "it+Belinda", "it+Denis", "it+croak"]}
+// SISTEMA {"voce": "it", "velocita": 130, "voti": ["it", "it+f2", "it+f3", "it+f4", "it+f5", "it+adam", "it+antonio", "it+belinda", "it+Denis", "it+croak"]}
 //
 //   voce      il riproduttore che suona le parole che non ne scelgono uno
 //   velocita  parole al minuto

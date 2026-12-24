@@ -382,12 +382,12 @@
       "autore": "Giovanni Papanti",
       "anno": 1875,
       "tipo": "raccolta di versioni dialettali della stessa novella (Decameron I, 9)",
-      "luogo": "https://wikisource.org/wiki/Novella_IX_della_Giornata_I_del_Decamerone_(Lumbaart)/18",
-      "stato": "reperto",
-      "licenza": "opera libera per eta' (Papanti e' morto nel 1893, catalogo BnF: da verificare); la pagina della trascrizione non mostra una licenza nel testo letto",
+      "luogo": "https://archive.org/details/iparlariitalian00unkngoog",
+      "stato": "esaminata",
+      "licenza": "public domain (opera del 1875; archive.org: NOT_IN_COPYRIGHT). Non note le date di morte dei singoli traduttori",
       "licenza_verificata": false,
-      "uso": "Niente nei dati. Prima si legge la licenza di Wikisource e si confronta la trascrizione con la scansione di pp. 212-213 e 412.",
-      "nota": "Pagina aperta il 2026-12-24. C'e' il testo ferrarese (pp. 212-213) e, sotto «Alter variant», dieci versioni di altri paesi: Ariano nel Polesine, Corbola, Crespino, Ficarolo, Castelmassa, Melara, Occhiobello, Papozze, Polesella, Stienta. Castelmassa, Occhiobello e Stienta sono fra i territori del transpadano in dati/varieta.json, che oggi e' vuoto (Occhiobello compare anche nel centrale: va deciso prima di usarlo). Chi ha tradotto non e' nominato. Non e' stato controllato se ogni versione sia intera."
+      "uso": "Niente nei dati. Sedici versioni della stessa novella dalla provincia di Ferrara e dal Polesine: prima si decidono le varieta' e si rilegge ogni versione sulla pagina fotografata.",
+      "nota": "Aperto il 2026-12-24 nell'OCR di archive.org. Provincia di Ferrara, pp. 208-213: Cento, Codigoro, Comacchio (tre versioni), Ferrara. Provincia di Rovigo: Ariano nel Polesine 412, Corbola 418, Crespino 419, Ficarolo 421, Massa (Castelmassa) 425, Melara 427, Occhiobello 428, Papozze 429, Polesella 430, Stienta 435. Ogni versione e' intera e firmata da chi l'ha fatta; quelle del Polesine hanno le note di Francescantonio Bocchi. In dati/varieta.json Codigoro e Comacchio sono nell'orientale, Castelmassa e Stienta nel transpadano, tutti e due vuoti; Occhiobello sta in due gruppi. Papanti: 1830-1893. Google, che ha fotografato la copia, chiede solo usi non commerciali e di lasciare la sua dicitura."
     },
     {
       "id": "S029",
@@ -395,12 +395,12 @@
       "autore": "Giuseppe Ferraro (raccoglitore)",
       "anno": 1877,
       "tipo": "raccolta di canti popolari",
-      "luogo": "https://www.deutsche-digitale-bibliothek.de/item/L4EWFHAWM5HEGILZSTKBDCAFKDFNRILP?lang=en",
-      "stato": "reperto",
-      "licenza": "la scheda dice «No copyright - Non-commercial use only»: opera libera, copia della biblioteca solo per uso non commerciale",
-      "licenza_verificata": false,
-      "uso": "Niente nei dati. Le immagini della Bayerische Staatsbibliothek non si copiano nel repository finche' non si sono lette le sue condizioni.",
-      "nota": "Scheda aperta il 2026-12-24: Ferrara, Domenico Taddei, 145 pagine, Bayerische Staatsbibliothek P.o.it. 376 c, URN urn:nbn:de:bvb:12-bsb11360150-9. Il testo non e' stato aperto. Ferraro e' morto nel 1907 (locandina del convegno del centenario, aperta lo stesso giorno). dati/varieta.json non dice a quale varieta' appartiene Cento."
+      "luogo": "https://archive.org/details/cantipopolaridi00ferrgoog",
+      "stato": "esaminata",
+      "licenza": "public domain (raccoglitore morto nel 1907; archive.org: NOT_IN_COPYRIGHT)",
+      "licenza_verificata": true,
+      "uso": "Niente nei dati: si decide prima la varieta' di Cento e di Pontelagoscuro. I canti letti non hanno la traduzione italiana.",
+      "nota": "Aperto il 2026-12-24 nell'OCR di archive.org: letti prefazione, indice e inizio delle parti. Ferrara, Domenico Taddei. Canti di Ferrara da p. 13, di Cento da p. 49, di Pontelagoscuro da p. 83. Ferraro scrive (pp. 9-10) che i canti di Cento ricordano molto il bolognese e che il dialetto di Pontelagoscuro ha molte parole venete. La copia della Bayerische Staatsbibliothek (URN urn:nbn:de:bvb:12-bsb11360150-9) e' invece «No copyright - Non-commercial use only». Google, che ha fotografato la copia, chiede solo usi non commerciali e di lasciare la sua dicitura."
     },
     {
       "id": "S030",
@@ -414,6 +414,32 @@
       "licenza_verificata": false,
       "uso": "Niente nei dati: non e' il ferrarese di oggi. Serve alla storia della lingua.",
       "nota": "File aperto il 2026-12-24 e letto in parte: gli ultimi 20.000 caratteri no. Pubblicato a Bologna da Fava e Garagnani; nello stesso file, prima, ci sono le «Poesie popolari religiose del secolo XIV». Il curatore dice che il manoscritto e' a Ferrara, nella Biblioteca Municipale (n. 307), che Pellegrini era ferrarese, e in nota segnala forme del dialetto ferrarese. Avverte che molti testi sono copiati da altri, quindi la lingua non e' uniforme."
+    },
+    {
+      "id": "S031",
+      "titolo": "La lum dal manegh. Dialoghi famigliari in lingua ferrarese",
+      "autore": "Ubaldo Magri Farolfi",
+      "anno": 1787,
+      "tipo": "testo antico (dieci dialoghi in versi)",
+      "luogo": "https://archive.org/details/lalumdalmanaghd00farogoog",
+      "stato": "esaminata",
+      "licenza": "public domain (stampato nel 1787; archive.org: NOT_IN_COPYRIGHT)",
+      "licenza_verificata": true,
+      "uso": "Niente nei dati. Circa trentamila parole di ferrarese di fila, senza traduzione italiana nella parte letta.",
+      "nota": "Aperto il 2026-12-24 nell'OCR di archive.org, letti l'inizio e la fine. Ferrara, Francesco Pomatelli, 182 pagine (catalogo SBN, schede FERE000250 e UBOE000083). In catalogo anche come «managh». L'attribuzione a Girolamo Baruffaldi viene da un libraio antiquario ed e' da verificare. L'OCR legge male la s lunga: ogni parola si controlla sulla pagina fotografata. E' la lingua del Settecento, scritta per divertire. Google, che ha fotografato la copia, chiede solo usi non commerciali e di lasciare la sua dicitura."
+    },
+    {
+      "id": "S032",
+      "titolo": "Testamento ridiculoso d'vn contadin del ferrarese",
+      "autore": "Giulio Cesare Croce",
+      "anno": 1607,
+      "tipo": "testo antico (parodia)",
+      "luogo": "Bologna, Biblioteca d'arte e di storia di San Giorgio in Poggiale (catalogo SBN, scheda UBOE086344)",
+      "stato": "reperto",
+      "licenza": "opera libera per eta' (l'autore e' morto nel 1609); le condizioni della copia digitale non sono state lette",
+      "licenza_verificata": false,
+      "uso": "Niente nei dati: il testo non e' stato letto.",
+      "nota": "Scheda del catalogo nazionale aperta il 2026-12-24: Bologna, Bartolomeo Cochi, 4 carte, un esemplare, digitalizzato per intero. E' ferrarese messo in bocca a un contadino da un autore bolognese per far ridere: una caricatura, non una testimonianza."
     }
   ]
 }

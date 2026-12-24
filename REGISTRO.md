@@ -47,6 +47,8 @@ non c'era. Cercando la causa del test rosso e' uscito un difetto vero.
   stava a meta' file, e le cinque classi scritte dopo non giravano con il
   comando della CI (477 test eseguiti su 500). L'avvio e' in fondo, e un test lo
   obbliga a restarci.
+- **Le modifiche le unisce Claude**: lo ha deciso il titolare il 2026-12-24, e
+  `CONTRIBUTING.md` (§1, §2, §6) e `RIPARTIRE.md` ora dicono la stessa cosa.
 
 **Verifiche.** 505 test (erano 500): quattro in `TestLeProveGiranoTutte`, uno in
 `TestLaVoceDichiarata`.

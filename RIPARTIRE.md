@@ -36,13 +36,9 @@ campione e la minima possibile. **Il modo di lavorare** che ha chiesto: l'IA
 sceglie da sola costo e beneficio, lavora in autonomia, e la documentazione
 deve bastare a chiunque riparta (questo file).
 
-**Chi unisce le pull request: una discrepanza da decidere.** `CONTRIBUTING.md`
-§2 e §6 dicono che Claude non unisce le proprie pull request e che unisce il
-titolare. In pratica, dal 2026-10-08 al 2026-12-09, le sessioni di Claude
-hanno unito le proprie pull request a CI verde, leggendo cosi' il «procedi
-pure» del titolare. La regola scritta e' quella di `CONTRIBUTING.md`; se il
-titolare vuole che resti la pratica, lo scrive lui in `CONTRIBUTING.md`. Finche'
-non lo fa, una sessione nuova chiede al titolare prima di unire.
+**Chi unisce le pull request: Claude.** Lo ha deciso il titolare il 2026-12-24.
+Le condizioni sono in `CONTRIBUTING.md` §1: modifica riletta, CI verde sul ramo
+aggiornato a `main`, unione che conserva la storia.
 
 Che cosa c'e':
 

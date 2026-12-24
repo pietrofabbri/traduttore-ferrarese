@@ -18,8 +18,21 @@ modifica non rivista diventa subito una pagina che uno studente può aprire.
 
 ## 1. La regola
 
-**Su `main` non si scrive direttamente. Ogni modifica passa da un ramo e da una
-pull request, e la unisce una persona diversa da chi l'ha scritta.**
+**Su `main` non si scrive direttamente. Ogni modifica passa da un ramo, e le
+modifiche le unisce Claude.** Lo ha deciso il titolare, Pietro Fabbri, il
+2026-12-24. Fino alla 0.66 la regola scritta diceva il contrario: univa una
+persona diversa da chi aveva scritto.
+
+Claude unisce solo quando:
+
+1. la modifica e' stata riletta e corretta fino a non trovare piu' difetti;
+2. la CI `Verifica` e' verde **su quel ramo aggiornato a `main`**, mutazioni
+   comprese (si lancia anche a mano, da *Actions*);
+3. l'unione conserva la storia: un commit di unione, mai un `push --force` su
+   `main`.
+
+L'unione non decide niente al posto del titolare: le domande di `AGENTS.md` §6, i
+permessi degli autori e i giudizi su come suona una parola restano suoi.
 
 Il controllo `Verifica` gira già su ogni pull request (`verifica.yml`): una pull
 request rossa non si unisce.
@@ -34,8 +47,8 @@ claude/grafia-comune
 mario/occidentale-bondeno
 ```
 
-- `claude/…` è il prefisso delle sessioni di Claude. Claude **non** unisce le
-  proprie pull request e non scrive su `main`.
+- `claude/…` è il prefisso delle sessioni di Claude. Claude non scrive
+  direttamente su `main`: unisce rami, con le condizioni del §1.
 - Un ramo piccolo si rivede, uno grande si approva per stanchezza. Se un ramo
   tocca dati e motore insieme senza bisogno, si divide.
 - Prima di cominciare, una **issue** dice chi lavora su che cosa (§5). Due rami
@@ -110,7 +123,7 @@ ha deciso.
 
 | che cosa | chi |
 |---|---|
-| unire una pull request su `main` | il titolare (Pietro Fabbri), o chi lui indica qui |
+| unire un ramo o una pull request su `main` | Claude, con le condizioni del §1 (deciso dal titolare, Pietro Fabbri, il 2026-12-24) |
 | una voce nuova, o una fonte nuova | chi rivede controlla la fonte, non solo la CI |
 | le proposte del livello IA (`dati/proposte/`) | **ancora da decidere**: è la domanda 3 di `AGENTS.md` §6, e finché non è decisa nessuno le promuove |
 

@@ -375,6 +375,45 @@
       "licenza_verificata": true,
       "uso": "Non si copia: il libro non e' nel repository. Come per S016, si consulta e si cita: dalla 0.53 entrano solo fatti linguistici, ognuno con la pagina — i paradigmi di èssar, avér, lavàr, rìdar, finìr, partìr e le forme dei verbi irregolari (dati/verbi.jsonl), i participi passati irregolari, le preposizioni articolate, «con» e «per», la regola della negazione, i pronomi atoni davanti al verbo e le forme della domanda diretta (dati/grammatica.json). Li scrive raccolta/da_biolcati.py, che tiene la trascrizione casella per casella.",
       "nota": "Consegnata dal titolare del progetto il 2026-11-17 come scansione (92 immagini di pagine doppie, 184 pagine). L'autore, nato a Codigoro nel 1910 e da vent'anni a Ferrara, dichiara di essersi «attenuto alla parlata delle zone più vicine a Ferrara e in particolare al vocabolario del Ferri» (pag. 9): la varieta' e' il cittadino. E' la prima grammatica intera del progetto, e chiude tre buchi dichiarati: la negazione (pag. 142-144: «an...brisa», la particella soggetto che si fonde con «an», «brisa» dopo la sola voce verbale), le preposizioni articolate che S015 non tabella (pag. 160-163) e la domanda diretta (pag. 104-105). Le tabelle sono state lette sulle immagini e non con l'OCR. Dove la fonte e S015 dicono due forme diverse per la stessa casella (al condizionale S015 scrive «parlaré», S027 «parlarév» e, in citta', «parlarìa»), le due righe restano entrambe e vince S015, che c'era prima: la differenza e' un dato, e la sceglie un parlante con una correzione."
+    },
+    {
+      "id": "S028",
+      "titolo": "I parlari italiani in Certaldo",
+      "autore": "Giovanni Papanti",
+      "anno": 1875,
+      "tipo": "raccolta di versioni dialettali della stessa novella (Decameron I, 9)",
+      "luogo": "https://wikisource.org/wiki/Novella_IX_della_Giornata_I_del_Decamerone_(Lumbaart)/18",
+      "stato": "reperto",
+      "licenza": "opera libera per eta' (Papanti e' morto nel 1893, catalogo BnF: da verificare); la pagina della trascrizione non mostra una licenza nel testo letto",
+      "licenza_verificata": false,
+      "uso": "Niente nei dati. Prima si legge la licenza di Wikisource e si confronta la trascrizione con la scansione di pp. 212-213 e 412.",
+      "nota": "Pagina aperta il 2026-12-24. C'e' il testo ferrarese (pp. 212-213) e, sotto «Alter variant», dieci versioni di altri paesi: Ariano nel Polesine, Corbola, Crespino, Ficarolo, Castelmassa, Melara, Occhiobello, Papozze, Polesella, Stienta. Castelmassa, Occhiobello e Stienta sono fra i territori del transpadano in dati/varieta.json, che oggi e' vuoto (Occhiobello compare anche nel centrale: va deciso prima di usarlo). Chi ha tradotto non e' nominato. Non e' stato controllato se ogni versione sia intera."
+    },
+    {
+      "id": "S029",
+      "titolo": "Canti popolari di Ferrara, Cento e Pontelagoscuro",
+      "autore": "Giuseppe Ferraro (raccoglitore)",
+      "anno": 1877,
+      "tipo": "raccolta di canti popolari",
+      "luogo": "https://www.deutsche-digitale-bibliothek.de/item/L4EWFHAWM5HEGILZSTKBDCAFKDFNRILP?lang=en",
+      "stato": "reperto",
+      "licenza": "la scheda dice «No copyright - Non-commercial use only»: opera libera, copia della biblioteca solo per uso non commerciale",
+      "licenza_verificata": false,
+      "uso": "Niente nei dati. Le immagini della Bayerische Staatsbibliothek non si copiano nel repository finche' non si sono lette le sue condizioni.",
+      "nota": "Scheda aperta il 2026-12-24: Ferrara, Domenico Taddei, 145 pagine, Bayerische Staatsbibliothek P.o.it. 376 c, URN urn:nbn:de:bvb:12-bsb11360150-9. Il testo non e' stato aperto. Ferraro e' morto nel 1907 (locandina del convegno del centenario, aperta lo stesso giorno). dati/varieta.json non dice a quale varieta' appartiene Cento."
+    },
+    {
+      "id": "S030",
+      "titolo": "Raccolta di sacre poesie fatta da Giovanni Pellegrini nel 1446",
+      "autore": "Giovanni Pellegrini, a cura di Giuseppe Ferraro",
+      "anno": 1877,
+      "tipo": "testo antico (poesia religiosa del Quattrocento)",
+      "luogo": "https://resources.warburg.sas.ac.uk/pdf/enh135b2765695.pdf",
+      "stato": "reperto",
+      "licenza": "nessuna dichiarazione nella parte letta del file; opera libera per eta' (testo del 1446, curatore morto nel 1907)",
+      "licenza_verificata": false,
+      "uso": "Niente nei dati: non e' il ferrarese di oggi. Serve alla storia della lingua.",
+      "nota": "File aperto il 2026-12-24 e letto in parte: gli ultimi 20.000 caratteri no. Pubblicato a Bologna da Fava e Garagnani; nello stesso file, prima, ci sono le «Poesie popolari religiose del secolo XIV». Il curatore dice che il manoscritto e' a Ferrara, nella Biblioteca Municipale (n. 307), che Pellegrini era ferrarese, e in nota segnala forme del dialetto ferrarese. Avverte che molti testi sono copiati da altri, quindi la lingua non e' uniforme."
     }
   ]
 }
